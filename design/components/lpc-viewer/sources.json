@@ -1,0 +1,1470 @@
+{
+  "repository": "https://github.com/ElizaWy/LPC",
+  "revision": "f07f7f5892e67c932c68f70bb04472f2c64e46bc",
+  "assets": [
+    {
+      "id": "feminine/body/peach",
+      "rig": "feminine",
+      "slot": "body",
+      "key": "peach",
+      "label": "Peach",
+      "authors": [
+        "Stephen Challener (Redshrike)",
+        "Eliza Wyatt (DeathsDarling)",
+        "Durrani",
+        "BenCreating"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/feminine/body/peach/idle.png",
+        "walk": "assets/feminine/body/peach/walk.png",
+        "run": "assets/feminine/body/peach/run.png"
+      }
+    },
+    {
+      "id": "feminine/head/peach",
+      "rig": "feminine",
+      "slot": "head",
+      "key": "peach",
+      "label": "Peach",
+      "authors": [
+        "Stephen Challener (Redshrike)",
+        "Eliza Wyatt (DeathsDarling)"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/feminine/head/peach/idle.png",
+        "walk": "assets/feminine/head/peach/walk.png",
+        "run": "assets/feminine/head/peach/run.png"
+      }
+    },
+    {
+      "id": "feminine/body/bronze",
+      "rig": "feminine",
+      "slot": "body",
+      "key": "bronze",
+      "label": "Bronze",
+      "authors": [
+        "Stephen Challener (Redshrike)",
+        "Eliza Wyatt (DeathsDarling)",
+        "Durrani",
+        "BenCreating"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/feminine/body/bronze/idle.png",
+        "walk": "assets/feminine/body/bronze/walk.png",
+        "run": "assets/feminine/body/bronze/run.png"
+      }
+    },
+    {
+      "id": "feminine/head/bronze",
+      "rig": "feminine",
+      "slot": "head",
+      "key": "bronze",
+      "label": "Bronze",
+      "authors": [
+        "Stephen Challener (Redshrike)",
+        "Eliza Wyatt (DeathsDarling)"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/feminine/head/bronze/idle.png",
+        "walk": "assets/feminine/head/bronze/walk.png",
+        "run": "assets/feminine/head/bronze/run.png"
+      }
+    },
+    {
+      "id": "feminine/body/coffee",
+      "rig": "feminine",
+      "slot": "body",
+      "key": "coffee",
+      "label": "Coffee",
+      "authors": [
+        "Stephen Challener (Redshrike)",
+        "Eliza Wyatt (DeathsDarling)",
+        "Durrani",
+        "BenCreating"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/feminine/body/coffee/idle.png",
+        "walk": "assets/feminine/body/coffee/walk.png",
+        "run": "assets/feminine/body/coffee/run.png"
+      }
+    },
+    {
+      "id": "feminine/head/coffee",
+      "rig": "feminine",
+      "slot": "head",
+      "key": "coffee",
+      "label": "Coffee",
+      "authors": [
+        "Stephen Challener (Redshrike)",
+        "Eliza Wyatt (DeathsDarling)"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/feminine/head/coffee/idle.png",
+        "walk": "assets/feminine/head/coffee/walk.png",
+        "run": "assets/feminine/head/coffee/run.png"
+      }
+    },
+    {
+      "id": "feminine/torso/navy",
+      "rig": "feminine",
+      "slot": "torso",
+      "key": "navy",
+      "label": "Navy buttoned shirt",
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/feminine/torso/navy/idle.png",
+        "walk": "assets/feminine/torso/navy/walk.png",
+        "run": "assets/feminine/torso/navy/run.png"
+      }
+    },
+    {
+      "id": "feminine/torso/linen",
+      "rig": "feminine",
+      "slot": "torso",
+      "key": "linen",
+      "label": "Linen shirt",
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/feminine/torso/linen/idle.png",
+        "walk": "assets/feminine/torso/linen/walk.png",
+        "run": "assets/feminine/torso/linen/run.png"
+      }
+    },
+    {
+      "id": "feminine/torso/wine",
+      "rig": "feminine",
+      "slot": "torso",
+      "key": "wine",
+      "label": "Wine buttoned shirt",
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/feminine/torso/wine/idle.png",
+        "walk": "assets/feminine/torso/wine/walk.png",
+        "run": "assets/feminine/torso/wine/run.png"
+      }
+    },
+    {
+      "id": "feminine/torso/forest",
+      "rig": "feminine",
+      "slot": "torso",
+      "key": "forest",
+      "label": "Forest shirt",
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/feminine/torso/forest/idle.png",
+        "walk": "assets/feminine/torso/forest/walk.png",
+        "run": "assets/feminine/torso/forest/run.png"
+      }
+    },
+    {
+      "id": "feminine/legs/charcoal",
+      "rig": "feminine",
+      "slot": "legs",
+      "key": "charcoal",
+      "label": "Charcoal trousers",
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/feminine/legs/charcoal/idle.png",
+        "walk": "assets/feminine/legs/charcoal/walk.png",
+        "run": "assets/feminine/legs/charcoal/run.png"
+      }
+    },
+    {
+      "id": "feminine/feet/charcoal",
+      "rig": "feminine",
+      "slot": "feet",
+      "key": "charcoal",
+      "label": "Charcoal boots",
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/feminine/feet/charcoal/idle.png",
+        "walk": "assets/feminine/feet/charcoal/walk.png",
+        "run": "assets/feminine/feet/charcoal/run.png"
+      }
+    },
+    {
+      "id": "feminine/legs/brown",
+      "rig": "feminine",
+      "slot": "legs",
+      "key": "brown",
+      "label": "Brown trousers",
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/feminine/legs/brown/idle.png",
+        "walk": "assets/feminine/legs/brown/walk.png",
+        "run": "assets/feminine/legs/brown/run.png"
+      }
+    },
+    {
+      "id": "feminine/feet/brown",
+      "rig": "feminine",
+      "slot": "feet",
+      "key": "brown",
+      "label": "Brown boots",
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/feminine/feet/brown/idle.png",
+        "walk": "assets/feminine/feet/brown/walk.png",
+        "run": "assets/feminine/feet/brown/run.png"
+      }
+    },
+    {
+      "id": "feminine/outer/coffee",
+      "rig": "feminine",
+      "slot": "outer",
+      "key": "coffee",
+      "label": "Coffee cardigan",
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/feminine/outer/coffee/idle.png",
+        "walk": "assets/feminine/outer/coffee/walk.png",
+        "run": "assets/feminine/outer/coffee/run.png"
+      }
+    },
+    {
+      "id": "feminine/outer/gray",
+      "rig": "feminine",
+      "slot": "outer",
+      "key": "gray",
+      "label": "Gray cardigan",
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/feminine/outer/gray/idle.png",
+        "walk": "assets/feminine/outer/gray/walk.png",
+        "run": "assets/feminine/outer/gray/run.png"
+      }
+    },
+    {
+      "id": "masculine/body/peach",
+      "rig": "masculine",
+      "slot": "body",
+      "key": "peach",
+      "label": "Peach",
+      "authors": [
+        "Stephen Challener (Redshrike)",
+        "Eliza Wyatt (DeathsDarling)",
+        "Durrani",
+        "BenCreating"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/masculine/body/peach/idle.png",
+        "walk": "assets/masculine/body/peach/walk.png",
+        "run": "assets/masculine/body/peach/run.png"
+      }
+    },
+    {
+      "id": "masculine/head/peach",
+      "rig": "masculine",
+      "slot": "head",
+      "key": "peach",
+      "label": "Peach",
+      "authors": [
+        "Stephen Challener (Redshrike)",
+        "Eliza Wyatt (DeathsDarling)"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/masculine/head/peach/idle.png",
+        "walk": "assets/masculine/head/peach/walk.png",
+        "run": "assets/masculine/head/peach/run.png"
+      }
+    },
+    {
+      "id": "masculine/body/bronze",
+      "rig": "masculine",
+      "slot": "body",
+      "key": "bronze",
+      "label": "Bronze",
+      "authors": [
+        "Stephen Challener (Redshrike)",
+        "Eliza Wyatt (DeathsDarling)",
+        "Durrani",
+        "BenCreating"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/masculine/body/bronze/idle.png",
+        "walk": "assets/masculine/body/bronze/walk.png",
+        "run": "assets/masculine/body/bronze/run.png"
+      }
+    },
+    {
+      "id": "masculine/head/bronze",
+      "rig": "masculine",
+      "slot": "head",
+      "key": "bronze",
+      "label": "Bronze",
+      "authors": [
+        "Stephen Challener (Redshrike)",
+        "Eliza Wyatt (DeathsDarling)"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/masculine/head/bronze/idle.png",
+        "walk": "assets/masculine/head/bronze/walk.png",
+        "run": "assets/masculine/head/bronze/run.png"
+      }
+    },
+    {
+      "id": "masculine/body/coffee",
+      "rig": "masculine",
+      "slot": "body",
+      "key": "coffee",
+      "label": "Coffee",
+      "authors": [
+        "Stephen Challener (Redshrike)",
+        "Eliza Wyatt (DeathsDarling)",
+        "Durrani",
+        "BenCreating"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/masculine/body/coffee/idle.png",
+        "walk": "assets/masculine/body/coffee/walk.png",
+        "run": "assets/masculine/body/coffee/run.png"
+      }
+    },
+    {
+      "id": "masculine/head/coffee",
+      "rig": "masculine",
+      "slot": "head",
+      "key": "coffee",
+      "label": "Coffee",
+      "authors": [
+        "Stephen Challener (Redshrike)",
+        "Eliza Wyatt (DeathsDarling)"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/masculine/head/coffee/idle.png",
+        "walk": "assets/masculine/head/coffee/walk.png",
+        "run": "assets/masculine/head/coffee/run.png"
+      }
+    },
+    {
+      "id": "masculine/torso/navy",
+      "rig": "masculine",
+      "slot": "torso",
+      "key": "navy",
+      "label": "Navy buttoned shirt",
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/masculine/torso/navy/idle.png",
+        "walk": "assets/masculine/torso/navy/walk.png",
+        "run": "assets/masculine/torso/navy/run.png"
+      }
+    },
+    {
+      "id": "masculine/torso/linen",
+      "rig": "masculine",
+      "slot": "torso",
+      "key": "linen",
+      "label": "Linen shirt",
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/masculine/torso/linen/idle.png",
+        "walk": "assets/masculine/torso/linen/walk.png",
+        "run": "assets/masculine/torso/linen/run.png"
+      }
+    },
+    {
+      "id": "masculine/torso/wine",
+      "rig": "masculine",
+      "slot": "torso",
+      "key": "wine",
+      "label": "Wine buttoned shirt",
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/masculine/torso/wine/idle.png",
+        "walk": "assets/masculine/torso/wine/walk.png",
+        "run": "assets/masculine/torso/wine/run.png"
+      }
+    },
+    {
+      "id": "masculine/torso/forest",
+      "rig": "masculine",
+      "slot": "torso",
+      "key": "forest",
+      "label": "Forest shirt",
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/masculine/torso/forest/idle.png",
+        "walk": "assets/masculine/torso/forest/walk.png",
+        "run": "assets/masculine/torso/forest/run.png"
+      }
+    },
+    {
+      "id": "masculine/legs/charcoal",
+      "rig": "masculine",
+      "slot": "legs",
+      "key": "charcoal",
+      "label": "Charcoal trousers",
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/masculine/legs/charcoal/idle.png",
+        "walk": "assets/masculine/legs/charcoal/walk.png",
+        "run": "assets/masculine/legs/charcoal/run.png"
+      }
+    },
+    {
+      "id": "masculine/feet/charcoal",
+      "rig": "masculine",
+      "slot": "feet",
+      "key": "charcoal",
+      "label": "Charcoal boots",
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/masculine/feet/charcoal/idle.png",
+        "walk": "assets/masculine/feet/charcoal/walk.png",
+        "run": "assets/masculine/feet/charcoal/run.png"
+      }
+    },
+    {
+      "id": "masculine/legs/brown",
+      "rig": "masculine",
+      "slot": "legs",
+      "key": "brown",
+      "label": "Brown trousers",
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/masculine/legs/brown/idle.png",
+        "walk": "assets/masculine/legs/brown/walk.png",
+        "run": "assets/masculine/legs/brown/run.png"
+      }
+    },
+    {
+      "id": "masculine/feet/brown",
+      "rig": "masculine",
+      "slot": "feet",
+      "key": "brown",
+      "label": "Brown boots",
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/masculine/feet/brown/idle.png",
+        "walk": "assets/masculine/feet/brown/walk.png",
+        "run": "assets/masculine/feet/brown/run.png"
+      }
+    },
+    {
+      "id": "masculine/outer/coffee",
+      "rig": "masculine",
+      "slot": "outer",
+      "key": "coffee",
+      "label": "Coffee cardigan",
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/masculine/outer/coffee/idle.png",
+        "walk": "assets/masculine/outer/coffee/walk.png",
+        "run": "assets/masculine/outer/coffee/run.png"
+      }
+    },
+    {
+      "id": "masculine/outer/gray",
+      "rig": "masculine",
+      "slot": "outer",
+      "key": "gray",
+      "label": "Gray cardigan",
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/masculine/outer/gray/idle.png",
+        "walk": "assets/masculine/outer/gray/walk.png",
+        "run": "assets/masculine/outer/gray/run.png"
+      }
+    },
+    {
+      "id": "any/hair/parted-brown",
+      "rig": "any",
+      "slot": "hair",
+      "key": "parted-brown",
+      "label": "Parted \u00b7 brown",
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/any/hair/parted-brown/idle.png",
+        "walk": "assets/any/hair/parted-brown/walk.png",
+        "run": "assets/any/hair/parted-brown/run.png"
+      }
+    },
+    {
+      "id": "any/hair/parted-black",
+      "rig": "any",
+      "slot": "hair",
+      "key": "parted-black",
+      "label": "Parted \u00b7 black",
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/any/hair/parted-black/idle.png",
+        "walk": "assets/any/hair/parted-black/walk.png",
+        "run": "assets/any/hair/parted-black/run.png"
+      }
+    },
+    {
+      "id": "any/hair/bun-brown",
+      "rig": "any",
+      "slot": "hair",
+      "key": "bun-brown",
+      "label": "Bangs and bun \u00b7 brown",
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)",
+        "BlueCarrot16"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/any/hair/bun-brown/idle.png",
+        "walk": "assets/any/hair/bun-brown/walk.png",
+        "run": "assets/any/hair/bun-brown/run.png"
+      }
+    },
+    {
+      "id": "any/hair/bun-black",
+      "rig": "any",
+      "slot": "hair",
+      "key": "bun-black",
+      "label": "Bangs and bun \u00b7 black",
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)",
+        "BlueCarrot16"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/any/hair/bun-black/idle.png",
+        "walk": "assets/any/hair/bun-black/walk.png",
+        "run": "assets/any/hair/bun-black/run.png"
+      }
+    },
+    {
+      "id": "any/hair/locks-brown",
+      "rig": "any",
+      "slot": "hair",
+      "key": "locks-brown",
+      "label": "Dreadlocks \u00b7 brown",
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)",
+        "BlueCarrot16"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/any/hair/locks-brown/idle.png",
+        "walk": "assets/any/hair/locks-brown/walk.png",
+        "run": "assets/any/hair/locks-brown/run.png"
+      }
+    },
+    {
+      "id": "any/hair/locks-black",
+      "rig": "any",
+      "slot": "hair",
+      "key": "locks-black",
+      "label": "Dreadlocks \u00b7 black",
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)",
+        "BlueCarrot16"
+      ],
+      "license": "OGA-BY-3.0",
+      "clips": {
+        "idle": "assets/any/hair/locks-black/idle.png",
+        "walk": "assets/any/hair/locks-black/walk.png",
+        "run": "assets/any/hair/locks-black/run.png"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "assets/feminine/body/peach/idle.png",
+      "upstream": "Characters/Body/Body 01 - Feminine, Thin/Peach/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Body/Body%2001%20-%20Feminine%2C%20Thin/Peach/Idle.png",
+      "bytes": 7224,
+      "sha256": "3223e57fdfdcd502d1123cf4bb3dd3352afe795dc731f41d7bf2fb6dfd931904"
+    },
+    {
+      "path": "assets/feminine/body/peach/walk.png",
+      "upstream": "Characters/Body/Body 01 - Feminine, Thin/Peach/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Body/Body%2001%20-%20Feminine%2C%20Thin/Peach/Walk.png",
+      "bytes": 19745,
+      "sha256": "10f657f0fc0c3f54a4edd75576492d9880415c3e582bb6d893105f6fb00ed47b"
+    },
+    {
+      "path": "assets/feminine/body/peach/run.png",
+      "upstream": "Characters/Body/Body 01 - Feminine, Thin/Peach/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Body/Body%2001%20-%20Feminine%2C%20Thin/Peach/Run.png",
+      "bytes": 21981,
+      "sha256": "702c42c9662c65a93bfc1607e584aa6cdbfd879b22beb98aeae4ff026082fcc8"
+    },
+    {
+      "path": "assets/feminine/head/peach/idle.png",
+      "upstream": "Characters/Head/Head 01 - Feminine/Peach/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Head/Head%2001%20-%20Feminine/Peach/Idle.png",
+      "bytes": 3562,
+      "sha256": "0a40bf47264969f9852e2acb5313dde2fb7f781affb6a08f6945bf0ee58597a1"
+    },
+    {
+      "path": "assets/feminine/head/peach/walk.png",
+      "upstream": "Characters/Head/Head 01 - Feminine/Peach/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Head/Head%2001%20-%20Feminine/Peach/Walk.png",
+      "bytes": 6365,
+      "sha256": "3f7e3c92e1224313602b7db1007f55817479b266f53e028dc0c08a48aa0d0dc2"
+    },
+    {
+      "path": "assets/feminine/head/peach/run.png",
+      "upstream": "Characters/Head/Head 01 - Feminine/Peach/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Head/Head%2001%20-%20Feminine/Peach/Run.png",
+      "bytes": 7167,
+      "sha256": "9e7cb32acbdc62f0c387bc7f951ca896dfeb49e820ae04194b217965deeea948"
+    },
+    {
+      "path": "assets/feminine/body/bronze/idle.png",
+      "upstream": "Characters/Body/Body 01 - Feminine, Thin/Bronze/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Body/Body%2001%20-%20Feminine%2C%20Thin/Bronze/Idle.png",
+      "bytes": 7241,
+      "sha256": "325f40a9a19d6af34d5c7bfd9c60aa6ae29c5e079aaffe3aa61177dd0a34c0ab"
+    },
+    {
+      "path": "assets/feminine/body/bronze/walk.png",
+      "upstream": "Characters/Body/Body 01 - Feminine, Thin/Bronze/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Body/Body%2001%20-%20Feminine%2C%20Thin/Bronze/Walk.png",
+      "bytes": 19487,
+      "sha256": "d96d547198910e730d53c432c9f144e4dceed8bcf7169ba410707bbbe3a61033"
+    },
+    {
+      "path": "assets/feminine/body/bronze/run.png",
+      "upstream": "Characters/Body/Body 01 - Feminine, Thin/Bronze/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Body/Body%2001%20-%20Feminine%2C%20Thin/Bronze/Run.png",
+      "bytes": 21578,
+      "sha256": "e51ea8fbe155c36d478c1bc55bec0f254c84fba93b1068f5f62d512e0f2dcb9e"
+    },
+    {
+      "path": "assets/feminine/head/bronze/idle.png",
+      "upstream": "Characters/Head/Head 01 - Feminine/Bronze/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Head/Head%2001%20-%20Feminine/Bronze/Idle.png",
+      "bytes": 3616,
+      "sha256": "1435b12c9346ea5c60ec9fcec398df3f92b40f99db9d9fc1793e537067edb554"
+    },
+    {
+      "path": "assets/feminine/head/bronze/walk.png",
+      "upstream": "Characters/Head/Head 01 - Feminine/Bronze/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Head/Head%2001%20-%20Feminine/Bronze/Walk.png",
+      "bytes": 6296,
+      "sha256": "61fe6809de97c1a0b2058f464e24460f76baf5c4f984fa71d6ea72341dba0706"
+    },
+    {
+      "path": "assets/feminine/head/bronze/run.png",
+      "upstream": "Characters/Head/Head 01 - Feminine/Bronze/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Head/Head%2001%20-%20Feminine/Bronze/Run.png",
+      "bytes": 7156,
+      "sha256": "d46ebe829360a2db4ba781016bdf87a93a46d201deb2b977cf7b86337ef718bb"
+    },
+    {
+      "path": "assets/feminine/body/coffee/idle.png",
+      "upstream": "Characters/Body/Body 01 - Feminine, Thin/Coffee/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Body/Body%2001%20-%20Feminine%2C%20Thin/Coffee/Idle.png",
+      "bytes": 7089,
+      "sha256": "7c5682d5f4b202042d94dbf690cd53df7055701700ca653528731bb5cdf4e810"
+    },
+    {
+      "path": "assets/feminine/body/coffee/walk.png",
+      "upstream": "Characters/Body/Body 01 - Feminine, Thin/Coffee/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Body/Body%2001%20-%20Feminine%2C%20Thin/Coffee/Walk.png",
+      "bytes": 19499,
+      "sha256": "7ae9bcab825c7902a93f70a4616c686d6b834644607103ffcd20aa36d47c7d80"
+    },
+    {
+      "path": "assets/feminine/body/coffee/run.png",
+      "upstream": "Characters/Body/Body 01 - Feminine, Thin/Coffee/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Body/Body%2001%20-%20Feminine%2C%20Thin/Coffee/Run.png",
+      "bytes": 21706,
+      "sha256": "a0a21c74c80bfe126a43b1492eae7b14885a69f2dea318a574e78ea77a2c0686"
+    },
+    {
+      "path": "assets/feminine/head/coffee/idle.png",
+      "upstream": "Characters/Head/Head 01 - Feminine/Coffee/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Head/Head%2001%20-%20Feminine/Coffee/Idle.png",
+      "bytes": 2580,
+      "sha256": "10e3026377e29bdfe0fedb28d508ae3456b84f89f36e281906f5229da1f17d85"
+    },
+    {
+      "path": "assets/feminine/head/coffee/walk.png",
+      "upstream": "Characters/Head/Head 01 - Feminine/Coffee/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Head/Head%2001%20-%20Feminine/Coffee/Walk.png",
+      "bytes": 3771,
+      "sha256": "082b05a33d78c14804f7320e8b5c13463d893aecf8bb23d53a2067297e531acf"
+    },
+    {
+      "path": "assets/feminine/head/coffee/run.png",
+      "upstream": "Characters/Head/Head 01 - Feminine/Coffee/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Head/Head%2001%20-%20Feminine/Coffee/Run.png",
+      "bytes": 4307,
+      "sha256": "1fcdb746b2a8bc2483319e92018a41bf6dd9bce954d49d2b5c6bb1a211addae3"
+    },
+    {
+      "path": "assets/feminine/torso/navy/idle.png",
+      "upstream": "Characters/Clothing/Feminine, Thin/Torso/Shirt 07 - Buttoned Longsleeve Shirt/Navy/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Feminine%2C%20Thin/Torso/Shirt%2007%20-%20Buttoned%20Longsleeve%20Shirt/Navy/Idle.png",
+      "bytes": 3793,
+      "sha256": "914f0b7cf2e9c3e900a8d6a388b46289600e0668019f3db85536ed1842f5ff99"
+    },
+    {
+      "path": "assets/feminine/torso/navy/walk.png",
+      "upstream": "Characters/Clothing/Feminine, Thin/Torso/Shirt 07 - Buttoned Longsleeve Shirt/Navy/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Feminine%2C%20Thin/Torso/Shirt%2007%20-%20Buttoned%20Longsleeve%20Shirt/Navy/Walk.png",
+      "bytes": 9365,
+      "sha256": "47b32517dfe7034c2393fea98f07c8afe2a819cd7e1ee1420e5897aafe8c0d14"
+    },
+    {
+      "path": "assets/feminine/torso/navy/run.png",
+      "upstream": "Characters/Clothing/Feminine, Thin/Torso/Shirt 07 - Buttoned Longsleeve Shirt/Navy/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Feminine%2C%20Thin/Torso/Shirt%2007%20-%20Buttoned%20Longsleeve%20Shirt/Navy/Run.png",
+      "bytes": 10200,
+      "sha256": "1d43aaab335a25f07ae23693ab6b72e117966c829de56c217b470d7d279040cf"
+    },
+    {
+      "path": "assets/feminine/torso/linen/idle.png",
+      "upstream": "Characters/Clothing/Feminine, Thin/Torso/Shirt 01 - Longsleeve Shirt/Linen/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Feminine%2C%20Thin/Torso/Shirt%2001%20-%20Longsleeve%20Shirt/Linen/Idle.png",
+      "bytes": 5043,
+      "sha256": "750cf03bf31b495c3af2367aa15db272c431e9d59f12a745ce71d8b3984875f1"
+    },
+    {
+      "path": "assets/feminine/torso/linen/walk.png",
+      "upstream": "Characters/Clothing/Feminine, Thin/Torso/Shirt 01 - Longsleeve Shirt/Linen/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Feminine%2C%20Thin/Torso/Shirt%2001%20-%20Longsleeve%20Shirt/Linen/Walk.png",
+      "bytes": 12462,
+      "sha256": "6aa3a2dee64c354a9ef63d0972b2e7636f0d40e7406e84581fa01c03c3e9aacd"
+    },
+    {
+      "path": "assets/feminine/torso/linen/run.png",
+      "upstream": "Characters/Clothing/Feminine, Thin/Torso/Shirt 01 - Longsleeve Shirt/Linen/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Feminine%2C%20Thin/Torso/Shirt%2001%20-%20Longsleeve%20Shirt/Linen/Run.png",
+      "bytes": 14661,
+      "sha256": "a8dfd79e698e5138b3f5f452e5653c466a49f976699b8ff7ed830f3eb4b77dce"
+    },
+    {
+      "path": "assets/feminine/torso/wine/idle.png",
+      "upstream": "Characters/Clothing/Feminine, Thin/Torso/Shirt 07 - Buttoned Longsleeve Shirt/Wine/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Feminine%2C%20Thin/Torso/Shirt%2007%20-%20Buttoned%20Longsleeve%20Shirt/Wine/Idle.png",
+      "bytes": 3914,
+      "sha256": "eacebcb186661ddb371210ef8b13e13a83188a5581de948c179803587fc869ae"
+    },
+    {
+      "path": "assets/feminine/torso/wine/walk.png",
+      "upstream": "Characters/Clothing/Feminine, Thin/Torso/Shirt 07 - Buttoned Longsleeve Shirt/Wine/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Feminine%2C%20Thin/Torso/Shirt%2007%20-%20Buttoned%20Longsleeve%20Shirt/Wine/Walk.png",
+      "bytes": 9739,
+      "sha256": "7211920eae64e9acb0724d75dce68b139187b83ada2729a913588f6dc724e3ce"
+    },
+    {
+      "path": "assets/feminine/torso/wine/run.png",
+      "upstream": "Characters/Clothing/Feminine, Thin/Torso/Shirt 07 - Buttoned Longsleeve Shirt/Wine/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Feminine%2C%20Thin/Torso/Shirt%2007%20-%20Buttoned%20Longsleeve%20Shirt/Wine/Run.png",
+      "bytes": 10360,
+      "sha256": "5262de721df3bc4cb1bc3814d5167084b5fd2bba2736a4b8573cc75b9654755a"
+    },
+    {
+      "path": "assets/feminine/torso/forest/idle.png",
+      "upstream": "Characters/Clothing/Feminine, Thin/Torso/Shirt 01 - Longsleeve Shirt/Forest/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Feminine%2C%20Thin/Torso/Shirt%2001%20-%20Longsleeve%20Shirt/Forest/Idle.png",
+      "bytes": 5146,
+      "sha256": "d8c8e8925140ea450c86a05a53daa822167b301958e971a1d5fd4788d5c6ffe2"
+    },
+    {
+      "path": "assets/feminine/torso/forest/walk.png",
+      "upstream": "Characters/Clothing/Feminine, Thin/Torso/Shirt 01 - Longsleeve Shirt/Forest/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Feminine%2C%20Thin/Torso/Shirt%2001%20-%20Longsleeve%20Shirt/Forest/Walk.png",
+      "bytes": 12548,
+      "sha256": "ff74e3b9d9934aba6f9ad9351c0855f5bdc958ce3fa50bce793345a3ac47c1f0"
+    },
+    {
+      "path": "assets/feminine/torso/forest/run.png",
+      "upstream": "Characters/Clothing/Feminine, Thin/Torso/Shirt 01 - Longsleeve Shirt/Forest/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Feminine%2C%20Thin/Torso/Shirt%2001%20-%20Longsleeve%20Shirt/Forest/Run.png",
+      "bytes": 14547,
+      "sha256": "ea9fff8dd5252f94194684786807b8e7ea03088db29b0c82e4fa882e32571206"
+    },
+    {
+      "path": "assets/feminine/legs/charcoal/idle.png",
+      "upstream": "Characters/Clothing/Feminine, Thin/Legs/Pants 03 - Pants/Charcoal/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Feminine%2C%20Thin/Legs/Pants%2003%20-%20Pants/Charcoal/Idle.png",
+      "bytes": 3901,
+      "sha256": "b57e94923fc6bc496e58c40c453b08688282ca1c3b2a33f24550347a00aa37d5"
+    },
+    {
+      "path": "assets/feminine/legs/charcoal/walk.png",
+      "upstream": "Characters/Clothing/Feminine, Thin/Legs/Pants 03 - Pants/Charcoal/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Feminine%2C%20Thin/Legs/Pants%2003%20-%20Pants/Charcoal/Walk.png",
+      "bytes": 10192,
+      "sha256": "5708ee97ae95d419b6b0809597fe6b69100de78a69e9ecb62bd318860eb4006c"
+    },
+    {
+      "path": "assets/feminine/legs/charcoal/run.png",
+      "upstream": "Characters/Clothing/Feminine, Thin/Legs/Pants 03 - Pants/Charcoal/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Feminine%2C%20Thin/Legs/Pants%2003%20-%20Pants/Charcoal/Run.png",
+      "bytes": 12988,
+      "sha256": "82591c86da91116633e220ca2cd8009dd31ab79946c59e6693add197e139780e"
+    },
+    {
+      "path": "assets/feminine/feet/charcoal/idle.png",
+      "upstream": "Characters/Clothing/Feminine, Thin/Feet/Shoes 02 - Boots/Charcoal/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Feminine%2C%20Thin/Feet/Shoes%2002%20-%20Boots/Charcoal/Idle.png",
+      "bytes": 2547,
+      "sha256": "2313e6e820cc5241e22107708c778308eb673567bac1b53c325cab8e4f33c60f"
+    },
+    {
+      "path": "assets/feminine/feet/charcoal/walk.png",
+      "upstream": "Characters/Clothing/Feminine, Thin/Feet/Shoes 02 - Boots/Charcoal/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Feminine%2C%20Thin/Feet/Shoes%2002%20-%20Boots/Charcoal/Walk.png",
+      "bytes": 8793,
+      "sha256": "b438809de7f0d5510cf0546d863572384a92427fabd7a8fdcfa4fc885a6b63e2"
+    },
+    {
+      "path": "assets/feminine/feet/charcoal/run.png",
+      "upstream": "Characters/Clothing/Feminine, Thin/Feet/Shoes 02 - Boots/Charcoal/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Feminine%2C%20Thin/Feet/Shoes%2002%20-%20Boots/Charcoal/Run.png",
+      "bytes": 10926,
+      "sha256": "1675b65816375af731722a932dcafff8f89b818dbf3d0add1cf59ea3ef0922f4"
+    },
+    {
+      "path": "assets/feminine/legs/brown/idle.png",
+      "upstream": "Characters/Clothing/Feminine, Thin/Legs/Pants 03 - Pants/Brown/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Feminine%2C%20Thin/Legs/Pants%2003%20-%20Pants/Brown/Idle.png",
+      "bytes": 3925,
+      "sha256": "fa62d95def714e6b1ab086239aa5e49fa43c0975e49fdd43b8e8e9f779a719d9"
+    },
+    {
+      "path": "assets/feminine/legs/brown/walk.png",
+      "upstream": "Characters/Clothing/Feminine, Thin/Legs/Pants 03 - Pants/Brown/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Feminine%2C%20Thin/Legs/Pants%2003%20-%20Pants/Brown/Walk.png",
+      "bytes": 10203,
+      "sha256": "8a970220a5742c5dd4d4242aa5e4c33894475c1d6dc9164a8ce57ec481ce3459"
+    },
+    {
+      "path": "assets/feminine/legs/brown/run.png",
+      "upstream": "Characters/Clothing/Feminine, Thin/Legs/Pants 03 - Pants/Brown/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Feminine%2C%20Thin/Legs/Pants%2003%20-%20Pants/Brown/Run.png",
+      "bytes": 12977,
+      "sha256": "6c9e67d99616ab0cf74f6a83596f5e646e37ca4e739f653bb58927e2ad72ee3a"
+    },
+    {
+      "path": "assets/feminine/feet/brown/idle.png",
+      "upstream": "Characters/Clothing/Feminine, Thin/Feet/Shoes 02 - Boots/Brown/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Feminine%2C%20Thin/Feet/Shoes%2002%20-%20Boots/Brown/Idle.png",
+      "bytes": 2536,
+      "sha256": "ca1991e470b4c84a66c18f836b37f6c240f2ba7dc5c790c9c2a97092623a8a30"
+    },
+    {
+      "path": "assets/feminine/feet/brown/walk.png",
+      "upstream": "Characters/Clothing/Feminine, Thin/Feet/Shoes 02 - Boots/Brown/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Feminine%2C%20Thin/Feet/Shoes%2002%20-%20Boots/Brown/Walk.png",
+      "bytes": 8878,
+      "sha256": "cb37568aafb973a01ff121b39aa4fda9b74e981eed5c0ccdbd64a78319cb27ad"
+    },
+    {
+      "path": "assets/feminine/feet/brown/run.png",
+      "upstream": "Characters/Clothing/Feminine, Thin/Feet/Shoes 02 - Boots/Brown/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Feminine%2C%20Thin/Feet/Shoes%2002%20-%20Boots/Brown/Run.png",
+      "bytes": 11001,
+      "sha256": "fe160c38a9db818fa60f9a83477a61db927b4ad26b5e5e107091a0584e1ed21b"
+    },
+    {
+      "path": "assets/feminine/outer/coffee/idle.png",
+      "upstream": "Characters/Clothing/Feminine, Thin/Torso 2/Sweater 01 - Cardigan/Coffee/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Feminine%2C%20Thin/Torso%202/Sweater%2001%20-%20Cardigan/Coffee/Idle.png",
+      "bytes": 3865,
+      "sha256": "dfa2e960197c519f1f93fb21da101e152fcc8cea6cb876f440ff5cf5508d1b9a"
+    },
+    {
+      "path": "assets/feminine/outer/coffee/walk.png",
+      "upstream": "Characters/Clothing/Feminine, Thin/Torso 2/Sweater 01 - Cardigan/Coffee/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Feminine%2C%20Thin/Torso%202/Sweater%2001%20-%20Cardigan/Coffee/Walk.png",
+      "bytes": 9248,
+      "sha256": "eb58e51fd729f850e77ef167294a11ed4a6ddde1f5a7c6a9a41a89e1202531cb"
+    },
+    {
+      "path": "assets/feminine/outer/coffee/run.png",
+      "upstream": "Characters/Clothing/Feminine, Thin/Torso 2/Sweater 01 - Cardigan/Coffee/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Feminine%2C%20Thin/Torso%202/Sweater%2001%20-%20Cardigan/Coffee/Run.png",
+      "bytes": 10177,
+      "sha256": "885dc977996662a3d6c1b4be5fdcd5301922bc00df3ed2e767fbed7c969ccb7e"
+    },
+    {
+      "path": "assets/feminine/outer/gray/idle.png",
+      "upstream": "Characters/Clothing/Feminine, Thin/Torso 2/Sweater 01 - Cardigan/Gray/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Feminine%2C%20Thin/Torso%202/Sweater%2001%20-%20Cardigan/Gray/Idle.png",
+      "bytes": 3848,
+      "sha256": "58f7868a9f79bcc8f19c61e3b38847dbb9f40b63086ba7da148f19868e1ddea1"
+    },
+    {
+      "path": "assets/feminine/outer/gray/walk.png",
+      "upstream": "Characters/Clothing/Feminine, Thin/Torso 2/Sweater 01 - Cardigan/Gray/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Feminine%2C%20Thin/Torso%202/Sweater%2001%20-%20Cardigan/Gray/Walk.png",
+      "bytes": 9195,
+      "sha256": "1bdb39d5e86c8b19db8f32e0bb0a7d2081b45dc1fdb6d4f2e6db1b3dd15f14ae"
+    },
+    {
+      "path": "assets/feminine/outer/gray/run.png",
+      "upstream": "Characters/Clothing/Feminine, Thin/Torso 2/Sweater 01 - Cardigan/Gray/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Feminine%2C%20Thin/Torso%202/Sweater%2001%20-%20Cardigan/Gray/Run.png",
+      "bytes": 10194,
+      "sha256": "5be3771e035f0e3eb320961d657a7a0ffedb5f5de4f068c76b6b1b3bb916d783"
+    },
+    {
+      "path": "assets/masculine/body/peach/idle.png",
+      "upstream": "Characters/Body/Body 02 - Masculine, Thin/Peach/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Body/Body%2002%20-%20Masculine%2C%20Thin/Peach/Idle.png",
+      "bytes": 7065,
+      "sha256": "9daf54a82bb4a231676f5a75b975927d3379353a552d4231b361ee3a5b271906"
+    },
+    {
+      "path": "assets/masculine/body/peach/walk.png",
+      "upstream": "Characters/Body/Body 02 - Masculine, Thin/Peach/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Body/Body%2002%20-%20Masculine%2C%20Thin/Peach/Walk.png",
+      "bytes": 19247,
+      "sha256": "bb94ad0c1978a27532e8f257e97725f8bb82a646a065ad1fb488f5ff8ced62d5"
+    },
+    {
+      "path": "assets/masculine/body/peach/run.png",
+      "upstream": "Characters/Body/Body 02 - Masculine, Thin/Peach/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Body/Body%2002%20-%20Masculine%2C%20Thin/Peach/Run.png",
+      "bytes": 21788,
+      "sha256": "62b7ecdc9f3972d70bb0958dbd3b51edfc7b1d3dbdf82aaa98bfb266bd961e3b"
+    },
+    {
+      "path": "assets/masculine/head/peach/idle.png",
+      "upstream": "Characters/Head/Head 02 - Masculine/Peach/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Head/Head%2002%20-%20Masculine/Peach/Idle.png",
+      "bytes": 4462,
+      "sha256": "6f0d0ac9e24a5e85781628d03c7d1419aaf6dda8d5dc56d0f93d91cd5cff5e4f"
+    },
+    {
+      "path": "assets/masculine/head/peach/walk.png",
+      "upstream": "Characters/Head/Head 02 - Masculine/Peach/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Head/Head%2002%20-%20Masculine/Peach/Walk.png",
+      "bytes": 7145,
+      "sha256": "05ee4870e226b71600f368b7e4c83a8454df2fc8cf80e61080d9653cca30cf30"
+    },
+    {
+      "path": "assets/masculine/head/peach/run.png",
+      "upstream": "Characters/Head/Head 02 - Masculine/Peach/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Head/Head%2002%20-%20Masculine/Peach/Run.png",
+      "bytes": 8072,
+      "sha256": "973e798de665dfa5250050230d01dda1b5c18bc16796b291374313bb47f6bbd1"
+    },
+    {
+      "path": "assets/masculine/body/bronze/idle.png",
+      "upstream": "Characters/Body/Body 02 - Masculine, Thin/Bronze/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Body/Body%2002%20-%20Masculine%2C%20Thin/Bronze/Idle.png",
+      "bytes": 7005,
+      "sha256": "250b23baedd1995e1ca94b0d3e2174ab5fecbd809a6cafc38bdc9215e66e6662"
+    },
+    {
+      "path": "assets/masculine/body/bronze/walk.png",
+      "upstream": "Characters/Body/Body 02 - Masculine, Thin/Bronze/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Body/Body%2002%20-%20Masculine%2C%20Thin/Bronze/Walk.png",
+      "bytes": 19177,
+      "sha256": "5866412e454799201274a823fcb78c1bd6c213afeb24bfbc41374be931a4e0ef"
+    },
+    {
+      "path": "assets/masculine/body/bronze/run.png",
+      "upstream": "Characters/Body/Body 02 - Masculine, Thin/Bronze/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Body/Body%2002%20-%20Masculine%2C%20Thin/Bronze/Run.png",
+      "bytes": 21321,
+      "sha256": "966741a3da7d314dc9c84ab8a48b3cfb5061f3ccb546bb610821f58049dc4dab"
+    },
+    {
+      "path": "assets/masculine/head/bronze/idle.png",
+      "upstream": "Characters/Head/Head 02 - Masculine/Bronze/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Head/Head%2002%20-%20Masculine/Bronze/Idle.png",
+      "bytes": 4587,
+      "sha256": "36b02c06cb4394e589da3eeaf69572dc93480c60a0b35e45cabc3a93e84f08d3"
+    },
+    {
+      "path": "assets/masculine/head/bronze/walk.png",
+      "upstream": "Characters/Head/Head 02 - Masculine/Bronze/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Head/Head%2002%20-%20Masculine/Bronze/Walk.png",
+      "bytes": 7148,
+      "sha256": "3c842f30cc0c4eaa9f3a18d44339cbb64da6b20f273dac857f50aaa8d3ef53c2"
+    },
+    {
+      "path": "assets/masculine/head/bronze/run.png",
+      "upstream": "Characters/Head/Head 02 - Masculine/Bronze/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Head/Head%2002%20-%20Masculine/Bronze/Run.png",
+      "bytes": 8176,
+      "sha256": "82a1cd1f21e09ac044494969d20b559a10410d20cd739624a956700e274fb928"
+    },
+    {
+      "path": "assets/masculine/body/coffee/idle.png",
+      "upstream": "Characters/Body/Body 02 - Masculine, Thin/Coffee/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Body/Body%2002%20-%20Masculine%2C%20Thin/Coffee/Idle.png",
+      "bytes": 6972,
+      "sha256": "8b5c47ecd6f7a683984ea41db6ebff068001c8e890e911524748b66f81fcfb7d"
+    },
+    {
+      "path": "assets/masculine/body/coffee/walk.png",
+      "upstream": "Characters/Body/Body 02 - Masculine, Thin/Coffee/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Body/Body%2002%20-%20Masculine%2C%20Thin/Coffee/Walk.png",
+      "bytes": 19082,
+      "sha256": "eed40270118ec693d1251264743a1629e0a8fb5db1a6345f4516ea0db36ef1a4"
+    },
+    {
+      "path": "assets/masculine/body/coffee/run.png",
+      "upstream": "Characters/Body/Body 02 - Masculine, Thin/Coffee/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Body/Body%2002%20-%20Masculine%2C%20Thin/Coffee/Run.png",
+      "bytes": 21367,
+      "sha256": "54dcd0c252d823f7f93357c701717635f79626b94eca58eed19b947e9e6760be"
+    },
+    {
+      "path": "assets/masculine/head/coffee/idle.png",
+      "upstream": "Characters/Head/Head 02 - Masculine/Coffee/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Head/Head%2002%20-%20Masculine/Coffee/Idle.png",
+      "bytes": 3678,
+      "sha256": "7cffce0850949903cab1524b5d794f471eef706deec78a4e7f8deeab09c588b7"
+    },
+    {
+      "path": "assets/masculine/head/coffee/walk.png",
+      "upstream": "Characters/Head/Head 02 - Masculine/Coffee/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Head/Head%2002%20-%20Masculine/Coffee/Walk.png",
+      "bytes": 4901,
+      "sha256": "21e89fed54695264807577276cc02424295aec6f074f1d19d40d7eb8b80db29a"
+    },
+    {
+      "path": "assets/masculine/head/coffee/run.png",
+      "upstream": "Characters/Head/Head 02 - Masculine/Coffee/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Head/Head%2002%20-%20Masculine/Coffee/Run.png",
+      "bytes": 5626,
+      "sha256": "4f80b4202a58e55cf8dfd581eb6657596d4dcb4b2c94c2fd74e6e804351a487e"
+    },
+    {
+      "path": "assets/masculine/torso/navy/idle.png",
+      "upstream": "Characters/Clothing/Masculine, Thin/Torso/Shirt 07 - Buttoned Longsleeve Shirt/Navy/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Masculine%2C%20Thin/Torso/Shirt%2007%20-%20Buttoned%20Longsleeve%20Shirt/Navy/Idle.png",
+      "bytes": 5026,
+      "sha256": "aa1aa12321bd4a27c84be416fc4350cea6d349da43c4332f006c4cbef66ad643"
+    },
+    {
+      "path": "assets/masculine/torso/navy/walk.png",
+      "upstream": "Characters/Clothing/Masculine, Thin/Torso/Shirt 07 - Buttoned Longsleeve Shirt/Navy/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Masculine%2C%20Thin/Torso/Shirt%2007%20-%20Buttoned%20Longsleeve%20Shirt/Navy/Walk.png",
+      "bytes": 11917,
+      "sha256": "99a1635ba116ceedf6eb62e51c3eff841ac16ea30cba6d19aa13de4a0130b8d5"
+    },
+    {
+      "path": "assets/masculine/torso/navy/run.png",
+      "upstream": "Characters/Clothing/Masculine, Thin/Torso/Shirt 07 - Buttoned Longsleeve Shirt/Navy/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Masculine%2C%20Thin/Torso/Shirt%2007%20-%20Buttoned%20Longsleeve%20Shirt/Navy/Run.png",
+      "bytes": 14376,
+      "sha256": "a2fac6b250d36bd2607de74c55ece68cb3ee2d06dae323ff7c5aa910ae89f79d"
+    },
+    {
+      "path": "assets/masculine/torso/linen/idle.png",
+      "upstream": "Characters/Clothing/Masculine, Thin/Torso/Shirt 01 - Longsleeve Shirt/Linen/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Masculine%2C%20Thin/Torso/Shirt%2001%20-%20Longsleeve%20Shirt/Linen/Idle.png",
+      "bytes": 5032,
+      "sha256": "8e01f37113a7518dce5ca96b50a1cbd805c39cdca7458b37e10e1c47c1d8052d"
+    },
+    {
+      "path": "assets/masculine/torso/linen/walk.png",
+      "upstream": "Characters/Clothing/Masculine, Thin/Torso/Shirt 01 - Longsleeve Shirt/Linen/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Masculine%2C%20Thin/Torso/Shirt%2001%20-%20Longsleeve%20Shirt/Linen/Walk.png",
+      "bytes": 11872,
+      "sha256": "6d3d77508b325dd2180cf9bffa31ee1d2556d2668f09514d745186c03aae97a9"
+    },
+    {
+      "path": "assets/masculine/torso/linen/run.png",
+      "upstream": "Characters/Clothing/Masculine, Thin/Torso/Shirt 01 - Longsleeve Shirt/Linen/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Masculine%2C%20Thin/Torso/Shirt%2001%20-%20Longsleeve%20Shirt/Linen/Run.png",
+      "bytes": 13755,
+      "sha256": "931ec6f5508db57002172f5009d7165951f03294f57d68ca32c5bca8f6b3e30c"
+    },
+    {
+      "path": "assets/masculine/torso/wine/idle.png",
+      "upstream": "Characters/Clothing/Masculine, Thin/Torso/Shirt 07 - Buttoned Longsleeve Shirt/Wine/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Masculine%2C%20Thin/Torso/Shirt%2007%20-%20Buttoned%20Longsleeve%20Shirt/Wine/Idle.png",
+      "bytes": 5024,
+      "sha256": "1b80c9ebefff0f186b0551555bb95e4b1d93c02a4f9d43cae6d24f3fc50b2381"
+    },
+    {
+      "path": "assets/masculine/torso/wine/walk.png",
+      "upstream": "Characters/Clothing/Masculine, Thin/Torso/Shirt 07 - Buttoned Longsleeve Shirt/Wine/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Masculine%2C%20Thin/Torso/Shirt%2007%20-%20Buttoned%20Longsleeve%20Shirt/Wine/Walk.png",
+      "bytes": 11850,
+      "sha256": "a0780c782164da4d28912621bbc610e823b3caedbabfad2cebeec097d6106c1e"
+    },
+    {
+      "path": "assets/masculine/torso/wine/run.png",
+      "upstream": "Characters/Clothing/Masculine, Thin/Torso/Shirt 07 - Buttoned Longsleeve Shirt/Wine/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Masculine%2C%20Thin/Torso/Shirt%2007%20-%20Buttoned%20Longsleeve%20Shirt/Wine/Run.png",
+      "bytes": 14557,
+      "sha256": "b7c82124f3b92ff42d4e6eeaeae6a20e03a7495b3785c724c76c6ac40d14fbb6"
+    },
+    {
+      "path": "assets/masculine/torso/forest/idle.png",
+      "upstream": "Characters/Clothing/Masculine, Thin/Torso/Shirt 01 - Longsleeve Shirt/Forest/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Masculine%2C%20Thin/Torso/Shirt%2001%20-%20Longsleeve%20Shirt/Forest/Idle.png",
+      "bytes": 5090,
+      "sha256": "0a5015b1e6ecd757fb24dda6a101273c4b6a017b8327a367a13bfeee39c283dc"
+    },
+    {
+      "path": "assets/masculine/torso/forest/walk.png",
+      "upstream": "Characters/Clothing/Masculine, Thin/Torso/Shirt 01 - Longsleeve Shirt/Forest/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Masculine%2C%20Thin/Torso/Shirt%2001%20-%20Longsleeve%20Shirt/Forest/Walk.png",
+      "bytes": 11797,
+      "sha256": "e179c20c8ec775d733f26106ac5e797e9941c4605d1d88848dbfa47a8e8ea376"
+    },
+    {
+      "path": "assets/masculine/torso/forest/run.png",
+      "upstream": "Characters/Clothing/Masculine, Thin/Torso/Shirt 01 - Longsleeve Shirt/Forest/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Masculine%2C%20Thin/Torso/Shirt%2001%20-%20Longsleeve%20Shirt/Forest/Run.png",
+      "bytes": 13487,
+      "sha256": "07360d54df152ac3947bf09d47ddcb612c6c58c111bd66e24304ae8a9d19349c"
+    },
+    {
+      "path": "assets/masculine/legs/charcoal/idle.png",
+      "upstream": "Characters/Clothing/Masculine, Thin/Legs/Pants 03 - Pants/Charcoal/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Masculine%2C%20Thin/Legs/Pants%2003%20-%20Pants/Charcoal/Idle.png",
+      "bytes": 3830,
+      "sha256": "1bfc4fed4cc4d664af9cde6ed35e3ef6542c0f089298de8277045eafab96d96c"
+    },
+    {
+      "path": "assets/masculine/legs/charcoal/walk.png",
+      "upstream": "Characters/Clothing/Masculine, Thin/Legs/Pants 03 - Pants/Charcoal/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Masculine%2C%20Thin/Legs/Pants%2003%20-%20Pants/Charcoal/Walk.png",
+      "bytes": 10184,
+      "sha256": "3fd8159bbf3df35480df09cba228ca7e3ec55ee8e3a2781848373ac781d7a6ab"
+    },
+    {
+      "path": "assets/masculine/legs/charcoal/run.png",
+      "upstream": "Characters/Clothing/Masculine, Thin/Legs/Pants 03 - Pants/Charcoal/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Masculine%2C%20Thin/Legs/Pants%2003%20-%20Pants/Charcoal/Run.png",
+      "bytes": 12765,
+      "sha256": "84bd3d8ebe9fe87d2366b697826714fda2d5f0f271706b871db7c28d1a331ff8"
+    },
+    {
+      "path": "assets/masculine/feet/charcoal/idle.png",
+      "upstream": "Characters/Clothing/Masculine, Thin/Feet/Shoes 02 - Boots/Charcoal/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Masculine%2C%20Thin/Feet/Shoes%2002%20-%20Boots/Charcoal/Idle.png",
+      "bytes": 2547,
+      "sha256": "2313e6e820cc5241e22107708c778308eb673567bac1b53c325cab8e4f33c60f"
+    },
+    {
+      "path": "assets/masculine/feet/charcoal/walk.png",
+      "upstream": "Characters/Clothing/Masculine, Thin/Feet/Shoes 02 - Boots/Charcoal/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Masculine%2C%20Thin/Feet/Shoes%2002%20-%20Boots/Charcoal/Walk.png",
+      "bytes": 8793,
+      "sha256": "b438809de7f0d5510cf0546d863572384a92427fabd7a8fdcfa4fc885a6b63e2"
+    },
+    {
+      "path": "assets/masculine/feet/charcoal/run.png",
+      "upstream": "Characters/Clothing/Masculine, Thin/Feet/Shoes 02 - Boots/Charcoal/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Masculine%2C%20Thin/Feet/Shoes%2002%20-%20Boots/Charcoal/Run.png",
+      "bytes": 10926,
+      "sha256": "1675b65816375af731722a932dcafff8f89b818dbf3d0add1cf59ea3ef0922f4"
+    },
+    {
+      "path": "assets/masculine/legs/brown/idle.png",
+      "upstream": "Characters/Clothing/Masculine, Thin/Legs/Pants 03 - Pants/Brown/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Masculine%2C%20Thin/Legs/Pants%2003%20-%20Pants/Brown/Idle.png",
+      "bytes": 3853,
+      "sha256": "65c970942c766428c59f00d65d92a0670dfa12a5687b7377609be58f0c03c36f"
+    },
+    {
+      "path": "assets/masculine/legs/brown/walk.png",
+      "upstream": "Characters/Clothing/Masculine, Thin/Legs/Pants 03 - Pants/Brown/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Masculine%2C%20Thin/Legs/Pants%2003%20-%20Pants/Brown/Walk.png",
+      "bytes": 10170,
+      "sha256": "5055d7a9a6b824a21dbb0a4a01f7dc4ca285724a2883bb5416eec1db3f229382"
+    },
+    {
+      "path": "assets/masculine/legs/brown/run.png",
+      "upstream": "Characters/Clothing/Masculine, Thin/Legs/Pants 03 - Pants/Brown/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Masculine%2C%20Thin/Legs/Pants%2003%20-%20Pants/Brown/Run.png",
+      "bytes": 12760,
+      "sha256": "a370d7afa45498a057128bcb0d8dbf964fdb71cb661f901162365cb980687f9d"
+    },
+    {
+      "path": "assets/masculine/feet/brown/idle.png",
+      "upstream": "Characters/Clothing/Masculine, Thin/Feet/Shoes 02 - Boots/Brown/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Masculine%2C%20Thin/Feet/Shoes%2002%20-%20Boots/Brown/Idle.png",
+      "bytes": 2536,
+      "sha256": "ca1991e470b4c84a66c18f836b37f6c240f2ba7dc5c790c9c2a97092623a8a30"
+    },
+    {
+      "path": "assets/masculine/feet/brown/walk.png",
+      "upstream": "Characters/Clothing/Masculine, Thin/Feet/Shoes 02 - Boots/Brown/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Masculine%2C%20Thin/Feet/Shoes%2002%20-%20Boots/Brown/Walk.png",
+      "bytes": 8878,
+      "sha256": "cb37568aafb973a01ff121b39aa4fda9b74e981eed5c0ccdbd64a78319cb27ad"
+    },
+    {
+      "path": "assets/masculine/feet/brown/run.png",
+      "upstream": "Characters/Clothing/Masculine, Thin/Feet/Shoes 02 - Boots/Brown/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Masculine%2C%20Thin/Feet/Shoes%2002%20-%20Boots/Brown/Run.png",
+      "bytes": 11001,
+      "sha256": "fe160c38a9db818fa60f9a83477a61db927b4ad26b5e5e107091a0584e1ed21b"
+    },
+    {
+      "path": "assets/masculine/outer/coffee/idle.png",
+      "upstream": "Characters/Clothing/Masculine, Thin/Torso 2/Sweater 01 - Cardigan/Coffee/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Masculine%2C%20Thin/Torso%202/Sweater%2001%20-%20Cardigan/Coffee/Idle.png",
+      "bytes": 3671,
+      "sha256": "146957ccb4530f44b08ebf5a86a021d08cc815a584917bc4065c9369875bd1eb"
+    },
+    {
+      "path": "assets/masculine/outer/coffee/walk.png",
+      "upstream": "Characters/Clothing/Masculine, Thin/Torso 2/Sweater 01 - Cardigan/Coffee/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Masculine%2C%20Thin/Torso%202/Sweater%2001%20-%20Cardigan/Coffee/Walk.png",
+      "bytes": 8797,
+      "sha256": "70529daaacfecdb15a281905e136087e3eab705c0f95fa71d511b982ab51a1bf"
+    },
+    {
+      "path": "assets/masculine/outer/coffee/run.png",
+      "upstream": "Characters/Clothing/Masculine, Thin/Torso 2/Sweater 01 - Cardigan/Coffee/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Masculine%2C%20Thin/Torso%202/Sweater%2001%20-%20Cardigan/Coffee/Run.png",
+      "bytes": 10004,
+      "sha256": "b999e88df34afba005e3707394249f4f248d76e3ff49e77ce5344bdc34c9446f"
+    },
+    {
+      "path": "assets/masculine/outer/gray/idle.png",
+      "upstream": "Characters/Clothing/Masculine, Thin/Torso 2/Sweater 01 - Cardigan/Gray/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Masculine%2C%20Thin/Torso%202/Sweater%2001%20-%20Cardigan/Gray/Idle.png",
+      "bytes": 3769,
+      "sha256": "c9fd49c1d84a79c5d4995a5c086d851ace268793a8526bd14e273d9cac7aa4ce"
+    },
+    {
+      "path": "assets/masculine/outer/gray/walk.png",
+      "upstream": "Characters/Clothing/Masculine, Thin/Torso 2/Sweater 01 - Cardigan/Gray/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Masculine%2C%20Thin/Torso%202/Sweater%2001%20-%20Cardigan/Gray/Walk.png",
+      "bytes": 8767,
+      "sha256": "eacc0ebe80296fdb1f26fd8441d758847ba1496eec760ab9d893439d75e721a8"
+    },
+    {
+      "path": "assets/masculine/outer/gray/run.png",
+      "upstream": "Characters/Clothing/Masculine, Thin/Torso 2/Sweater 01 - Cardigan/Gray/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Masculine%2C%20Thin/Torso%202/Sweater%2001%20-%20Cardigan/Gray/Run.png",
+      "bytes": 9975,
+      "sha256": "43cd1864711cd279a9b7926b7a15d1ba23b28f24f5e60a27f644ee13cda69431"
+    },
+    {
+      "path": "assets/any/hair/parted-brown/idle.png",
+      "upstream": "Characters/Hair/Short 02 - Parted/Brown/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Hair/Short%2002%20-%20Parted/Brown/Idle.png",
+      "bytes": 4676,
+      "sha256": "1f7bd6466221194cacce2d05fcb0497daa8ff190f1273234e259266fafac908d"
+    },
+    {
+      "path": "assets/any/hair/parted-brown/walk.png",
+      "upstream": "Characters/Hair/Short 02 - Parted/Brown/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Hair/Short%2002%20-%20Parted/Brown/Walk.png",
+      "bytes": 7642,
+      "sha256": "9b0ca8bf4368acd60f8506aa99407b8b33fe6f214d6c973b33962a81efb18325"
+    },
+    {
+      "path": "assets/any/hair/parted-brown/run.png",
+      "upstream": "Characters/Hair/Short 02 - Parted/Brown/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Hair/Short%2002%20-%20Parted/Brown/Run.png",
+      "bytes": 8879,
+      "sha256": "4947d3dd6c34a9fc02e918369421c86e30bb5b3851520c4b90d976bb36162d51"
+    },
+    {
+      "path": "assets/any/hair/parted-black/idle.png",
+      "upstream": "Characters/Hair/Short 02 - Parted/Black/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Hair/Short%2002%20-%20Parted/Black/Idle.png",
+      "bytes": 4708,
+      "sha256": "1e78ea3265aa01653dc588a13f08651aafaa5aad289e4d151e4114aa0c34f256"
+    },
+    {
+      "path": "assets/any/hair/parted-black/walk.png",
+      "upstream": "Characters/Hair/Short 02 - Parted/Black/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Hair/Short%2002%20-%20Parted/Black/Walk.png",
+      "bytes": 7716,
+      "sha256": "9dfcaf062c684ab43d5379ff4483af9638830385aea45ce63e51bd039510529c"
+    },
+    {
+      "path": "assets/any/hair/parted-black/run.png",
+      "upstream": "Characters/Hair/Short 02 - Parted/Black/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Hair/Short%2002%20-%20Parted/Black/Run.png",
+      "bytes": 8891,
+      "sha256": "c6ed24b29dae089d034dadd36b2e2ff277076a51fcf9187d3e75cc2dcde07cf8"
+    },
+    {
+      "path": "assets/any/hair/bun-brown/idle.png",
+      "upstream": "Characters/Hair/Medium 04 - Bangs & Bun/Brown/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Hair/Medium%2004%20-%20Bangs%20%26%20Bun/Brown/Idle.png",
+      "bytes": 4125,
+      "sha256": "7983d36a634668266a1142b43e99d6db63d44cb0b908ab43432ff8103c7baa3b"
+    },
+    {
+      "path": "assets/any/hair/bun-brown/walk.png",
+      "upstream": "Characters/Hair/Medium 04 - Bangs & Bun/Brown/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Hair/Medium%2004%20-%20Bangs%20%26%20Bun/Brown/Walk.png",
+      "bytes": 6928,
+      "sha256": "b16db69d83b393ca3e0828dde4bcd2d25a41455dd8469bf1e40d5fd42315faf6"
+    },
+    {
+      "path": "assets/any/hair/bun-brown/run.png",
+      "upstream": "Characters/Hair/Medium 04 - Bangs & Bun/Brown/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Hair/Medium%2004%20-%20Bangs%20%26%20Bun/Brown/Run.png",
+      "bytes": 10610,
+      "sha256": "7571ec8656b88ff1221d7e0dac12671a9c178eda851b174289b6d93f741f4c1b"
+    },
+    {
+      "path": "assets/any/hair/bun-black/idle.png",
+      "upstream": "Characters/Hair/Medium 04 - Bangs & Bun/Black/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Hair/Medium%2004%20-%20Bangs%20%26%20Bun/Black/Idle.png",
+      "bytes": 4186,
+      "sha256": "4373075d67b8881c08f1db4977601f0fc156b43979e74a6e169258bd3375b0a4"
+    },
+    {
+      "path": "assets/any/hair/bun-black/walk.png",
+      "upstream": "Characters/Hair/Medium 04 - Bangs & Bun/Black/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Hair/Medium%2004%20-%20Bangs%20%26%20Bun/Black/Walk.png",
+      "bytes": 6880,
+      "sha256": "818defb8dfd8f16273569d21abee091bd040cc86b98cf745fda426066d7628fb"
+    },
+    {
+      "path": "assets/any/hair/bun-black/run.png",
+      "upstream": "Characters/Hair/Medium 04 - Bangs & Bun/Black/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Hair/Medium%2004%20-%20Bangs%20%26%20Bun/Black/Run.png",
+      "bytes": 10697,
+      "sha256": "562ec50a1c67b5680ff7a9f7e62f9a379f4fce5cdc8e1784a68971b190e1f819"
+    },
+    {
+      "path": "assets/any/hair/locks-brown/idle.png",
+      "upstream": "Characters/Hair/Medium 06 - Dreadlocks/Brown/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Hair/Medium%2006%20-%20Dreadlocks/Brown/Idle.png",
+      "bytes": 6895,
+      "sha256": "5ec0780a587539b0988d846a02a9890b22cba75db8c3cf0accb4069323df5535"
+    },
+    {
+      "path": "assets/any/hair/locks-brown/walk.png",
+      "upstream": "Characters/Hair/Medium 06 - Dreadlocks/Brown/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Hair/Medium%2006%20-%20Dreadlocks/Brown/Walk.png",
+      "bytes": 9694,
+      "sha256": "460c094fb88ec09636f0cc645e099976f20774886ec6da6324a050c0e7dedaef"
+    },
+    {
+      "path": "assets/any/hair/locks-brown/run.png",
+      "upstream": "Characters/Hair/Medium 06 - Dreadlocks/Brown/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Hair/Medium%2006%20-%20Dreadlocks/Brown/Run.png",
+      "bytes": 15286,
+      "sha256": "ac682061ecbdb6506bd704c0fae8ad71b062678c991665487d9f1b7c34356d83"
+    },
+    {
+      "path": "assets/any/hair/locks-black/idle.png",
+      "upstream": "Characters/Hair/Medium 06 - Dreadlocks/Black/Idle.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Hair/Medium%2006%20-%20Dreadlocks/Black/Idle.png",
+      "bytes": 6889,
+      "sha256": "c4d899008515f521874f368619327e360a540be869d959dc6960d953ede431a0"
+    },
+    {
+      "path": "assets/any/hair/locks-black/walk.png",
+      "upstream": "Characters/Hair/Medium 06 - Dreadlocks/Black/Walk.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Hair/Medium%2006%20-%20Dreadlocks/Black/Walk.png",
+      "bytes": 9777,
+      "sha256": "b521df8e8cac608167a480310d7cb23b879d5df21af1aef81ca21cc8fc827704"
+    },
+    {
+      "path": "assets/any/hair/locks-black/run.png",
+      "upstream": "Characters/Hair/Medium 06 - Dreadlocks/Black/Run.png",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Hair/Medium%2006%20-%20Dreadlocks/Black/Run.png",
+      "bytes": 14740,
+      "sha256": "255b73fe69dcac0a0138f0141d1226d45edd3ffd3723f7888d3aab98eae5da6b"
+    },
+    {
+      "path": "credits/project.txt",
+      "upstream": "Credits.txt",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Credits.txt",
+      "bytes": 1522,
+      "sha256": "794bf995ef2498603bc4250155da687ca256a9246a8e2a68ebab3270ee924a15"
+    },
+    {
+      "path": "credits/characters.txt",
+      "upstream": "Characters/Credits.txt",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Credits.txt",
+      "bytes": 2985,
+      "sha256": "00db8d30dca94253a963158b3c252229b098e4feb87663bb30a432462fe3352a"
+    },
+    {
+      "path": "credits/clothing.txt",
+      "upstream": "Characters/Clothing/Credits.txt",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Clothing/Credits.txt",
+      "bytes": 3460,
+      "sha256": "3000ec257c41722e703d88313e092545d5b7c8e51f9618c8b4622fb6a8aaf750"
+    },
+    {
+      "path": "credits/hair.txt",
+      "upstream": "Characters/Hair/Credits.txt",
+      "url": "https://raw.githubusercontent.com/ElizaWy/LPC/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Characters/Hair/Credits.txt",
+      "bytes": 4165,
+      "sha256": "4ee8559427d19931a39341539ccc44fca512806928534c985d29de62585e981a"
+    }
+  ]
+}

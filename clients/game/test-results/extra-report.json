@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-11-14T11:34:57.704Z",
+  "checks": [
+    {
+      "name": "Seven Duelyst roles / four clips, and all eight CozyRic directions contain actual art"
+    },
+    {
+      "name": "Ray-picked ground movement is not intercepted by transparent sprite pixels"
+    },
+    {
+      "name": "CozyRic rival renders and shares the PvP area-damage resolver"
+    },
+    {
+      "name": "New dungeon, configured escape seal, bound doorway and blueprint ID remapping publish"
+    },
+    {
+      "name": "Player walks through authored room links; escape persists on reload and surrender forfeits cargo"
+    }
+  ],
+  "errors": []
+}

@@ -2,8 +2,23 @@
 
 This brief allows visual asset and screen mockups to proceed from the game-design
 baseline before the backend exists. It specifies subjects, spatial relationships
-and interaction states. Final art style, resolution, camera angle and animation
-lengths remain proposals to choose through mockups. No finished art is included.
+and interaction states. The asset families below were selected on 2026-11-14;
+camera, resolution, animation timing and remaining content treatment are still
+subject to iteration.
+
+## Selected asset direction
+
+The user selected **KayKit for environments**, **CozyRic Pixel Character Creator
+8-Dir for player characters**, and **Duelyst pixel characters for non-player
+monsters** on 2026-11-14. This supersedes the earlier LPC character investigation.
+KayKit Adventurers, Flare and Quaternius character sets remain excluded. LPC
+studies remain useful historical comparisons, not the selected player library.
+
+The complete local client is implemented under `clients/game/`, following
+its [document coverage plan](../clients/game/PLAN.md). Multiplayer and cross-player
+synchronization are explicit local stubs until the performance branch's backend
+integration loop is ready. Other proposed game balance and protocol choices in
+the design documents are not made final by this asset decision.
 
 ## Stable design requirements
 
@@ -110,3 +125,29 @@ Review contract changes in small PRs to `master`, then merge that baseline into
 the other branch. Prefer separate files for original art, generated exports and
 transport/rules so the two work streams can merge without replacing each other's
 work. Neither lane is required to finish before the other can be reviewed.
+
+## Library research and rendering experiments
+
+The [proposed visual library report](visual-library-research.md) compares sprite
+libraries, authoring tools and renderers against this contract. Its
+[interactive interior study](../design/experiments/interior-study/study.html)
+uses the same licensed modular character in a Three.js diorama and a PixiJS
+isometric room. These are visual experiments, not final style or client decisions.
+
+The later [open HD-2D asset study](open-hd2d-assets.md) focuses on detailed
+animated Duelyst sprites, KayKit dungeon meshes and weathered materials. Its
+[three-scene gallery](../design/experiments/open-hd2d/gallery.html) compares a
+foundry, candlelit hall and sunken cloister with three interchangeable sample
+characters. It records the remaining equipment and directional-animation gaps.
+
+## Current character exploration
+
+LPC Revised was investigated for character construction and user-authored parts
+before the asset decision above. The KayKit room geometry remains useful
+independently of its character packs.
+
+The [LPC character viewer](../design/components/lpc-viewer/viewer.html) provides
+layer composition, four facing views, animation inspection and local imports.
+Its [authoring contract](../design/components/lpc-viewer/README.md) defines the
+tested sheet layout, body compatibility and attribution workflow. This remains a
+proposed presentation format; it does not change the production asset protocol.

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four and eight character facings</title>
+<style>
+:root { color-scheme:light dark; --foreground:light-dark(#252a2d,#e7e8e6); --muted-foreground:light-dark(#596368,#b2babd); --card:light-dark(#ecefee,#20282c); --secondary:light-dark(#dce1df,#303a3e); --border:light-dark(#c0c9c6,#485457); --primary:light-dark(#49473d,#d1c198); --primary-foreground:light-dark(#fff,#25231b); --radius:12px; --font-sans:system-ui,sans-serif; }
+html, body { margin:0; background:transparent; color:var(--foreground); font:14px/1.5 var(--font-sans); }
+#angle-study { display:grid; gap:12px; }
+#angle-study .controls { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+#angle-study button, #angle-study select { font:inherit; color:var(--foreground); background:var(--secondary); border:1px solid var(--border); border-radius:6px; padding:8px 12px; min-height:40px; }
+#angle-study button[aria-pressed="true"] { background:var(--primary);color:var(--primary-foreground);border-color:var(--primary); }
+#angle-study .directions { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:6px; }
+#angle-study .directions button { padding:8px 0; }
+#angle-study .comparisons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+#angle-study .stage { background:var(--card);border-radius:var(--radius);padding:16px;display:grid;justify-items:center;gap:4px; }
+#angle-study .stage h2 { font:500 14px/1.5 var(--font-sans);margin:0; }
+#angle-study canvas { display:block;max-width:100%;height:auto;image-rendering:pixelated; }
+#angle-study .caption, #angle-study .credit { font-size:12px;color:var(--muted-foreground); }
+#angle-study p { margin:0; }
+#angle-study a { color:inherit; }
+@media(max-width:520px) { #angle-study .comparisons {grid-template-columns:1fr;} #angle-study .directions {grid-template-columns:repeat(4,minmax(0,1fr));} }
+</style>
+<main id="angle-study" aria-label="Compare four-direction and eight-direction sprite facing">
+  <div class="controls">
+    <label>Animation <select id="clip"><option value="walk">Walk</option><option value="run">Run</option></select></label>
+    <button id="play" type="button" aria-pressed="false">Play animation</button>
+    <output id="requested" aria-live="polite">Heading: SE</output>
+  </div>
+  <div class="directions" aria-label="Choose character heading">
+    <button type="button" data-heading="0" aria-pressed="false">N</button>
+    <button type="button" data-heading="1" aria-pressed="false">NE</button>
+    <button type="button" data-heading="2" aria-pressed="false">E</button>
+    <button type="button" data-heading="3" aria-pressed="true">SE</button>
+    <button type="button" data-heading="4" aria-pressed="false">S</button>
+    <button type="button" data-heading="5" aria-pressed="false">SW</button>
+    <button type="button" data-heading="6" aria-pressed="false">W</button>
+    <button type="button" data-heading="7" aria-pressed="false">NW</button>
+  </div>
+  <div class="comparisons">
+    <section class="stage">
+      <h2>Four facings</h2>
+      <canvas id="four" width="256" height="256" role="img" aria-label="Body using only cardinal facing sprites"></canvas>
+      <output class="caption" id="four-label"></output>
+    </section>
+    <section class="stage">
+      <h2>Eight facings</h2>
+      <canvas id="eight" width="256" height="256" role="img" aria-label="Body using cardinal and diagonal facing sprites"></canvas>
+      <output class="caption" id="eight-label"></output>
+    </section>
+  </div>
+  <p class="credit">Original LPC body study · not the dressed LPC Revised character. <a href="https://opengameart.org/node/64904" target="_blank" rel="noopener">Wolthera van Hövell tot Westerflier, based on Stephen Challener</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> · frames extracted without pixel edits.</p>
+</main>
+<script id="sprite-data" type="application/json">__SPRITE_DATA__</script>
+<script>
+(async () => {
+  const root=document.getElementById('angle-study');
+  const $=id=>root.querySelector('#'+id);
+  const directions=['N','NE','E','SE','S','SW','W','NW'];
+  // Original source rows: N, NW, W, SW, S, SE, E, NE.
+  const sourceRows=[0,7,6,5,4,3,2,1];
+  const state={heading:3,clip:'walk',playing:false,frame:0};
+  const data=JSON.parse(document.getElementById('sprite-data').textContent);
+  const sheets={};
+  for(const [clip,url] of Object.entries(data)) {
+    const img=new Image(); img.src=url; await img.decode(); sheets[clip]=img;
+  }
+  function draw() {
+    const cardinal=(Math.floor((state.heading+1)/2)*2)%8;
+    for(const [id,heading] of [['four',cardinal],['eight',state.heading]]) {
+      const canvas=$(id),ctx=canvas.getContext('2d');ctx.clearRect(0,0,256,256);ctx.imageSmoothingEnabled=false;
+      // Walk column zero is the stationary pose; columns 1–8 are the cycle.
+      const col=state.clip==='walk' ? (state.playing?state.frame+1:0) : state.frame;
+      ctx.drawImage(sheets[state.clip],col*64,sourceRows[heading]*64,64,64,0,0,256,256);
+      $(id+'-label').textContent='Drawn facing: '+directions[heading];
+      canvas.setAttribute('aria-label',(id==='four'?'Four':'Eight')+'-direction body facing '+directions[heading]);
+    }
+    $('requested').textContent='Heading: '+directions[state.heading];
+    for(const button of root.querySelectorAll('[data-heading]'))button.setAttribute('aria-pressed',Number(button.dataset.heading)===state.heading?'true':'false');
+  }
+  root.querySelector('.directions').addEventListener('click',event=>{
+    const button=event.target.closest('[data-heading]');if(!button)return;
+    state.heading=Number(button.dataset.heading);draw();
+  });
+  $('clip').addEventListener('change',()=>{state.clip=$('clip').value;state.frame=0;draw();});
+  $('play').addEventListener('click',()=>{state.playing=!state.playing;$('play').textContent=state.playing?'Pause animation':'Play animation';$('play').setAttribute('aria-pressed',String(state.playing));draw();});
+  let previous=0;
+  function tick(now){if(state.playing&&now-previous>=125){state.frame=(state.frame+1)%8;previous=now;draw();}requestAnimationFrame(tick);}
+  draw();requestAnimationFrame(tick);
+  window.angleStudy={state,draw,sheets};
+  window.dispatchEvent(new Event('angle-study-ready'));
+})().catch(error=>{document.getElementById('requested').textContent='Unable to load sprites';console.error(error);});
+</script>
+</html>

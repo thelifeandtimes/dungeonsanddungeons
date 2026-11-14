@@ -1,0 +1,81 @@
+{
+  "checkedAt": "2026-11-14T11:41:13.426Z",
+  "checks": [
+    {
+      "name": "All primary panels render"
+    },
+    {
+      "name": "Physical keep entrance, vault access, quantity withdrawal"
+    },
+    {
+      "name": "Arcade memory solved through input buttons"
+    },
+    {
+      "name": "Arcade sliding solved through input buttons"
+    },
+    {
+      "name": "Arcade circuit solved through input buttons"
+    },
+    {
+      "name": "Arcade tactical solved through input buttons"
+    },
+    {
+      "name": "Reserved production completes and output is collected"
+    },
+    {
+      "name": "Interior placement and publish consume one owned chair"
+    },
+    {
+      "name": "Foreign travel → physical harvest → surviving-return milestone"
+    },
+    {
+      "name": "Bilateral in-person trade and separate replication receipt"
+    },
+    {
+      "name": "Combat windup → damage → defeat → finite loot cache"
+    },
+    {
+      "name": "Foreign death drops brought and worn items; respawn leaves vault intact"
+    },
+    {
+      "name": "Host-loss recovery restores control, then separately settles cargo"
+    },
+    {
+      "name": "Raid theft updates one live ledger; protected vault remains intact"
+    },
+    {
+      "name": "Modular appearance, eight-direction preview, validated custom PNG import"
+    },
+    {
+      "name": "Exterior terrain editor publishes collision-bearing water"
+    },
+    {
+      "name": "Saved character, terrain, ownership and custom art survive reload"
+    },
+    {
+      "name": "24 distant streamed views retire GPU resources",
+      "last": {
+        "stream": {
+          "generated": 126,
+          "mounted": 126,
+          "retired": 117,
+          "cacheHits": 0,
+          "bytes": 669107,
+          "cancelled": 2
+        },
+        "gpu": {
+          "geometries": 26,
+          "textures": 6
+        },
+        "disposedChunks": 117
+      }
+    },
+    {
+      "name": "390 px and 1280 px layouts have no horizontal document overflow"
+    },
+    {
+      "name": "Missing 3D dependency retains a playable sprite/map fallback"
+    }
+  ],
+  "errors": []
+}

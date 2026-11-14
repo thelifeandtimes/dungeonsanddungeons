@@ -1,0 +1,223 @@
+{
+  "checked": "2026-11-13",
+  "duelyst_commit": "df697549cad25dae6f7a2a863989e2e380841a5b",
+  "kaykit_commit": "b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07",
+  "files": [
+    {
+      "path": "source/duelyst/f1_general.png",
+      "url": "https://raw.githubusercontent.com/open-duelyst/duelyst/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units/f1_general.png",
+      "collection": "Duelyst / Counterplay Games",
+      "license": "CC0-1.0",
+      "bytes": 37904,
+      "sha256": "c579d5a5d5d93d7fbdc4a944f6bd4a1af689b06418ec8350476cf128cb9ddf7c"
+    },
+    {
+      "path": "source/duelyst/f1_general.plist",
+      "url": "https://raw.githubusercontent.com/open-duelyst/duelyst/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units/f1_general.plist",
+      "collection": "Duelyst / Counterplay Games",
+      "license": "CC0-1.0",
+      "bytes": 33159,
+      "sha256": "c9fc39d8d7dec25ef09721fed8284bbf606a69d698d6b2982f33b51a0f054a10"
+    },
+    {
+      "path": "source/duelyst/f2_general.png",
+      "url": "https://raw.githubusercontent.com/open-duelyst/duelyst/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units/f2_general.png",
+      "collection": "Duelyst / Counterplay Games",
+      "license": "CC0-1.0",
+      "bytes": 42639,
+      "sha256": "3810bb9d46aa76c093b111d0e55652d684c9c6f310e94e3fa34043ca1ec279cc"
+    },
+    {
+      "path": "source/duelyst/f2_general.plist",
+      "url": "https://raw.githubusercontent.com/open-duelyst/duelyst/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units/f2_general.plist",
+      "collection": "Duelyst / Counterplay Games",
+      "license": "CC0-1.0",
+      "bytes": 36538,
+      "sha256": "887ed35cf51926ecc9d6808aeccc0f71f9c10527ca911b901a1637bb166cef17"
+    },
+    {
+      "path": "source/duelyst/f4_general.png",
+      "url": "https://raw.githubusercontent.com/open-duelyst/duelyst/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units/f4_general.png",
+      "collection": "Duelyst / Counterplay Games",
+      "license": "CC0-1.0",
+      "bytes": 38435,
+      "sha256": "a0e6be222c4c1fa161ddf5cb70ea3525aa9843d5a8dfdd49778052ad6385c478"
+    },
+    {
+      "path": "source/duelyst/f4_general.plist",
+      "url": "https://raw.githubusercontent.com/open-duelyst/duelyst/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units/f4_general.plist",
+      "collection": "Duelyst / Counterplay Games",
+      "license": "CC0-1.0",
+      "bytes": 28584,
+      "sha256": "afc9d5c8a36943d63f94b59a58c95c3c7c99f0411cc12e3bff18507fb42c97d0"
+    },
+    {
+      "path": "licenses/duelyst-CC0.txt",
+      "url": "https://raw.githubusercontent.com/open-duelyst/duelyst/df697549cad25dae6f7a2a863989e2e380841a5b/LICENSE",
+      "collection": "Duelyst / Counterplay Games",
+      "license": "CC0-1.0",
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "source/kaykit/wall_arched.glb",
+      "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/gltf/wall_arched.gltf.glb",
+      "collection": "KayKit Dungeon Remastered 1.0 / Kay Lousberg",
+      "license": "CC0-1.0",
+      "bytes": 69124,
+      "sha256": "916a7d81b8d6ebddb069440a0f9ecb14c9c2a1e5cd7769acf2218d630bd56cb8"
+    },
+    {
+      "path": "source/kaykit/wall_archedwindow_gated.glb",
+      "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/gltf/wall_archedwindow_gated.gltf.glb",
+      "collection": "KayKit Dungeon Remastered 1.0 / Kay Lousberg",
+      "license": "CC0-1.0",
+      "bytes": 64752,
+      "sha256": "4edf28602a00b2666a9044322eeae170fe1dd606dfae7846ecda357f1b9eb266"
+    },
+    {
+      "path": "source/kaykit/wall_cracked.glb",
+      "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/gltf/wall_cracked.gltf.glb",
+      "collection": "KayKit Dungeon Remastered 1.0 / Kay Lousberg",
+      "license": "CC0-1.0",
+      "bytes": 138396,
+      "sha256": "344fb9a709a51b7f04131fded75a5ad38e829d74fcf1784d848f3df0703f804c"
+    },
+    {
+      "path": "source/kaykit/pillar_decorated.glb",
+      "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/gltf/pillar_decorated.gltf.glb",
+      "collection": "KayKit Dungeon Remastered 1.0 / Kay Lousberg",
+      "license": "CC0-1.0",
+      "bytes": 62460,
+      "sha256": "eecf7d454a1b6767a113e2490cb1536134abea0b57329a50cf2250d3ed8e2f65"
+    },
+    {
+      "path": "source/kaykit/stairs_wide.glb",
+      "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/gltf/stairs_wide.gltf.glb",
+      "collection": "KayKit Dungeon Remastered 1.0 / Kay Lousberg",
+      "license": "CC0-1.0",
+      "bytes": 43372,
+      "sha256": "f3301f11a6bb6d9e64fbe625fbc2f0b61ba4f7e1de1ceba348d53c93325d4754"
+    },
+    {
+      "path": "source/kaykit/floor_tile_large.glb",
+      "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/gltf/floor_tile_large.gltf.glb",
+      "collection": "KayKit Dungeon Remastered 1.0 / Kay Lousberg",
+      "license": "CC0-1.0",
+      "bytes": 28100,
+      "sha256": "5b6bbbc683f6729d094732056f157a928435de97ec3cf94c341c7465907fe17b"
+    },
+    {
+      "path": "source/kaykit/floor_tile_grate.glb",
+      "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/gltf/floor_tile_grate.gltf.glb",
+      "collection": "KayKit Dungeon Remastered 1.0 / Kay Lousberg",
+      "license": "CC0-1.0",
+      "bytes": 26700,
+      "sha256": "d39a8c32aa995458eb758ebc9bebe140e81c56a9e5bf52e0f85bf6df0eb7dce0"
+    },
+    {
+      "path": "source/kaykit/barrel_large_decorated.glb",
+      "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/gltf/barrel_large_decorated.gltf.glb",
+      "collection": "KayKit Dungeon Remastered 1.0 / Kay Lousberg",
+      "license": "CC0-1.0",
+      "bytes": 73628,
+      "sha256": "d3ad760d5005500a8755e5a816e574dd7e4227c5bb038685a3cb0ab2ad8bb6cb"
+    },
+    {
+      "path": "source/kaykit/chest.glb",
+      "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/gltf/chest.glb",
+      "collection": "KayKit Dungeon Remastered 1.0 / Kay Lousberg",
+      "license": "CC0-1.0",
+      "bytes": 81412,
+      "sha256": "f72fd2201cd42ad399928a0b7bcc34d5b0e6d0624aeaf824fef81852109955f8"
+    },
+    {
+      "path": "source/kaykit/table_long_decorated_A.glb",
+      "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/gltf/table_long_decorated_A.gltf.glb",
+      "collection": "KayKit Dungeon Remastered 1.0 / Kay Lousberg",
+      "license": "CC0-1.0",
+      "bytes": 120792,
+      "sha256": "47564d874e79f04212c05487d88ac8cbe9bb50b1865a8eeb1178bcb711aa444d"
+    },
+    {
+      "path": "source/kaykit/shelf_large.glb",
+      "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/gltf/shelf_large.gltf.glb",
+      "collection": "KayKit Dungeon Remastered 1.0 / Kay Lousberg",
+      "license": "CC0-1.0",
+      "bytes": 22012,
+      "sha256": "886feece503686307dd041c986b1ea6f1fd63792c7e4217eb16f95904e6a9767"
+    },
+    {
+      "path": "source/kaykit/shelf_small_candles.glb",
+      "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/gltf/shelf_small_candles.gltf.glb",
+      "collection": "KayKit Dungeon Remastered 1.0 / Kay Lousberg",
+      "license": "CC0-1.0",
+      "bytes": 30036,
+      "sha256": "d6f6a809c1e4635b143fd3c6e790331aa049d625abd390429c1e5887f77cbb96"
+    },
+    {
+      "path": "source/kaykit/torch_mounted.glb",
+      "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/gltf/torch_mounted.gltf.glb",
+      "collection": "KayKit Dungeon Remastered 1.0 / Kay Lousberg",
+      "license": "CC0-1.0",
+      "bytes": 33220,
+      "sha256": "a617c159e02932db48ca81ec46f1f100acc8904fb6ece43e919d2f93c13950e9"
+    },
+    {
+      "path": "source/kaykit/banner_patternA_red.glb",
+      "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/gltf/banner_patternA_red.gltf.glb",
+      "collection": "KayKit Dungeon Remastered 1.0 / Kay Lousberg",
+      "license": "CC0-1.0",
+      "bytes": 25164,
+      "sha256": "64243b0a8110bbc6e5a02f5c0acbe447dc7ea65319123319c402dd26486dad25"
+    },
+    {
+      "path": "source/kaykit/wall_shelves.glb",
+      "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/gltf/wall_shelves.gltf.glb",
+      "collection": "KayKit Dungeon Remastered 1.0 / Kay Lousberg",
+      "license": "CC0-1.0",
+      "bytes": 122244,
+      "sha256": "8c794dfbc320af9f18c9d04d555fb1e8dce3c4cb4c2b4de01ddd2b95d1f85e9c"
+    },
+    {
+      "path": "source/kaykit/wall_broken.glb",
+      "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/gltf/wall_broken.gltf.glb",
+      "collection": "KayKit Dungeon Remastered 1.0 / Kay Lousberg",
+      "license": "CC0-1.0",
+      "bytes": 69276,
+      "sha256": "ee7598ef2b88aaeb7b61e46d5f1da1a059de3860b080b38b7a507ca2f461302c"
+    },
+    {
+      "path": "source/kaykit/chair.glb",
+      "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/gltf/chair.gltf.glb",
+      "collection": "KayKit Dungeon Remastered 1.0 / Kay Lousberg",
+      "license": "CC0-1.0",
+      "bytes": 36252,
+      "sha256": "5f133281686d398304c0a458c4d407dd483eeea8aba67220b585ceb89366efa2"
+    },
+    {
+      "path": "licenses/kaykit-CC0.txt",
+      "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/LICENSE.txt",
+      "collection": "KayKit / Kay Lousberg",
+      "license": "CC0-1.0",
+      "bytes": 829,
+      "sha256": "c5f17abf619731f57f6bbff450f6484214605c13aa96bb75bbcfc70930941ff7"
+    },
+    {
+      "path": "source/polyhaven/brick_wall_001.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_wall_001/brick_wall_001_diffuse_1k.jpg",
+      "collection": "Poly Haven",
+      "license": "CC0-1.0",
+      "bytes": 574381,
+      "sha256": "6a1233ec0186703de830354d89f122991e61e67fb67e0846c7eaf6c5aefea902"
+    },
+    {
+      "path": "source/polyhaven/cobblestone_01.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_01/cobblestone_01_diff_1k.jpg",
+      "collection": "Poly Haven",
+      "license": "CC0-1.0",
+      "bytes": 487258,
+      "sha256": "aab330227974aadbc477b2022351112f5696fa7048d99dc776c2e6f23f4e0d2a"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "f1_general": {
+    "size": 100,
+    "columns": 8,
+    "ground": 84,
+    "clips": {
+      "idle": {
+        "start": 0,
+        "count": 11,
+        "fps": 12
+      },
+      "run": {
+        "start": 11,
+        "count": 8,
+        "fps": 12
+      },
+      "attack": {
+        "start": 19,
+        "count": 23,
+        "fps": 12
+      }
+    },
+    "image": "f1_general.png"
+  },
+  "f2_general": {
+    "size": 80,
+    "columns": 8,
+    "ground": 64,
+    "clips": {
+      "idle": {
+        "start": 0,
+        "count": 14,
+        "fps": 12
+      },
+      "run": {
+        "start": 14,
+        "count": 8,
+        "fps": 12
+      },
+      "attack": {
+        "start": 22,
+        "count": 18,
+        "fps": 12
+      }
+    },
+    "image": "f2_general.png"
+  },
+  "f4_general": {
+    "size": 80,
+    "columns": 8,
+    "ground": 64,
+    "clips": {
+      "idle": {
+        "start": 0,
+        "count": 11,
+        "fps": 12
+      },
+      "run": {
+        "start": 11,
+        "count": 8,
+        "fps": 12
+      },
+      "attack": {
+        "start": 19,
+        "count": 12,
+        "fps": 12
+      }
+    },
+    "image": "f4_general.png"
+  }
+}

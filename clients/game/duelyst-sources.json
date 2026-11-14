@@ -1,0 +1,115 @@
+{
+  "creator": "Counterplay Games",
+  "license": "CC0-1.0",
+  "revision": "df697549cad25dae6f7a2a863989e2e380841a5b",
+  "license_url": "https://github.com/open-duelyst/duelyst/blob/df697549cad25dae6f7a2a863989e2e380841a5b/LICENSE",
+  "sheets": {
+    "golem": "neutral_golemstone",
+    "archer": "f1_backlinearcher",
+    "adept": "neutral_mercflamebloodwarlock",
+    "stalker": "f4_crawler",
+    "slime": "f4_ooz",
+    "mimic": "f4_abomination",
+    "guardian": "neutral_golemrunesand"
+  },
+  "files": [
+    {
+      "role": "golem",
+      "path": "source/duelyst/neutral_golemstone.png",
+      "url": "https://raw.githubusercontent.com/open-duelyst/duelyst/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units/neutral_golemstone.png",
+      "bytes": 8449,
+      "sha256": "63c179db11c66f27808de73e5501c00e3035b8ba9a376e953be758be0612b1be"
+    },
+    {
+      "role": "golem",
+      "path": "source/duelyst/neutral_golemstone.plist",
+      "url": "https://raw.githubusercontent.com/open-duelyst/duelyst/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units/neutral_golemstone.plist",
+      "bytes": 22456,
+      "sha256": "56e9dd88cf8411e96bcc3e8295c93329aac0d5a191acb0534c96cdfaef0e5957"
+    },
+    {
+      "role": "archer",
+      "path": "source/duelyst/f1_backlinearcher.png",
+      "url": "https://raw.githubusercontent.com/open-duelyst/duelyst/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units/f1_backlinearcher.png",
+      "bytes": 53706,
+      "sha256": "a543bf791afa51e81452234dc68989ba8181cedcece03ee0ddd58ec02b49ccf3"
+    },
+    {
+      "role": "archer",
+      "path": "source/duelyst/f1_backlinearcher.plist",
+      "url": "https://raw.githubusercontent.com/open-duelyst/duelyst/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units/f1_backlinearcher.plist",
+      "bytes": 27650,
+      "sha256": "e6d64a3270811c8ef7efb05aff97d26979534e357738577a5ff944821c2cf564"
+    },
+    {
+      "role": "adept",
+      "path": "source/duelyst/neutral_mercflamebloodwarlock.png",
+      "url": "https://raw.githubusercontent.com/open-duelyst/duelyst/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units/neutral_mercflamebloodwarlock.png",
+      "bytes": 23660,
+      "sha256": "1efd8841baa6f92421412d1561ab77cfe984e1b7cd7bac0bf6513551ca7c3926"
+    },
+    {
+      "role": "adept",
+      "path": "source/duelyst/neutral_mercflamebloodwarlock.plist",
+      "url": "https://raw.githubusercontent.com/open-duelyst/duelyst/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units/neutral_mercflamebloodwarlock.plist",
+      "bytes": 27065,
+      "sha256": "6150f3065e34ed25dd45afd8d6d530d059b29d35fc80012f8939c4fbbbf2774a"
+    },
+    {
+      "role": "stalker",
+      "path": "source/duelyst/f4_crawler.png",
+      "url": "https://raw.githubusercontent.com/open-duelyst/duelyst/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units/f4_crawler.png",
+      "bytes": 6409,
+      "sha256": "c99e5f07f18792be8a168da3bbea131200e48ec118432f2c46798a13e38b7535"
+    },
+    {
+      "role": "stalker",
+      "path": "source/duelyst/f4_crawler.plist",
+      "url": "https://raw.githubusercontent.com/open-duelyst/duelyst/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units/f4_crawler.plist",
+      "bytes": 17978,
+      "sha256": "8f091ad93c3fe570c25341e4c36865ed9688481ea04bee863c6bd17cf0f444d8"
+    },
+    {
+      "role": "slime",
+      "path": "source/duelyst/f4_ooz.png",
+      "url": "https://raw.githubusercontent.com/open-duelyst/duelyst/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units/f4_ooz.png",
+      "bytes": 29908,
+      "sha256": "87e662208165f49464a3393ffb9f4822741d47d340c56cbe541f79e3f4bf29de"
+    },
+    {
+      "role": "slime",
+      "path": "source/duelyst/f4_ooz.plist",
+      "url": "https://raw.githubusercontent.com/open-duelyst/duelyst/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units/f4_ooz.plist",
+      "bytes": 24416,
+      "sha256": "22fd503a04c0ff3fb36492204c4148b7e7eeb6ea3eb862c79c5578427e10c92b"
+    },
+    {
+      "role": "mimic",
+      "path": "source/duelyst/f4_abomination.png",
+      "url": "https://raw.githubusercontent.com/open-duelyst/duelyst/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units/f4_abomination.png",
+      "bytes": 109620,
+      "sha256": "53451bd070bc97f39622dd57db946541af5a2f53bbe50a4c023961d0a8ba4064"
+    },
+    {
+      "role": "mimic",
+      "path": "source/duelyst/f4_abomination.plist",
+      "url": "https://raw.githubusercontent.com/open-duelyst/duelyst/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units/f4_abomination.plist",
+      "bytes": 27072,
+      "sha256": "cd0f3109a81938696375296d4dba9c995cc09301c05bc8f62e7e100d1e8336a4"
+    },
+    {
+      "role": "guardian",
+      "path": "source/duelyst/neutral_golemrunesand.png",
+      "url": "https://raw.githubusercontent.com/open-duelyst/duelyst/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units/neutral_golemrunesand.png",
+      "bytes": 17219,
+      "sha256": "c0a2c9cc3647a2ac79b6220d6554ea139beb779dcb7ce57a630fd4074e339a3e"
+    },
+    {
+      "role": "guardian",
+      "path": "source/duelyst/neutral_golemrunesand.plist",
+      "url": "https://raw.githubusercontent.com/open-duelyst/duelyst/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units/neutral_golemrunesand.plist",
+      "bytes": 20951,
+      "sha256": "efedd37529cf3b565a83fe2d43c2a22ef88d8907bfcdea8d5efac549dfc96bde"
+    }
+  ]
+}

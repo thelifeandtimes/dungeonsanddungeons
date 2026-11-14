@@ -1,0 +1,173 @@
+<style>
+  #interior-study {font-family:var(--font-sans,system-ui);color:var(--foreground,#e7e4dc)}
+  #interior-study * {box-sizing:border-box}
+  #interior-study .controls {display:flex;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+  #interior-study label {display:flex;flex-direction:column;gap:5px;font-size:12px;flex:1;min-width:145px}
+  #interior-study select,#interior-study button {font:inherit;color:var(--foreground,#eee);background:var(--secondary,#2a2c30);border:1px solid var(--border,#555);border-radius:6px;padding:9px;min-height:40px}
+  #interior-study input {width:100%;accent-color:var(--primary,#bfa16b)}
+  #interior-study .game {--ink:#dfd3b7;--dim:#b1a48c;--brass:#aa8651;color:var(--ink);background:#111719;border:1px solid #63513c;border-radius:8px;overflow:hidden}
+  #interior-study .topbar {padding:12px 16px;background:#212522;display:flex;justify-content:space-between;gap:10px;font-size:12px;letter-spacing:.04em}
+  #interior-study .gamebody {display:grid;grid-template-columns:minmax(0,1fr)}
+  #interior-study .world {position:relative;min-width:0;aspect-ratio:640/430;background:#101719;overflow:hidden}
+  #interior-study .world canvas {display:block;position:absolute;top:50%;transform:translateY(-50%);width:100%;height:auto;image-rendering:pixelated}
+  #interior-study .vignette {position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 65px 12px #070e1375}
+  #interior-study .location {position:absolute;left:14px;top:12px;color:#e4dbc7;font-size:12px;text-shadow:0 2px 3px #000}
+  #interior-study .hud {padding:12px 16px;display:flex;gap:16px;justify-content:space-between;border-top:1px solid #51483b;background:#20231f;font-size:12px;flex-wrap:wrap}
+  #interior-study .health {color:#dcb2a0}
+  #interior-study .inventory {background:#242622;padding:14px;display:none;font-size:12px;border-left:1px solid #51483b}
+  #interior-study .inventory strong {display:block;letter-spacing:.08em;margin-bottom:12px;font-size:11px}
+  #interior-study .slots {display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+  #interior-study .slot {display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:#35392e;border:1px solid #605b47;font-size:11px;color:#d9c8a0}
+  #interior-study .inventory p {color:#c0b8a4;line-height:1.55}
+  #interior-study .docked .gamebody {grid-template-columns:minmax(0,1fr) 156px}
+  #interior-study .docked .inventory {display:block}
+  #interior-study .docked .world {aspect-ratio:auto;min-height:320px}
+  #interior-study .readout {margin:12px 0;font-size:13px;line-height:1.5;min-height:40px}
+  #interior-study .actions {display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+  #interior-study .legend {display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin:14px 0;color:var(--muted-foreground,#aaa)}
+  #interior-study .legend i {display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}
+  #interior-study details {font-size:11px;line-height:1.6;margin-top:14px;color:var(--muted-foreground,#aaa);overflow-wrap:anywhere}
+  #interior-study details a {color:inherit}
+  @media(max-width:490px) {#interior-study .docked .gamebody {grid-template-columns:1fr}#interior-study .docked .inventory {border-left:0;border-top:1px solid #51483b}#interior-study .slots {grid-template-columns:repeat(6,1fr)}#interior-study .docked .world {min-height:240px}#interior-study .topbar{font-size:10px}}
+</style>
+<div id="interior-study">
+  <div class="controls">
+    <label>Rendering approach<select id="render-mode"><option value="three">Three.js · 3D diorama</option><option value="pixi">PixiJS · 2D isometric</option></select></label>
+    <label>Art direction<select id="palette"><option value="industrial">Soot & brass</option><option value="dungeon">Cold crypt</option><option value="warm">Amber keep</option></select></label>
+    <label>Interface<select id="ui-mode"><option value="compact">Compact HUD</option><option value="docked">Docked backpack</option></select></label>
+  </div>
+  <div class="game" id="game-shell">
+    <div class="topbar"><span>THE CINDER KEEP</span><span>INTERIOR STUDY · PROPOSED</span></div>
+    <div class="gamebody">
+      <div class="world" id="world" role="img" aria-label="A modular pixel character in a stone workshop, with furnace, table, vault and ordinary chest"><span class="location">Workshop / Lower hall</span><div class="vignette"></div></div>
+      <aside class="inventory"><strong>BACKPACK</strong><div class="slots"><span class="slot">Ore</span><span class="slot">Tonic</span><span class="slot">Key</span><span class="slot">Wood</span><span class="slot">Ring</span><span class="slot">—</span></div><p>Carried items can be lost on death.</p><strong>NEARBY</strong><p>Vault · protected<br>Chest · lootable</p></aside>
+    </div>
+    <div class="hud"><span class="health">♥ 86 / 100</span><span>Sentinel · ironworker</span><span>Backpack 5 / 24 · world stays visible</span></div>
+  </div>
+  <div class="actions" aria-label="Character preview controls"><button id="place">Position: open floor</button><button id="turn">Facing: south</button><button id="coat">Coat: iron blue</button></div>
+  <div class="controls"><label>Room illumination <span id="light-value">100%</span><input id="illumination" type="range" min="55" max="160" value="100" step="5"></label></div>
+  <p class="readout" id="readout" aria-live="polite">Loading pinned rendering libraries…</p>
+  <div class="legend"><span><i style="background:#69928d"></i>Steel vault · protected</span><span><i style="background:#a07949"></i>Wood chest · lootable</span><span>64 × 64 character frames · four facings</span></div>
+  <details><summary>Art attribution and example limits</summary><p id="art-credits"></p><p><a href="https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator">LPC source</a> · <a href="https://static.opengameart.org/OGA-BY-3.0.txt">OGA-BY 3.0</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. Selected layers are composited and the shirt tinted for this study. Room geometry and textures are original procedural fixtures. This is a rendering example, without gameplay, networking, pathfinding, bloom or depth of field. Libraries load from jsDelivr: Three.js 0.180.0 and PixiJS 8.13.2, both MIT. No game art is fetched remotely.</p></details>
+</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
+import * as PIXI from 'https://cdn.jsdelivr.net/npm/pixi.js@8.13.2/dist/pixi.mjs';
+const root=document.getElementById('interior-study'), $=id=>root.querySelector('#'+id);
+const sources=__LPC_ASSETS__;
+$('art-credits').textContent=__LPC_CREDITS__;
+const state={mode:'three',palette:'industrial',light:1,place:0,facing:2,coat:0};
+const poses=[{x:.4,z:1.6,name:'open floor'},{x:1.1,z:-.15,name:'behind table'},{x:-2,z:-1.25,name:'by vault'}];
+const palettes={industrial:{floor:0x59574b,wall:0x525d5b,wood:0x6d5038,metal:0x39494d,rug:0x3c4b4d,light:0xffb565},dungeon:{floor:0x42484a,wall:0x3c4d53,wood:0x54443b,metal:0x324a4e,rug:0x4b3438,light:0xfba257},warm:{floor:0x70634f,wall:0x736b59,wood:0x805738,metal:0x4c5751,rug:0x684038,light:0xffcb8a}};
+try {
+ const layers={}; await Promise.all(Object.entries(sources).map(async([key,url])=>{const img=new Image();img.src=url;await img.decode();layers[key]=img;}));
+ const spriteCanvas=document.createElement('canvas');spriteCanvas.width=spriteCanvas.height=64;
+ const spriteCtx=spriteCanvas.getContext('2d');
+ function composeCharacter() {
+  spriteCtx.clearRect(0,0,64,64);
+  for(const key of ['body','head','pants','shirt','boots','hair']) {
+   const layer=document.createElement('canvas');layer.width=layer.height=64;const ctx=layer.getContext('2d');
+   ctx.drawImage(layers[key],0,state.facing*64,64,64,0,0,64,64);
+   if(key==='shirt'){ctx.globalCompositeOperation='source-atop';ctx.fillStyle=state.coat?'#9f502d':'#3d737d';ctx.globalAlpha=.65;ctx.fillRect(0,0,64,64);}
+   spriteCtx.drawImage(layer,0,0);
+  }
+ }
+ composeCharacter();
+ const boxes=[];
+ function box(x,y,z,w,h,d,kind,extra={}){boxes.push({x,y,z,w,h,d,kind,...extra});}
+ // Room geometry is a presentation fixture. It does not define game collision.
+ box(0,-.22,0,8.6,.42,6.6,'metal');
+ for(let x=0;x<8;x++)for(let z=0;z<6;z++)box(x-3.5,.015,z-2.5,.97,.08,.97,'floor',{grain:(x*13+z*7)%11});
+ for(let row=0;row<5;row++)for(let col=0;col<8;col++){
+  box(col-3.5,.25+row*.46,-3.15,.97,.43,.3,'wall',{grain:(row+col*3)%7});
+ }
+ for(let row=0;row<5;row++)for(let col=0;col<6;col++)box(-4.15,.25+row*.46,col-2.5,.3,.43,.97,'wall',{grain:(row*3+col)%7});
+ for(const x of [-3.9,-.3,3.9]) {box(x,1.22,-2.93,.19,2.5,.24,'metal');box(x,2.48,-2.93,.4,.15,.4,'metal');}
+ box(0,2.36,-3.05,8.3,.16,.38,'metal');box(-4.06,2.36,0,.38,.16,6.3,'metal');
+ // Pipe runs and brackets convey an industrial material vocabulary.
+ box(-3.93,1.5,.5,.12,.12,4.7,'brass');
+ for(const z of [-1.5,0,1.5,2.5])box(-3.89,1.5,z,.2,.23,.08,'metal');
+ // Furnace, emissive fire mouth, flue and iron grate.
+ box(2.6,.55,-2.2,1.25,1.1,.9,'metal');box(2.6,1.4,-2.5,.5,1.7,.42,'metal');
+ box(2.6,.6,-1.73,.78,.54,.025,'fire');
+ for(let n=0;n<5;n++)box(2.3+n*.15,.6,-1.69,.035,.55,.04,'metal');
+ box(2.6,.06,-1.65,1.4,.12,1.3,'metal');
+ // Vault, with steel bands and a brass lock; ordinary chest stays wooden.
+ box(-2.55,.68,-2.1,1.1,1.36,.85,'vault');box(-2.55,.68,-1.655,.93,1.15,.04,'metal');
+ box(-2.55,.75,-1.61,.22,.22,.06,'brass');
+ for(const x of [-2.92,-2.18])box(x,.69,-1.61,.07,1.18,.07,'brass');
+ box(2.8,.32,1.4,1.05,.64,.7,'wood');box(2.8,.68,1.4,1.1,.15,.75,'wood');
+ for(const x of [2.48,3.12])box(x,.4,1.77,.09,.64,.04,'brass');
+ box(2.8,.43,1.8,.15,.17,.05,'brass');
+ // Worktable and small props.
+ for(const x of [.15,1.85])for(const z of [.3,1.05])box(x,.46,z,.13,.9,.13,'wood');
+ box(1,.96,.67,2.1,.15,1.1,'wood');box(.65,1.1,.72,.6,.12,.4,'paper');box(1.5,1.23,.55,.19,.44,.19,'bottle');
+ box(-1.5,.09,.65,1.6,.035,2.2,'rug');
+ // Narrow bookshelf against the back wall.
+ for(const x of [-.9,.6])box(x,1.02,-2.6,.12,1.95,.48,'wood');
+ for(const y of [.2,.85,1.55,2])box(-.15,y,-2.6,1.65,.1,.52,'wood');
+ for(let n=0;n<7;n++)box(-.7+n*.19,1.15,-2.54,.12,.5+(n%2)*.13,.28,n%2?'rug':'paper');
+ const renderer=new THREE.WebGLRenderer({antialias:false,alpha:false});renderer.setPixelRatio(1);renderer.setSize(640,430);
+ renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0x101719);
+ const camera=new THREE.OrthographicCamera(-6.55,6.55,4.4,-4.4,.1,60);camera.position.set(10,10.5,13);camera.lookAt(0,.65,0);
+ const ambient=new THREE.HemisphereLight(0x9eb8ce,0x332517,2.1);scene.add(ambient);
+ const sun=new THREE.DirectionalLight(0xbbd0da,2.1);sun.position.set(-3,8,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-7;sun.shadow.camera.right=7;sun.shadow.camera.top=7;sun.shadow.camera.bottom=-7;sun.shadow.bias=-.001;scene.add(sun);
+ const lamp=new THREE.PointLight(0xffb565,24,10,2);lamp.position.set(2.6,1.1,-1.25);scene.add(lamp);
+ const textureCanvas=document.createElement('canvas');textureCanvas.width=textureCanvas.height=32;const tc=textureCanvas.getContext('2d');tc.fillStyle='#d6d6d6';tc.fillRect(0,0,32,32);
+ let seed=12;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+ for(let n=0;n<170;n++){const v=150+Math.floor(rand()*100);tc.fillStyle=`rgb(${v},${v},${v})`;tc.fillRect(Math.floor(rand()*32),Math.floor(rand()*32),1+Math.floor(rand()*3),1);}
+ const tex=new THREE.CanvasTexture(textureCanvas);tex.colorSpace=THREE.SRGBColorSpace;tex.magFilter=THREE.NearestFilter;tex.minFilter=THREE.NearestFilter;tex.generateMipmaps=false;
+ const meshes=[];const materials={};
+ for(const kind of new Set(boxes.map(b=>b.kind)))materials[kind]=new THREE.MeshStandardMaterial({color:0xffffff,map:tex,roughness:.95,metalness:kind==='metal'?.28:0});
+ for(const b of boxes){const m=new THREE.Mesh(new THREE.BoxGeometry(b.w,b.h,b.d),materials[b.kind]);m.position.set(b.x,b.y,b.z);m.castShadow=true;m.receiveShadow=true;scene.add(m);meshes.push(m);}
+ const actorTex=new THREE.CanvasTexture(spriteCanvas);actorTex.colorSpace=THREE.SRGBColorSpace;actorTex.magFilter=THREE.NearestFilter;actorTex.minFilter=THREE.NearestFilter;actorTex.generateMipmaps=false;
+ // A lit mesh is deliberate: SpriteMaterial does not respond to scene lights.
+ const actor=new THREE.Mesh(new THREE.PlaneGeometry(2.1,2.1).translate(0,1.05,0),new THREE.MeshStandardMaterial({map:actorTex,alphaTest:.5,side:THREE.DoubleSide,roughness:1,emissive:0x252525,emissiveMap:actorTex}));
+ actor.rotation.y=Math.atan2(camera.position.x,camera.position.z);scene.add(actor);
+ const shadow=new THREE.Mesh(new THREE.CircleGeometry(.36,24),new THREE.MeshBasicMaterial({color:0x070b0c,transparent:true,opacity:.45,depthWrite:false}));shadow.rotation.x=-Math.PI/2;scene.add(shadow);
+ const pixi=new PIXI.Application();await pixi.init({width:640,height:430,antialias:false,resolution:1,background:0x101719,preference:'webgl'});pixi.stop();
+ const floorGroup=new PIXI.Container(),objectGroup=new PIXI.Container();objectGroup.sortableChildren=true;pixi.stage.addChild(floorGroup,objectGroup);
+ const project=(x,y,z)=>({x:320+(x-z)*36,y:228+(x+z)*18-y*40});
+ const mul=(c,k)=>{const r=Math.min(255,Math.round(((c>>16)&255)*k)),g=Math.min(255,Math.round(((c>>8)&255)*k)),b=Math.min(255,Math.round((c&255)*k));return (r<<16)|(g<<8)|b;};
+ function poly(g,points,color){g.poly(points.flatMap(p=>[p.x,p.y])).fill(color);}
+ const boxGraphics=boxes.map(b=>{const g=new PIXI.Graphics();g.zIndex=b.x+b.z+b.y*.01; (b.y<.1?floorGroup:objectGroup).addChild(g);return g;});
+ const actorPixi=new PIXI.Sprite(PIXI.Texture.from(spriteCanvas));actorPixi.texture.source.scaleMode='nearest';actorPixi.anchor.set(.5,1);actorPixi.scale.set(1.6);objectGroup.addChild(actorPixi);
+ const shadowPixi=new PIXI.Graphics();floorGroup.addChild(shadowPixi);
+ $('world').prepend(renderer.domElement,pixi.canvas);pixi.canvas.hidden=true;
+ function colors(){const p=palettes[state.palette];return {...p,brass:0x9d7c43,vault:0x658583,fire:0xf9a046,paper:0xb0a17d,bottle:0x557e6d};}
+ function drawPixi(c){
+  boxes.forEach((b,i)=>{const g=boxGraphics[i];g.clear();const x=b.x-b.w/2,z=b.z-b.d/2,Y=b.y+b.h/2,y=b.y-b.h/2;
+   const a=project(x,Y,z),d=project(x+b.w,Y,z),e=project(x+b.w,Y,z+b.d),f=project(x,Y,z+b.d);
+   const shade=b.kind==='fire'?1:state.light;
+   poly(g,[d,project(x+b.w,y,z),project(x+b.w,y,z+b.d),e],mul(c[b.kind],.58*shade));
+   poly(g,[f,e,project(x+b.w,y,z+b.d),project(x,y,z+b.d)],mul(c[b.kind],.77*shade));poly(g,[a,d,e,f],mul(c[b.kind],shade));
+   if(b.kind==='floor'){for(let n=0;n<8;n++){const q=project(x+.1+((n*17+b.grain)%8)/10,Y+.01,z+.12+((n*7+b.grain)%8)/10);g.rect(q.x,q.y,2,1).fill(mul(c.floor,1.15));}}
+  });
+  const p=poses[state.place],screen=project(p.x,0,p.z);actorPixi.position.set(screen.x,screen.y+5);actorPixi.zIndex=p.x+p.z;actorPixi.texture.source.update();
+  shadowPixi.clear().ellipse(screen.x,screen.y,13,5).fill({color:0x050809,alpha:.5});pixi.renderer.render(pixi.stage);
+ }
+ function render(){
+  composeCharacter();actorTex.needsUpdate=true;const c=colors();
+  for(const [kind,material]of Object.entries(materials)){material.color.setHex(c[kind]);if(kind==='fire'){material.emissive.setHex(c.fire);material.emissiveIntensity=1.5;}}
+  ambient.intensity=2.1*state.light;sun.intensity=2.1*state.light;lamp.intensity=24*state.light;lamp.color.setHex(c.light);
+  const p=poses[state.place];actor.position.set(p.x,-.11,p.z);shadow.position.set(p.x,.067,p.z);
+  renderer.domElement.hidden=state.mode!=='three';pixi.canvas.hidden=state.mode!=='pixi';
+  // Explicit display is needed because canvas presentation rules override hidden.
+  renderer.domElement.style.display=state.mode==='three'?'block':'none';pixi.canvas.style.display=state.mode==='pixi'?'block':'none';
+  renderer.render(scene,camera);drawPixi(c);
+  $('readout').textContent=state.mode==='three'?'Three.js: lit 3D surfaces, depth-tested pixel character, contact shadow. The camera and room can gain real depth of field later.':'PixiJS: projected 2D geometry and sprite, with manual depth ordering and painted face shading. This example has no dynamic 3D lighting.';
+  $('place').textContent='Position: '+p.name;$('turn').textContent='Facing: '+['north','west','south','east'][state.facing];$('coat').textContent='Coat: '+(state.coat?'rust red':'iron blue');
+  $('light-value').textContent=Math.round(state.light*100)+'%';
+ }
+ $('render-mode').onchange=e=>{state.mode=e.target.value;render();};$('palette').onchange=e=>{state.palette=e.target.value;render();};
+ $('ui-mode').onchange=e=>{$('game-shell').classList.toggle('docked',e.target.value==='docked');};
+ $('place').onclick=()=>{state.place=(state.place+1)%poses.length;render();};$('turn').onclick=()=>{state.facing=(state.facing+1)%4;render();};$('coat').onclick=()=>{state.coat=1-state.coat;render();};
+ $('illumination').oninput=e=>{state.light=Number(e.target.value)/100;render();};
+ // Deterministic query variants also make inline previews reproducible.
+ const query=new URLSearchParams(location.search);if(query.get('renderer')==='pixi'){state.mode='pixi';$('render-mode').value='pixi';}
+ render();
+ window.interiorStudy={state,render,poses,sourceFrames:[64,64],versions:{three:THREE.REVISION,pixi:PIXI.VERSION}};
+ window.dispatchEvent(new Event('interior-study-ready'));
+} catch(error){$('readout').textContent='The renderer could not load: '+error.message+'. This example needs WebGL and access to jsDelivr.';console.error(error);}
+</script>
