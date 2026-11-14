@@ -14,19 +14,46 @@ git switch -c yourname/feature
 
 Proposed source layout when implementation starts:
 
-- `urbit/`: desk, Gall agent, Hoon rules and tests
+- `code/`: Grubbery app desk, nexus, marks, and pure Hoon rules
+- `tests/`: rule, lifecycle, protocol and two-ship tests
 - `clients/web/`: shared reference client
 - `clients/android/`: Stuart's client
 - `clients/ios/`: Dustin's client
 - `protocol/`: versioned schemas, examples and conformance fixtures
-- `dev/`: Omabit project network configuration and scripts
+- `dev/`: portable fake-network helpers and reproducible dependency manifests
 
 Each developer should have an independent disposable fake network and private
 state outside the checkout. A third shared integration network runs reviewed
 builds for phone testing. Do not run divergent builds against the same mutable
 pier. Record runtime, pill and desk revisions so environments can be recreated.
 
-Initial setup findings and remaining work are in [dev network](docs/dev-network.md).
+Start with the [tmux fakeship guide](README.md#local-fakeships-in-tmux) and
+[network experiment plan](docs/network-experiments.md). Keep personal runner
+tooling and deployment configuration outside this repository.
 There is no build/test command yet. Add CI with the first runnable component:
-protocol validation, Hoon rule/agent tests, and relevant client checks. A release
+protocol validation, Hoon rule/nexus tests, and relevant client checks. A release
 candidate should also pass the two-ship smoke test and both physical phone tests.
+
+## Iterating on a Grubbery app
+
+Use a local code source on disposable fakes. Keep the framework pinned separately
+from game code. Proposed app layout: `code/nex/dungeons/app.hoon`, `code/lib/`,
+`code/mar/`, `code/bill.json`, and `code/version.json`. Never assume an app lives
+at a fixed shell path; resolve the installed instance/alias on the selected pin.
+
+For each change: run pure rule fixtures, deploy only changed app files, bump the
+app's code version when distributing an update, inspect build status and instance
+health, then exercise a route and a real state transition. A version match or HTTP
+redirect alone does not prove a healthy app. Test reloads with existing state and
+outstanding transfers before merging persistence changes.
+
+Keep four versions distinct: Grubbery framework commit, app distribution version,
+wire protocol version, and saved-state schema version. Announce incompatible
+protocols before admitting a visitor. Do not make a development branch an
+unattended production update source. Upgrade the framework in a separate PR with
+both peers on the old/new combinations and with pre-upgrade snapshots.
+
+For a new mechanic, first add a portable input/result fixture, then the Hoon rule,
+then the reference web interaction. Stuart and Dustin can implement the same
+fixture in their clients independently. Clients share contracts and assets;
+rendering technology remains their choice.
