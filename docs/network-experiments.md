@@ -3,6 +3,9 @@
 This remains the broader proposed test plan. The first local-fake implementation
 and its raw measurements are recorded in [experiment 01](../experiments/local-2026-11-14/README.md).
 Unmeasured items below are requirements for later experiments, not delivered features.
+The next [12-hour performance plan](performance-experiments.md) targets 50–100 ms
+state propagation and remote-scry-only file acquisition. It is a proposed run, not
+a claim that those targets have been met.
 The goal is to choose a game loop from measured Urbit/Grubbery behavior, including
 cold asset loads, rather than infer real-time suitability from local fake ships.
 
