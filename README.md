@@ -1,13 +1,140 @@
 # Dungeons & Dungeons
 
-A peer-to-peer dungeon game: every Urbit ship owns a dungeon, and players visit,
-raid, and bring treasure home. Planning-stage repository; no playable client or
-Urbit agent exists yet.
+A peer-to-peer dungeon game on Urbit. Every ship owns a biome world with a
+buildable fortress, a keep interior and dungeons. Players leave home to gather
+foreign resources, build production hubs, fight, solve puzzles, trade from their
+backpacks and raid one another. Trading grants no protection: carried possessions
+can be lost on death. Displayed items can be stolen; only the core vault protects
+stored items. World owners can ban visitors and items from unwanted creators.
+
+**Status:** game-design baseline and dependency research. No playable game or game
+nexus exists yet. Requirements are recorded separately from proposed mechanics.
 
 - Android: Stuart (@thelifeandtimes)
 - iOS: Dustin (@jestryn)
-- Urbit backend and web client: shared
+- Grubbery backend and web client: shared
 
-See [architecture](docs/architecture.md) and [development workflow](CONTRIBUTING.md).
-The proposed first milestone is two ships, two rooms, one round-trip treasure.
-Engine and gameplay choices below are proposals for discussion.
+Read the [engine design](docs/game-engine.md), [architecture](docs/architecture.md),
+[Grubbery research](docs/grubbery-research.md), [network experiments](docs/network-experiments.md),
+[visual design brief](docs/visual-design.md), and [contribution workflow](CONTRIBUTING.md).
+
+## Local fakeships in tmux
+
+Install a compatible [Urbit/Vere runtime](https://docs.urbit.org/get-on-urbit)
+and [tmux](https://github.com/tmux/tmux/wiki/Getting-Started), with `urbit` and
+`tmux` on PATH. Linux or macOS works for this workflow. Lattice's inspected CI
+uses Vere 4.6 and its matching pill; our Grubbery/runtime combination still
+needs a two-ship qualification. Record versions rather than silently upgrading
+one developer's environment.
+
+Use two distinct fake galaxies on the **same machine and network namespace**.
+They communicate locally, not with live Urbit ships. Separate containers with
+separate loopbacks will not form this network automatically. Do not run another
+copy of either fake identity on that loopback; different HTTP ports alone do not
+isolate its Ames identity. Use a VM or separate network namespace per independent
+project network. Keep piers outside the Git checkout.
+
+In a normal terminal, create two tmux windows with shells:
+
+```bash
+export DND_DEV_ROOT="$HOME/.local/state/dungeonsanddungeons/devnet"
+mkdir -p "$DND_DEV_ROOT"
+urbit --version
+tmux new-session -d -s dnd-dev -n zod -c "$DND_DEV_ROOT"
+tmux new-window -t dnd-dev -n nec -c "$DND_DEV_ROOT"
+tmux attach-session -t dnd-dev
+```
+
+In the `zod` window, **first boot only** (the `zod` directory must not exist):
+
+```bash
+urbit -F zod -c zod -b 127.0.0.1 --http-port 8081
+```
+
+Use `Ctrl-b n` to switch to `nec`, then run, **first boot only**:
+
+```bash
+urbit -F nec -c nec -b 127.0.0.1 --http-port 8082
+```
+
+Let each ship reach its Dojo prompt. If using a pinned local bootstrap pill,
+add `-B /absolute/path/to/urbit.pill` to each first-boot command. Use the same
+pill on both and record its checksum. Default boot otherwise downloads a pill.
+Leave Ames port selection to Vere for these fake galaxies.
+
+In **zod's Dojo**, send `|hi ~nec`; in **nec's Dojo**, send `|hi ~zod`.
+Check for successful responses. This establishes a basic messaging smoke test,
+not a proof that Grubbery permissions or remote scry work.
+
+Open `http://localhost:8081` and `http://localhost:8082`. Run `+code` in each
+Dojo to obtain its login code; keep codes and cookies out of Git and logs.
+`Ctrl-b d` detaches without stopping ships; `tmux attach -t dnd-dev` reattaches.
+
+To stop, enter `|exit` in **each Dojo** and wait for the shell prompt. To restart
+an existing pier, run the matching command in its window:
+
+```bash
+# zod window, from DND_DEV_ROOT:
+urbit -b 127.0.0.1 --http-port 8081 zod
+# nec window, from DND_DEV_ROOT:
+urbit -b 127.0.0.1 --http-port 8082 nec
+```
+
+Do not repeat `-F`/`-c` when resuming, run two processes against one pier, or
+use `tmux kill-session` as the normal shutdown procedure. After both ships exit,
+you may close their shells and session. Snapshot/copy piers only while stopped.
+
+The boot flags were checked against Vere 4.6 and the [runtime reference](https://docs.urbit.org/user-manual/running/vere).
+These instructions have not yet been exercised end to end for this project.
+
+## Grubbery on the fake network
+
+A fake cannot `|install` from the live `~ricsul-bilwyt`. Start with the source
+snapshot identified in [Grubbery research](docs/grubbery-research.md), which also
+explains why Lattice's desktop release number is not a Grubbery version.
+In a normal terminal, outside this repository:
+
+```bash
+mkdir -p "$HOME/.local/src/dnd"
+git clone https://github.com/nisfeb/grubbery.git "$HOME/.local/src/dnd/grubbery"
+git -C "$HOME/.local/src/dnd/grubbery" checkout --detach ff2b66b58d1ed15f4aecbe7a065559028eb1fb7b
+```
+
+On each **new disposable fake**, create and mount the framework desk in Dojo:
+
+```text
+|new-desk %grubbery
+|mount %grubbery
+```
+
+Wait for each mounted directory to appear. In a normal terminal, after setting
+`DND_DEV_ROOT` as above, copy the complete framework desk:
+
+```bash
+cp -R "$HOME/.local/src/dnd/grubbery/desk/." "$DND_DEV_ROOT/zod/grubbery/"
+cp -R "$HOME/.local/src/dnd/grubbery/desk/." "$DND_DEV_ROOT/nec/grubbery/"
+```
+
+Then in zod's Dojo:
+
+```text
+|commit %grubbery
+|install our %grubbery
+```
+
+Repeat in nec's Dojo. Wait for compilation, log into each ship, and inspect
+`/apps/grubbery`. This adapts the local-desk installation used by
+[Lattice's CI bootstrap](https://github.com/nisfeb/lattice/blob/78c055fb742bb516a7114a9049e59145b85d3945/scripts/hoon-build.sh).
+Framework installation does not install our game. Public-network app sources
+preconfigured by the framework may be unreachable on fakes; use local source
+for the game desk. Do not change an existing live ship's publisher for this test.
+
+## Remote development
+
+Keep fake-to-fake networking local to one development host. Access the host over
+SSH and attach to tmux. For browsers or phones, expose each loopback HTTP service
+through your own authenticated HTTPS reverse proxy or private-network service;
+keep ship login enabled. Use the same-origin game UI/API to simplify cookies and
+streaming. Verify remote subscriptions and phone background/resume, not just a
+successful login page. Deployment URLs, piers, keys, and machine-specific runner
+configuration belong outside this repository.
