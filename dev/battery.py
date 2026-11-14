@@ -3,8 +3,8 @@
 import argparse,json,pathlib,subprocess,sys
 p=argparse.ArgumentParser();p.add_argument('--config',required=True);p.add_argument('--output-dir',required=True);p.add_argument('--samples',type=int,default=1000);p.add_argument('--window-samples',type=int,default=1000);a=p.parse_args()
 out=pathlib.Path(a.output_dir);out.mkdir(parents=True,exist_ok=True)
-trials=[('explicit-1','zod','nec',0,None,a.samples),('explicit-2','zod','nec',0,None,a.samples),('cold-load','bud','nec',0,'1m',a.samples),('warm-load','bud','nec',0,'1m',a.samples)]
-trials += [(f'window-{w}','nec','zod',w,None,a.window_samples) for w in (250,500,1000,2000)]
+trials=[('explicit-1','bud','nec',0,None,a.samples),('explicit-2','bud','nec',0,None,a.samples),('cold-load','bud','nec',0,'1m',a.samples),('warm-load','bud','nec',0,'1m',a.samples)]
+trials += [(f'window-{w}','bud','nec',w,None,a.window_samples) for w in (250,500,1000,2000)]
 for name,home,host,window,asset,count in trials:
     dest=out/(name+'.jsonl')
     if dest.exists():raise SystemExit('Refusing to overwrite a trial: '+str(dest))

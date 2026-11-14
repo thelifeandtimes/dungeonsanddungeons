@@ -385,7 +385,7 @@
     (reply:web:nw id 200 'Cancellation requested')
   ?:  =(/state suffix)
     ;<  s=state  bind:m  (read-state 1)
-    (send-state id s)
+    (send-state id s 0)
   ?:  =(/command suffix)
     =/  j=(unit json)  (post-json:nw req)
     ?~  j  (reply:web:nw id 400 'JSON required')
@@ -405,28 +405,30 @@
     ;<  ~  bind:m  (poke:io [%| 1 %& / %'main.sig'] [[/ %noun] `message`[%submit u.who u.cmd id]])
     ;<  receipt=sage:tarball  bind:m  take-poke:io
     ?.  =([[/ %noun] %.y] [p.receipt q.q.receipt])  (reply:web:nw id 409 'Writer declined: another command or world is active')
-    ;<  done=(unit state)  bind:m
-      ((with-timeout:io ,state) /response ~s20 await-result)
+    ;<  done=(unit [s=state reads=@ud])  bind:m
+      ((with-timeout:io ,[s=state reads=@ud]) /response ~s20 await-result)
     ?~  done  (reply:web:nw id 202 'Pending; reconnect using /state')
-    (send-state id u.done)
+    (send-state id s.u.done reads.u.done)
   (serve-static:web:nw id suffix)
 ++  send-state
-  |=  [id=@ta s=state]
+  |=  [id=@ta s=state reads=@ud]
   =/  m  (fiber:fiber:nexus ,~)
   ;<  timing=(unit json)  bind:m  (peek-as:io [%| 1 %& / %'timing.json'] ,json)
   ;<  q=turns  bind:m  (read-turns 1)
   =/  j=json  (state-json s)
   ?>  ?=(%o -.j)
   =.  p.j  (~(put by p.j) 'timing' (fall timing ~))
+  =.  p.j  (~(put by p.j) 'homeStateReads' (numb:enjs:format reads))
   =.  p.j  (~(put by p.j) 'hostQueue' (numb:enjs:format ~(wyt by q)))
   (send-json:web:nw id j)
 ++  await-result
-  =/  m  (fiber:fiber:nexus ,state)
+  =/  m  (fiber:fiber:nexus ,[s=state reads=@ud])
+  =/  reads=@ud  0
   |-
   ;<  s=state  bind:m  (read-state 1)
-  ?~  pending.home.s  (pure:m s)
+  ?~  pending.home.s  (pure:m [s +(reads)])
   ;<  *  bind:m  (take-news:io /result)
-  $
+  $(reads +(reads))
 ++  await-cadence
   |=  ms=@ud
   =/  m  (fiber:fiber:nexus ,~)

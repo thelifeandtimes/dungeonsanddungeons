@@ -80,7 +80,7 @@ def run(a):
             try:
                 previous=player.state['result']
                 state,ms,cmd=player.intent('move','east' if i%2==0 else 'west')
-                r=state['result'];row.update(latencyMs=ms,command=cmd,accepted=r['accepted'],reason=r['reason'],revision=r['revision'],x=r['x'],y=r['y'],transportAck=state['transportAck'],timing=state['timing'],predictionCorrection=(r['x']!=2-i%2 or r['y']!=1))
+                r=state['result'];row.update(latencyMs=ms,command=cmd,accepted=r['accepted'],reason=r['reason'],revision=r['revision'],x=r['x'],y=r['y'],transportAck=state['transportAck'],timing=state['timing'],homeStateReads=state.get('homeStateReads'),predictionCorrection=(r['x']!=2-i%2 or r['y']!=1))
                 if r['accepted'] and (r['seq']!=cmd['seq'] or r['revision']!=previous['revision']+1):
                     raise RuntimeError('Accepted receipt did not advance exactly this command once')
             except Exception as e:
