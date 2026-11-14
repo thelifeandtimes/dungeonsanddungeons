@@ -11,28 +11,26 @@ do not measure the same boundary as host-to-all-peer propagation.
 
 ## File transport and cache contract
 
-All network file acquisition must use Ames remote scry of an immutable published
-revision. No HTTP/Iris fallback, remote Grubbery peek of file bodies, or Eyre
-response-cache entry can satisfy a file request. A cache hit is reported as a
-cache hit, never as a successful remote transfer. A missing remote revision must
-remain a failure or placeholder even if an HTTP URL could serve those bytes.
+All ship-to-ship file acquisition must use Ames remote scry of an immutable
+published revision. No peer HTTP/Iris fallback or remote Grubbery peek of file
+bodies may satisfy that transfer. Eyre's response cache is excluded. A cache hit
+is reported as a cache hit, never as a successful remote transfer. A missing
+remote revision must remain a failure or placeholder even if a peer HTTP URL
+could serve those bytes.
 
-The current reference browser is an explicit outstanding boundary: its home ship
-delivers cached art over HTTP. Its browser CacheStorage is separate from Eyre's
-response cache, but that adapter still carries file bytes over HTTP. It does not
-meet a literal end-to-end prohibition on HTTP file bytes. Until the browser
-boundary is resolved, the new transport tests end at the receiving ship and use
-no browser/HTTP asset endpoint. Retain the existing review UI as a labelled legacy
-adapter; do not claim it has been converted by changing a cache header.
+Browser-to-home HTTP is allowed, including delivery of sprite bytes from the
+home's validated game cache. Retain the existing reference browser and its local
+`/asset` adapter; no native bridge is required. Browser CacheStorage and the home
+game's blob cache are separate from Eyre's response cache and are allowed. The
+browser must never fetch a publisher's asset URL directly or trigger a peer HTTP
+fallback through its home ship.
 
-For a fully HTTP-independent path, investigate a native Ames-capable endpoint or
-local IPC from a co-located ship through Lick. Lick is local Unix IPC, not a way
-to deliver assets to a remote laptop. A browser on another machine needs a
-qualified native transport/bridge; stock browser JavaScript cannot send raw Ames
-UDP. Do not substitute an HTTP proxy or assume the nascent libmesa work is a
-ready-made browser SDK. Code/pill installation and local fixture publication are
-setup operations, separately accounted for; use local runner-mounted files for
-the test payloads rather than the existing HTTP uploader.
+Measure ship-to-ship latency separately from the complete browser-to-home path
+so browser/HTTP handling does not get attributed to Ames. Ship-local timestamps
+or Lick local IPC can isolate transport costs; the existing HTTP driver remains
+useful for end-to-end browser-path tests. Code/pill installation and local fixture
+publication are setup operations, separately accounted for, and do not establish
+that a remote asset was delivered through remote scry.
 
 ### What the previous conditions meant
 
@@ -95,7 +93,7 @@ These are distinct application interfaces, not interchangeable words for UDP.
 | `grow` + `keen` remote scry | Immutable art, maps and recovery snapshots | Cold preparation/read/materialization costs; a notification followed by a read adds a dependent exchange |
 | Next-revision remote reads | Optional pipelined snapshot experiment | First qualify future/unbound revision semantics and cancellation on this exact kernel; no assumption that speculative reads wait safely |
 | Lick local IPC | Inject stimuli and collect results without HTTP in the measurement path | Local-only; record IPC overhead and do not label it network latency |
-| Eyre channels/SSE | Only a separate web-adapter experiment if permitted | HTTP even without response caching; excluded from the strict file-transport path |
+| Eyre channels/SSE | Browser-to-home intent and update delivery | Allowed local client adapter; measure its overhead separately. No Eyre response caching or peer HTTP file delivery |
 
 Directed Messaging/Mesa is part of the pinned runtime, not an alternative app API
 we can simply switch on to erase Grubbery costs. The runtime source resolves to
@@ -243,7 +241,7 @@ Suggested time boxes total 12 hours; later phases are conditional on earlier gat
 | 0:45–2:30 | P0–P2 lower bounds and role-swapped profiles | A cost breakdown and the highest-confidence bottleneck; no premature full Cartesian matrix |
 | 2:30–5:00 | P3 measured hot-path changes | Individually attributable patches and A/B results; revert incorrect or non-improving candidates |
 | 5:00–7:00 | P4–P6 live-state fanout, payload and batching experiments | All-recipient latency, wire sizes and a proposed transport/state protocol |
-| 7:00–8:30 | P7 cache/prefetch and file contention | Cold/warm attribution, exact bytes, blocked-HTTP success, command tails under loading |
+| 7:00–8:30 | P7 cache/prefetch and file contention | Cold/warm attribution, exact bytes with peer HTTP blocked, command tails under loading |
 | 8:30–10:30 | P8–P9 sustained/fault tests | Queue/memory/log slopes, deadline misses, reconnect correctness and saturation curve |
 | 10:30–12:00 | P10 repeated winning/baseline trials, cleanup and report | Reviewable code, full raw results, remaining limits, three healthy review ships |
 
@@ -256,7 +254,7 @@ that lower bound rather than manufacturing a fast UI measurement.
 
 Correctness gates include invalid movement, forged sender/epoch, altered reuse
 of a command ID, exact retries before/after reload, snapshot/delta gaps, wrong
-asset mark/size/digest, and the no-HTTP-fallback test. App-injected duplicate or
+asset mark/size/digest, and the no-peer-HTTP-fallback test. App-injected duplicate or
 out-of-order commands are labelled as such; they are not evidence of packet loss
 or reordering in Ames. Reuse the existing pure rules and compare replica hashes
 after every fault sequence. A faster candidate that fails these gates is rejected.
@@ -307,12 +305,14 @@ correctness failures, corrections and rejected candidates. Separate implemented
 behavior, measured evidence, hypotheses and deferred work. Keep native-device and
 public Urbit claims separate from local-fake evidence.
 
-Strict file-path proof must include a successful remote-scry read with the
-destination file's HTTP endpoint absent/disabled, an attempt to read a missing
-remote revision despite an available HTTP copy that still fails, namespace/driver
-traces, exact-byte equality and digests. No test reaches for an HTTP replacement.
-Use a native/IPC result collector or ship-local output for these tests; the old
-HTTP `/asset` driver remains historical evidence, not the new qualification.
+Ship-to-ship file-path proof must include a successful remote-scry read with the
+publisher's file HTTP endpoint absent/disabled, an attempt to read a missing
+remote revision despite an available peer HTTP copy that still fails,
+namespace/driver traces, exact-byte equality and digests. No test reaches for a
+peer HTTP replacement. Browser-to-home HTTP remains enabled: the `/asset` driver
+can verify the final delivered bytes when paired with remote-read counters and
+transport traces. Record home/device cache hits explicitly. Use ship-local timing
+or an IPC collector when isolating ship-to-ship latency from the browser adapter.
 
 ## Inspected primary sources
 
