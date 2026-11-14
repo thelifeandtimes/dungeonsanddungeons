@@ -7,17 +7,25 @@ backpacks and raid one another. Trading grants no protection: carried possession
 can be lost on death. Displayed items can be stolen; only the core vault protects
 stored items. World owners can ban visitors and items from unwanted creators.
 
-**Status:** a local gameplay client with selected art, alongside an experimental
-foreign-world exploration nexus and reference web client. Open
-[The Hearth](clients/game/index.html) directly in a browser; its
-[guide](clients/game/README.md) explains the local simulation and asset pipeline.
-Its multiplayer adapter is a stub and is not connected to the Urbit nexus yet.
+**Status:** an experimental hybrid exploration client and Grubbery nexus, alongside
+the richer local gameplay prototype. Open [The Hearth](clients/game/index.html)
+for local play; its [guide](clients/game/README.md) explains that prototype. On an
+authenticated home ship, `/apps/dungeons/network` (or Hearth's `?network` mode)
+opens the compact shared exploration scene using the selected character art.
+The rich local world's combat, vaults and puzzles are not multiplayer yet.
 
-Admission, movement, keep/dungeon transitions, remote-scry sprites and reconnects
-run on disposable local fakes. The complete game remains in architecture discussion.
-The stopped optimization loop is summarized in [the benchmark archive](experiments/performance-2026-11-14/README.md).
-See [setup and tests](docs/exploration-setup.md), [protocol 1](protocol/README.md),
-and [measured evidence and limitations](experiments/local-2026-11-14/README.md).
+The [hybrid guide](docs/hybrid-exploration.md) covers visitor-hosted WebRTC
+simulation, destination-validated checkpoints, Ames home replicas, simulator
+handoff/recovery and remote-scry art. The original action-response client remains
+at `/apps/dungeons/`. Both run on the qualified disposable fake network; the
+complete game remains in architecture discussion.
+
+See [setup and tests](docs/exploration-setup.md),
+[hybrid protocol](protocol/hybrid-v1.md), and the
+[implementation plan](docs/simulator-implementation-plan.md). The
+[hybrid qualification report](experiments/hybrid-2026-11-14/README.md) separates
+measured live response, durable lag, recovery and asset delivery. The previous stopped
+optimization loop is retained in the [benchmark archive](experiments/performance-2026-11-14/README.md).
 
 - Android: Stuart (@thelifeandtimes)
 - iOS: Dustin (@jestryn)

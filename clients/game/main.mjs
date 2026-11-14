@@ -1,3 +1,4 @@
+import {startNetwork} from '../network/entry.mjs';
 import {LocalAdapter} from './adapter.mjs';
 import {createSprites} from './sprites.mjs';
 import {createRenderer} from './renderer.mjs';
@@ -5,6 +6,7 @@ import {createController} from './controller.mjs';
 import {createUI} from './ui.mjs';
 
 async function bootstrap(){
+ if(new URL(location.href).searchParams.has('network'))return startNetwork(document.getElementById('game'));
  const root=document.getElementById('game'),art=JSON.parse(document.getElementById('game-art').textContent);let storage=null;try{storage=window.localStorage;storage.getItem('dungeons-storage-check');}catch{}
  const adapter=new LocalAdapter({storage}),sprites=createSprites(art,()=>adapter.assets),ui=createUI(root,adapter,art,sprites),controller=createController(adapter,{notify:ui.notify,onSelect:ui.setSelection,onInteract:ui.onInteract});ui.setController(controller);
  window.dungeonsGame={adapter,ui,controller,sprites,art,ready:false};

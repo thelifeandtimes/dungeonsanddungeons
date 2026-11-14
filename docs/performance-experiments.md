@@ -20,10 +20,11 @@ have been removed. This is not an active twelve-hour run.
 - Transport receipt, live game acceptance, durable destination commit and home
   replica application are separate milestones.
 
-## Approved direction, not implemented here
+## Hybrid implementation following this experiment
 
-Investigate a single leased live simulator per encounter, with WebRTC and
-WebSocket alternatives. The destination nexus admits players, reserves expedition
+The [hybrid exploration slice](hybrid-exploration.md) now implements a single
+leased browser simulator using WebRTC. WebSocket and forced TURN alternatives
+remain unmeasured. The destination nexus admits players, reserves expedition
 authority, grants simulator epochs and validates/commits asynchronous checkpoints.
 It sends incremental committed character updates over Ames to each home nexus.
 Home inventory remains reserved until settlement; recovery never restores an
@@ -44,9 +45,10 @@ Its local save and event stream are not a deployed multiplayer protocol.
 
 1. Compare established direct WebRTC, forced TURN and external WebSocket latency
    with identical messages; measure setup separately.
-2. Run three-client host-validated movement, tracking input-to-applied outcome
+2. Extend the implemented three-client host-validated movement trial to real
+   devices, tracking input-to-applied outcome
    and last-participant confirmation, corrections, tails and bounded queues.
-3. Add checkpointing and home replication; measure committed-state lag separately
+3. Extend checkpointing and home replication measurements; measure committed-state lag separately
    from live responsiveness. Exercise owner absence/return, simulator failure,
    stale leases, missing diffs, duplicates and concurrent remote-scry loading.
 

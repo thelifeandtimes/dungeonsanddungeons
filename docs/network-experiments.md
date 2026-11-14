@@ -7,7 +7,9 @@ The prior performance loop is stopped; its [retained findings](../experiments/pe
 record the measured gains and unmet target. The [next experiment boundary](performance-experiments.md)
 separates live simulation, durable checkpoints and incremental home replication.
 Browser-to-home HTTP and authenticated Eyre caching remain allowed; cross-ship
-file bytes still require remote scry. The hybrid design is not implemented yet.
+file bytes still require remote scry. The [hybrid slice](hybrid-exploration.md)
+now implements the compact movement/checkpoint/home-replica flow; the broader
+workload and transport matrix below remains a later qualification plan.
 The goal is to choose a game loop from measured Urbit/Grubbery behavior, including
 cold asset loads, rather than infer real-time suitability from local fake ships.
 

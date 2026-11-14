@@ -175,7 +175,7 @@
   =/  m  (fiber:fiber:nexus ,~)
   ;<  saved=(unit (map @t @ux))  bind:m  (peek-as:io [%| 0 %& / %'published.noun'] ,(map @t @ux))
   =/  published=(map @t @ux)  (fall saved ~)
-  =/  todo=(list @t)  ~['tiny' '64k' '256k' '1m']
+  =/  todo=(list @t)  ~['tiny' '64k' '256k' '1m' 'hearth']
   |-
   ?~  todo  (pure:m ~)
   =/  expected=spec:packs  (need (lookup:packs i.todo))

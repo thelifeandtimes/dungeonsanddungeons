@@ -39,6 +39,10 @@ def check(s, code, wait=120):
                 todo.append(item)
     if failures: raise RuntimeError('\n'.join(failures))
     assert s.json('/apps/dungeons/test') == 18, 'pure Hoon assertions did not finish'
+    if (code/'lib/dungeons-live.hoon').exists():
+        assert s.json('/apps/dungeons/hybrid-test') == 10, 'hybrid replay assertions did not finish'
+        assert s.json('/apps/dungeons/hybrid-control-test') == 32, 'hybrid control assertions did not finish'
+        assert s.json('/apps/dungeons/hybrid-state-test') == 5, 'hybrid migration assertions did not finish'
     return inst
 
 if __name__ == '__main__':

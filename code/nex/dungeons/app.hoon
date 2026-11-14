@@ -1,3 +1,5 @@
+/<  hybrid  /lib/dungeons-live.hoon
+/<  live-rules  /lib/dungeons-live-rules.hoon
 /<  tests  /lib/dungeons-tests.hoon
 /<  art  /lib/dungeons-assets.hoon
 /<  fastio  /lib/dungeons-io.hoon
@@ -5,6 +7,7 @@
 /<  nw  /lib/dungeons-web.hoon
 /<  permissions  /lib/dungeons-permissions.hoon
 /<  groups  /lib/dungeons-groups.hoon
+/<  network-ui  network.html
 /<  ui  index.html
 /<  js  app.js
 /<  core  core.mjs
@@ -19,11 +22,15 @@
       [%over %& [/ %'weir.json'] [[/ %json] permissions]]
       [%over %& [/ %'groups.json'] [[/ %json] groups]]
       [%over %& [/ %'link.json'] [[/ %json] (pairs:enjs:format ~[['name' s+'dungeons'] ['share' a+~[s+'/public']]])]]
-      [%over %& [/ %'protocol.json'] [[/ %json] (pairs:enjs:format ~[['protocol' n+'1'] ['inbox' s+'state.noun']])]]
+      [%over %& [/ %'protocol.json'] [[/ %json] (pairs:enjs:format ~[['protocol' n+'1'] ['hybrid' n+'1'] ['inbox' s+'state.noun']])]]
+      [%over %& [/ %'network.html'] [[/ %mime] network-ui]]
       [%over %& [/ %'index.html'] [[/ %mime] ui]]
       [%over %& [/ %'app.js'] [[/ %mime] js]]
       [%over %& [/ %'core.mjs'] [[/ %mime] core]]
       [%load %& (state-source ball) [/ %'state.noun'] migrate-state]
+      [%load %& [/ %'hybrid.noun'] [/ %'hybrid.noun'] migrate:hybrid]
+      [%fall %| /live-send empty-dir:loader]
+      [%fall %| /live-ack empty-dir:loader]
       [%over %& [/ %'peer-roots'] [[/ %noun] *(map @p [at=path inbox=@ta])]]
       [%load %& [/ %turns] [/ %turns] migrate-turns]
       [%fall %& [/ %'cadence.json'] [[/ %json] n+'0']]
@@ -50,6 +57,15 @@
   =/  m  (fiber:fiber:nexus ,~)
   ^-  process:fiber:nexus
   ?+  rail  stay:m
+    [~ %'hybrid.noun']
+      ;<  ~  bind:m  (rise-wait:io prod "dungeons hybrid writer")
+      writer:hybrid
+    [[%live-send ~] @]
+      ;<  ~  bind:m  (rise-wait:io prod "dungeons hybrid outbox")
+      sender:hybrid
+    [[%live-ack ~] @]
+      ;<  ~  bind:m  (rise-wait:io prod "dungeons hybrid acknowledgment")
+      (acker:hybrid name.rail)
     [~ %'web.sig']
       ;<  ~  bind:m  (rise-wait:io prod "dungeons web")
       ;<  ~  bind:m  (bind-http-self:io [~ /apps/dungeons])
@@ -683,6 +699,16 @@
   ?.  =(src our)  (reply:web:nw id 403 'Owner only')
   =/  [site=path args=quay:eyre]  (parse-url:http-utils url.request.req)
   =/  suffix=path  (slag 2 site)
+  ?:  |(=(/network suffix) =(~[%'network.html'] suffix))
+    (serve-static:web:nw id ~[%'network.html'])
+  ?:  ?=([%hybrid *] suffix)
+    (serve:hybrid id our req t.suffix)
+  ?:  =(/hybrid-control-test suffix)
+    (send-json:web:nw id (numb:enjs:format tests:hybrid))
+  ?:  =(/hybrid-state-test suffix)
+    (send-json:web:nw id (numb:enjs:format (migration-tests:hybrid ~)))
+  ?:  =(/hybrid-test suffix)
+    (send-json:web:nw id (numb:enjs:format (tests:live-rules ~)))
   ?:  =(/test suffix)
     (send-json:web:nw id (numb:enjs:format (run:tests ~)))
   ?:  =(/test-observer suffix)

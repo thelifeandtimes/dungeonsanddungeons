@@ -12,5 +12,7 @@
     `[262.144 0xde0b.0f65.4f2b.a447.99f6.c4a1.5af2.28ba.1264.ab56.1b94.7bc9.bba6.fb90.59a9.efd6 (stab '/g/x/1/grubbery//1/dungeons/assets/d6efa95990fba6bbc97b941b56ab6412ba28f25aa1c4f69947a42b4f650f0bde')]
   ?:  =('1m' key)
     `[1.048.576 0x423b.1a9c.2266.bb65.90fc.0399.e48e.a117.170e.c2dd.a935.c565.ee13.1e24.c6f9.7819 (stab '/g/x/1/grubbery//1/dungeons/assets/1978f9c6241e13ee65c535a9ddc20e1717a18ee49903fc9065bb66229c1a3b42')]
+  ?:  =('hearth' key)
+    `[10.038 0xab6d.41fa.1a76.6743.73ad.5c3d.0af5.088d.ea0e.f5ca.16f3.3b60.31ed.79e8.08ec.6180 (stab '/g/x/1/grubbery//1/dungeons/assets/8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab')]
   ~
 --

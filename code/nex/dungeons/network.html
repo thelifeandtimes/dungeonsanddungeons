@@ -1,0 +1,922 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Hearth · network exploration</title><body style="margin:0"><main id="game"></main><script type="module">const Modules={};
+Modules["clients/network/rules.mjs"]=(()=>{
+// Protocol rules and deterministic replay. No wall clock, browser or artwork.
+const LIMITS=Object.freeze({version:1,map:1,tickMs:50,players:8,batchTicks:40,batchInputs:256,unsavedTicks:80,unsavedMs:6000,bufferedBytes:65536,receipts:32,leaseMs:30000});
+const clone=x=>structuredClone(x);
+function canonical(value){return JSON.stringify(value,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a<b?-1:a>b?1:0)):v);}
+function requireRule(condition,reason){if(!condition)throw new Error(reason);}
+function uint(n){return Number.isSafeInteger(n)&&n>=0&&n<2147483648;}
+function validSession(s){return typeof s==='string'&&/^[a-f0-9]{32}$/.test(s);}
+function initial(){return{version:1,map:1,epoch:0,tick:0,players:{}};}
+function actor(session){requireRule(validSession(session),'invalid-session');return{session,active:true,zone:'outdoor',x:1,y:1,seq:0,hp:100,last:null};}
+function blocked({zone,x,y}){
+ if(!['outdoor','keep','dungeon'].includes(zone)||!uint(x)||!uint(y))return true;
+ return zone==='outdoor'?(x===0||y===0||x>=11||y>=9||(x>=5&&x<=7&&y===4)||(x>=4&&x<=6&&y===2)):(x===0||y===0||x>=7||y>=7||(x>=3&&x<=4&&y===3));
+}
+function move(previous,{op,dir=''}){
+ const a=clone(previous);let reason='accepted';
+ if(!a.active)return{actor:a,accepted:false,reason:'not-admitted'};
+ if(op==='move'){
+  const d={north:[0,-1],south:[0,1],east:[1,0],west:[-1,0]}[dir];
+  if(!d)reason='invalid-direction';
+  else{const p={zone:a.zone,x:a.x+d[0],y:a.y+d[1]};if(blocked(p))reason='collision';else Object.assign(a,p);}
+ }else if(op==='enter'){
+  if(a.zone==='outdoor'&&a.y===3&&(a.x===5||a.x===8))Object.assign(a,{zone:a.x===5?'keep':'dungeon',x:1,y:1});else reason='no-entrance';
+ }else if(op==='exit'){
+  if(a.zone!=='outdoor'&&a.x===1&&a.y===1)Object.assign(a,{zone:'outdoor',x:a.zone==='keep'?5:8,y:3});else reason='no-exit';
+ }else if(op==='return')Object.assign(a,{active:false,zone:'outdoor',x:1,y:1});
+ else reason='unknown-intent';
+ return{actor:a,accepted:reason==='accepted',reason};
+}
+function publicActor(a){return{session:a.session,active:a.active,zone:a.zone,x:a.x,y:a.y,seq:a.seq,hp:a.hp};}
+function claim(s){return Object.fromEntries(Object.keys(s.players).sort().map(ship=>[ship,publicActor(s.players[ship])]));}
+function fingerprint(i){return JSON.stringify([i.session,i.seq,i.op,i.dir||'']);}
+function applyInput(s,i){
+ requireRule(i&&uint(i.seq)&&i.seq>0&&validSession(i.session)&&typeof i.op==='string'&&i.op.length<=16&&typeof(i.dir??'')==='string'&&(i.dir||'').length<=16,'invalid-input');
+ const a=s.players[i.ship];requireRule(a&&a.session===i.session,'session-mismatch');
+ const fp=fingerprint(i);
+ if(i.seq===a.seq){requireRule(a.last?.fingerprint===fp,'id-conflict');return{...a.last.result,duplicate:true};}
+ requireRule(i.seq===a.seq+1,'sequence-gap');
+ const result=move(a,i),receipt={ship:i.ship,session:i.session,seq:i.seq,accepted:result.accepted,reason:result.reason};
+ s.players[i.ship]={...result.actor,seq:i.seq,last:{fingerprint:fp,result:receipt}};return receipt;
+}
+function replay(base,batch){
+ requireRule(batch?.version===1&&batch.map===1,'version-mismatch');
+ requireRule(batch.epoch===base.epoch,'stale-epoch');
+ requireRule(batch.baseTick===base.tick&&uint(batch.endTick)&&batch.endTick>base.tick&&batch.endTick-base.tick<=LIMITS.batchTicks,'invalid-tick-range');
+ requireRule(Array.isArray(batch.inputs)&&batch.inputs.length<=LIMITS.batchInputs,'input-budget');
+ const next=clone(base),results=[];let tick=base.tick;const occupied=new Set();
+ for(const i of batch.inputs){
+  requireRule(uint(i.tick)&&i.tick>base.tick&&i.tick<=batch.endTick&&i.tick>=tick,'input-order');tick=i.tick;
+  const key=i.tick+':'+i.ship;requireRule(!occupied.has(key),'actor-tick-budget');occupied.add(key);
+  results.push(applyInput(next,i));
+ }
+ next.tick=batch.endTick;
+ if(batch.claim)requireRule(canonical(claim(next))===canonical(batch.claim),'claim-mismatch');
+ return{state:next,results};
+}
+function makeBatch(base,inputs,endTick){const batch={version:1,map:1,epoch:base.epoch,baseTick:base.tick,endTick,inputs:clone(inputs)};batch.claim=claim(replay(base,batch).state);return batch;}
+
+return {LIMITS,clone,canonical,requireRule,uint,validSession,initial,actor,blocked,move,publicActor,claim,fingerprint,applyInput,replay,makeBatch};
+})();
+Modules["clients/network/home.mjs"]=(()=>{
+// Authenticated browser-to-home HTTP. Every peer control operation is relayed
+// by the home nexus over Ames; there is no browser HTTP connection to a peer.
+const {validSession}=Modules["clients/network/rules.mjs"];
+const sessionId=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(n=>n.toString(16).padStart(2,'0')).join('');
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+class HomeGateway {
+ constructor({base='/apps/dungeons/hybrid',fetcher=(...args)=>globalThis.fetch(...args),pollMs=1000}={}){
+  this.base=base;this.fetcher=fetcher;this.pollMs=pollMs;this.state=null;this.listeners=new Set();this.chain=Promise.resolve();this.stopped=false;this.refreshing=null;this.metrics={requests:0,errors:0,retries:0};
+ }
+ async http(path,body){
+  const response=await this.fetcher(this.base+path,{method:body?'POST':'GET',credentials:'same-origin',cache:'no-store',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(15000)});
+  if(!response.ok)throw Object.assign(Error('Home HTTP '+response.status),{declined:response.status>=400&&response.status<500&&![408,429].includes(response.status)});return response.json();
+ }
+ subscribe(fn){this.listeners.add(fn);return()=>this.listeners.delete(fn);}
+ async refresh(){
+  if(this.refreshing)return this.refreshing;
+  this.refreshing=(async()=>{this.state=await this.http('/state');for(const fn of this.listeners)fn(this.state);return this.state;})();
+  try{return await this.refreshing;}finally{this.refreshing=null;}
+ }
+ async start(){await this.refresh();this.loop();return this.state;}
+ async loop(){while(!this.stopped){await sleep(this.pollMs);if(this.stopped)break;try{await this.refresh();}catch(error){this.metrics.errors++;this.lastError=error.message;}}}
+ stop(){this.stopped=true;}
+ request(kind,data={}){
+  const promise=this.chain.then(()=>this.perform(kind,data));this.chain=promise.catch(()=>{});return promise;
+ }
+ async waitPending(){
+  while(this.state?.pending){if(this.stopped)throw Error('Gateway stopped; request remains durable');await sleep(300);try{await this.refresh();}catch{this.metrics.errors++;}}
+ }
+ async perform(kind,data){
+  await this.refresh();await this.waitPending();
+  const host=data.host||this.state.host;
+  const session=data.session||this.state.session||(kind==='join'?sessionId():'');
+  if(!validSession(session))throw Error('Join a world first');
+  const same=host===this.state.host&&session===this.state.session;
+  const envelope={...data,kind,version:1,host,session,request:same?this.state.request+1:1};
+  this.metrics.requests++;
+  // A failed HTTP response is ambiguous. Reconcile home state before retrying
+  // the exact envelope, never allocate another request number on uncertainty.
+  for(;;){
+   if(this.stopped)throw Error('Gateway stopped; reconcile pending request on reload');
+   try{const reply=await this.http('/action',envelope);if(!reply.queued)throw Object.assign(Error(reply.reason),{declined:true});break;}
+   catch(error){if(error.declined)throw error;this.metrics.retries++;await sleep(500);try{await this.refresh();}catch{continue;}
+    if(this.state.session===session&&this.state.host===host&&this.state.request===envelope.request)break;
+   }
+  }
+  await this.refresh();await this.waitPending();
+  if(this.state.session!==session||this.state.request!==envelope.request)throw Error('Session changed while request was pending');
+  return this.state.receipt;
+ }
+ async join(host){return this.request('join',{host,session:this.state?.host===host&&this.state.replica?.value?.active&&validSession(this.state.session)?this.state.session:sessionId()});}
+ async consume(signals){if(!signals.length)return;await this.http('/consume',{connections:signals.map(s=>s.connection+s.type)});}
+}
+
+return {sessionId,HomeGateway};
+})();
+Modules["clients/network/rtc.mjs"]=(()=>{
+// SDP is authenticated by the destination nexus. DTLS binds the resulting
+// channel to that SDP fingerprint; channel messages cannot choose their sender.
+const {LIMITS}=Modules["clients/network/rules.mjs"];
+const {sessionId}=Modules["clients/network/home.mjs"];
+const iceComplete=pc=>pc.iceGatheringState==='complete'?Promise.resolve():new Promise((resolve,reject)=>{
+ const timer=setTimeout(()=>{pc.removeEventListener('icegatheringstatechange',check);reject(Error('ICE gathering timed out'));},12000);
+ function check(){if(pc.iceGatheringState==='complete'){clearTimeout(timer);pc.removeEventListener('icegatheringstatechange',check);resolve();}}
+ pc.addEventListener('icegatheringstatechange',check);check();
+});
+class PeerLinks {
+ constructor(gateway,{configuration={iceServers:[]},onMessage=()=>{},onChange=()=>{},onError=()=>{}}={}){
+  this.gateway=gateway;this.configuration=configuration;this.onMessage=onMessage;this.onChange=onChange;this.onError=onError;this.peers=new Map();this.epoch=null;this.room=null;this.signals=new Set();this.signalWork=Promise.resolve();this.closed=false;this.diagnostics={retiredConnections:0,obsoleteSignals:0};
+  this.unsubscribe=gateway.subscribe(state=>this.observe(state));
+ }
+ observe(home){
+  if(this.closed||!home.room?.lease)return;
+  const room=home.room,epoch=room.world.epoch;
+  const context=home.host+'/'+home.session;
+  if(this.epoch!==epoch||this.context!==context){this.closePeers();this.signals.clear();this.epoch=epoch;this.context=context;}
+  this.room=room;this.our=home.our;this.session=home.session;this.holder=room.lease.holder;
+  for(const [who,peer]of this.peers)if(room.world.players[who]?.session!==peer.session){this.retire(peer);this.peers.delete(who);}
+  for(const signal of home.signals){const key=signal.connection+signal.type;if(this.signals.has(key))continue;this.signals.add(key);if(this.signals.size>128)this.signals.delete(this.signals.values().next().value);
+   this.signalWork=this.signalWork.then(async()=>{try{await this.receiveSignal(signal);}catch(e){if(signal.epoch!==this.epoch||this.closed)this.diagnostics.obsoleteSignals++;else this.onError(e);}finally{await this.gateway.consume([signal]);}}).catch(this.onError);
+  }
+ }
+ async connect(){
+  if(!this.room?.lease)throw Error('No simulator lease');
+  if(this.our===this.holder)return;
+  const existing=this.peers.get(this.holder);if(existing&& !['closed','failed','disconnected'].includes(existing.pc.connectionState))return;
+  if(existing){this.retire(existing);this.peers.delete(this.holder);}
+  const session=this.room.world.players[this.holder]?.session;if(!session)throw Error('Simulator not admitted');
+  const peer=this.create(this.holder,session,sessionId());this.attach(peer,peer.pc.createDataChannel('dungeons-live-v1',{ordered:true}));
+  await peer.pc.setLocalDescription(await peer.pc.createOffer());await iceComplete(peer.pc);await this.signal(peer,'offer');
+ }
+ create(who,session,connection){
+  if(this.peers.size>=LIMITS.players)throw Error('Peer budget');
+  this.retire(this.peers.get(who));const peer={who,session,connection,epoch:this.epoch,pc:new RTCPeerConnection(this.configuration),ready:false,started:performance.now()};
+  this.peers.set(who,peer);
+  peer.pc.ondatachannel=event=>{if(peer.channel){event.channel.close();return;}this.attach(peer,event.channel);};
+  peer.pc.onconnectionstatechange=()=>{if(peer.retired)return;if(['closed','failed','disconnected'].includes(peer.pc.connectionState)){peer.ready=false;this.onChange(peer);} };
+  return peer;
+ }
+ async signal(peer,type){
+  if(peer.retired||peer.epoch!==this.epoch){this.diagnostics.obsoleteSignals++;return;}
+  const result=await this.gateway.request('signal',{epoch:peer.epoch,to:peer.who,targetSession:peer.session,connection:peer.connection,type,sdp:peer.pc.localDescription.sdp});
+  if(!result.ok){if(peer.retired||(result.room&&result.room.world.epoch!==peer.epoch)){this.diagnostics.obsoleteSignals++;return;}throw Error('Signaling rejected: '+result.reason);}
+ }
+ async receiveSignal(s){
+  if(s.epoch!==this.epoch||s.targetSession!==this.session)return;
+  if(this.room.world.players[s.from]?.session!==s.session)throw Error('Signal source is not an admitted session');
+  if(this.our!==this.holder&&s.from!==this.holder)throw Error('Signal is not a simulator link');
+  if(s.type==='offer'){
+   if(this.our!==this.holder)throw Error('Only simulator accepts offers');
+   let peer=this.peers.get(s.from);if(peer?.connection===s.connection)return;
+   peer=this.create(s.from,s.session,s.connection);await peer.pc.setRemoteDescription({type:'offer',sdp:s.sdp});await peer.pc.setLocalDescription(await peer.pc.createAnswer());await iceComplete(peer.pc);await this.signal(peer,'answer');
+  }else if(s.type==='answer'){
+   const peer=this.peers.get(s.from);if(!peer||peer.connection!==s.connection||peer.session!==s.session)return;
+   if(peer.pc.signalingState==='stable')return;
+   await peer.pc.setRemoteDescription({type:'answer',sdp:s.sdp});
+  }else throw Error('Unknown signal');
+ }
+ attach(peer,channel){
+  peer.channel=channel;channel.binaryType='arraybuffer';channel.bufferedAmountLowThreshold=16384;
+  channel.onopen=()=>this.raw(peer,{type:'hello',epoch:peer.epoch,ship:this.our,session:this.session,connection:peer.connection});
+  channel.onclose=()=>{peer.ready=false;if(!peer.retired)this.onChange(peer);};channel.onerror=()=>{if(!peer.retired)this.onError(Error('Data channel error for '+peer.who));};
+  channel.onmessage=event=>{
+   if(this.peers.get(peer.who)!==peer)return;
+   try{
+    if(typeof event.data!=='string'||event.data.length>65536)throw Error('Live message size/type');
+    const value=JSON.parse(event.data);if(value.epoch!==this.epoch||peer.epoch!==this.epoch)return;
+    if(value.type==='hello'){
+     if(value.ship!==peer.who||value.session!==peer.session||value.connection!==peer.connection)throw Error('Data channel identity mismatch');
+     peer.ready=true;peer.setupMs=performance.now()-peer.started;this.onChange(peer);return;
+    }
+    if(!peer.ready)throw Error('Live message before identity binding');
+    this.onMessage(peer.who,value);
+   }catch(error){peer.pc.close();peer.ready=false;this.onError(error);}
+  };
+ }
+ raw(peer,value){if(peer.channel?.readyState!=='open')return false;if(peer.channel.bufferedAmount>LIMITS.bufferedBytes)return false;peer.channel.send(JSON.stringify(value));return true;}
+ send(who,value){const peer=this.peers.get(who);return !!peer?.ready&&this.raw(peer,{...value,epoch:this.epoch});}
+ connected(){return [...this.peers.values()].filter(p=>p.ready).map(p=>p.who);}
+ retire(peer){if(!peer||peer.retired)return;peer.retired=true;peer.ready=false;this.diagnostics.retiredConnections++;peer.pc.close();}
+ closePeers(){for(const peer of this.peers.values())this.retire(peer);this.peers.clear();}
+ close(){this.closed=true;this.unsubscribe();this.closePeers();}
+ async stats(){const rows=[];for(const peer of this.peers.values()){let selected;for(const item of (await peer.pc.getStats()).values())if(item.type==='transport'&&item.selectedCandidatePairId)selected=item.selectedCandidatePairId;
+  const stats=await peer.pc.getStats(),pair=stats.get(selected);rows.push({ship:peer.who,state:peer.pc.connectionState,setupMs:peer.setupMs,buffered:peer.channel?.bufferedAmount||0,localCandidate:stats.get(pair?.localCandidateId)?.candidateType,remoteCandidate:stats.get(pair?.remoteCandidateId)?.candidateType});}return rows;}
+}
+
+return {PeerLinks};
+})();
+Modules["clients/network/simulator.mjs"]=(()=>{
+const {LIMITS,clone,applyInput,replay,makeBatch}=Modules["clients/network/rules.mjs"];
+class Simulator {
+ constructor(snapshot,{clock=()=>performance.now()}={}){
+  this.clock=clock;this.committed=clone(snapshot);this.live=clone(snapshot);this.queue=new Map();this.history=[];this.receipts=new Map();this.lastCommit=clock();this.pendingTimes=new Map();this.paused=null;this.inflight=null;this.corrections=0;this.highWater=0;
+ }
+ enqueue(input){
+  const a=this.live.players[input.ship];if(!a||input.session!==a.session)return{accepted:false,reason:'session-mismatch'};
+  const cached=this.receipts.get(input.ship+':'+input.seq);if(cached){if(JSON.stringify([cached.input.op,cached.input.dir||''])!==JSON.stringify([input.op,input.dir||'']))return{accepted:false,reason:'id-conflict'};return{...cached.result,duplicate:true};}
+  if(input.seq<=a.seq)return{accepted:false,reason:'reconcile-snapshot',reconcile:true};
+  if(input.seq!==a.seq+1)return{accepted:false,reason:'sequence-gap'};
+  if(this.paused)return{accepted:false,reason:this.paused};
+  if(this.queue.has(input.ship))return{accepted:false,reason:'input-pending'};
+  this.queue.set(input.ship,clone(input));return{queued:true};
+ }
+ tick({heartbeat=false}={}){
+  const oldest=this.pendingTimes.values().next().value;
+  if(this.live.tick-this.committed.tick>=LIMITS.unsavedTicks||(oldest!==undefined&&this.clock()-oldest>=LIMITS.unsavedMs))this.paused='persistence-stalled';
+  if(this.paused)return null;
+  // The exploration slice has no autonomous monsters or world timers. Empty
+  // frames do not require durable replay; an occasional empty tick renews lease.
+  if(!this.queue.size&&!heartbeat)return [];
+  this.live.tick++;this.pendingTimes.set(this.live.tick,this.clock());const results=[];
+  for(const ship of [...this.queue.keys()].sort()){
+   const input={...this.queue.get(ship),tick:this.live.tick};this.queue.delete(ship);
+   let result;try{result=applyInput(this.live,input);}catch(error){result={ship,session:input.session,seq:input.seq,accepted:false,reason:error.message,reconcile:true};}
+   if(!result.reconcile){this.history.push(input);this.receipts.set(ship+':'+input.seq,{input,result});}
+   results.push(result);
+  }
+  for(const ship of Object.keys(this.live.players)){const oldest=this.live.players[ship].seq-LIMITS.receipts;for(const[key,r]of this.receipts)if(r.input.ship===ship&&r.input.seq<=oldest)this.receipts.delete(key);}
+  this.highWater=Math.max(this.highWater,this.live.tick-this.committed.tick);return results;
+ }
+ batch(){
+  if(this.inflight||this.live.tick===this.committed.tick)return null;
+  let endTick=Math.min(this.live.tick,this.committed.tick+LIMITS.batchTicks),inputs=this.history.filter(i=>i.tick<=endTick);
+  // Eight busy actors can exceed 256 inputs before the 40-tick time bound.
+  // Cut only between complete frames, retaining the rest for the next commit.
+  if(inputs.length>LIMITS.batchInputs){endTick=inputs[LIMITS.batchInputs].tick-1;inputs=inputs.filter(i=>i.tick<=endTick);}
+  this.inflight=makeBatch(this.committed,inputs,endTick);return clone(this.inflight);
+ }
+ commit(snapshot){
+  if(snapshot.epoch!==this.live.epoch)throw Error('epoch-changed');
+  if(!this.inflight||snapshot.tick!==this.inflight.endTick)throw Error('unexpected-commit');
+  this.committed=clone(snapshot);this.history=this.history.filter(i=>i.tick>snapshot.tick);this.inflight=null;this.lastCommit=this.clock();if(this.paused==='persistence-stalled')this.paused=null;
+  for(const tick of this.pendingTimes.keys())if(tick<=snapshot.tick)this.pendingTimes.delete(tick);
+  // Admission can append actors while a checkpoint is in flight.
+  this.rebuild();
+ }
+ reconcile(snapshot){
+  this.inflight=null;const old=this.live;
+  if(snapshot.epoch!==old.epoch||snapshot.tick>old.tick){this.committed=clone(snapshot);this.live=clone(snapshot);this.history=[];this.queue.clear();this.receipts.clear();this.pendingTimes.clear();this.lastCommit=this.clock();this.paused=null;this.corrections++;return;}
+  this.committed=clone(snapshot);this.history=this.history.filter(i=>i.tick>snapshot.tick);this.rebuild();
+  for(const tick of this.pendingTimes.keys())if(tick<=this.committed.tick||tick>this.live.tick)this.pendingTimes.delete(tick);
+ }
+ rebuild(){
+  const end=this.live.tick;if(end===this.committed.tick){this.live=clone(this.committed);return;}
+  // Rebuild longer uncommitted suffixes in bounded replay chunks.
+  let state=clone(this.committed);
+  try{while(state.tick<end){const limit=Math.min(end,state.tick+LIMITS.batchTicks),inputs=this.history.filter(i=>i.tick>state.tick&&i.tick<=limit);state=replay(state,makeBatch(state,inputs,limit)).state;}this.live=state;}
+  catch{this.live=clone(this.committed);this.history=[];this.queue.clear();this.receipts.clear();this.corrections++;}
+ }
+}
+
+return {Simulator};
+})();
+Modules["clients/network/client.mjs"]=(()=>{
+const {HomeGateway}=Modules["clients/network/home.mjs"];
+const {PeerLinks}=Modules["clients/network/rtc.mjs"];
+const {Simulator}=Modules["clients/network/simulator.mjs"];
+const {LIMITS,claim,clone}=Modules["clients/network/rules.mjs"];
+class NetworkClient {
+ constructor({gateway=new HomeGateway(),rtc={},checkpointTicks=20}={}){
+  this.gateway=gateway;this.checkpointTicks=checkpointTicks;this.listeners=new Set();this.state=null;this.simulator=null;this.pending=null;this.event=0;this.confirmations=new Map();this.metrics={live:[],fanout:[],commits:[],failures:[],corrections:0,rollbacks:[],queueHigh:0};this.lastCheckpoint=0;this.stopped=false;this.transferring=false;this.booting=false;this.claiming=false;this.ownedEpoch=null;this.recoveryTried=false;this.handoffReadyEpoch=null;
+  this.links=new PeerLinks(gateway,{configuration:rtc,onMessage:(who,message)=>this.receive(who,message),onChange:peer=>this.peerChanged(peer),onError:error=>this.fail(error)});
+  this.unsubscribe=gateway.subscribe(home=>this.observe(home));
+ }
+ subscribe(fn){this.listeners.add(fn);return()=>this.listeners.delete(fn);}
+ notify(){for(const fn of this.listeners)fn(this);}
+ fail(error){this.lastError=error.message;this.metrics.failures.push({at:Date.now(),reason:error.message});if(this.metrics.failures.length>100)this.metrics.failures.shift();this.notify();}
+ async start(){await this.gateway.start();if(this.home?.replica?.value?.active)await this.sync();this.timer=setInterval(()=>this.tick(),LIMITS.tickMs);this.notify();return this;}
+ observe(home){
+  this.home=home;const room=home.room;if(!room?.world)return;
+  const context=home.host+'/'+home.session;if(this.context!==context){this.context=context;this.state=null;this.simulator=null;this.ownedEpoch=null;this.recoveryTried=false;this.handoffReadyEpoch=null;}
+  const world=room.world,own=world.players[home.our];
+  if(!own||own.session!==home.session)return;
+  if(!own.active){this.state=clone(world);this.simulator=null;this.notify();return;}
+  const isHost=room.lease?.holder===home.our&&room.lease.session===home.session;
+  if(this.state?.epoch!==world.epoch){
+   const previous=this.state?.players[home.our],next=world.players[home.our];
+   if(previous&&next&&previous.seq>next.seq){this.metrics.corrections++;this.metrics.rollbacks.push({fromEpoch:this.state.epoch,toEpoch:world.epoch,fromTick:this.state.tick,toTick:world.tick,inputs:previous.seq-next.seq});}
+   if(this.pending){this.pending.resolve({accepted:false,reason:'epoch-reconciled',reconcile:true});this.pending=null;this.metrics.corrections++;}
+   this.state=clone(world);this.simulator=null;this.confirmations.clear();this.lastCheckpoint=world.tick;
+  }
+  if(isHost){
+   const acquired=this.handoffReadyEpoch===world.epoch-1||this.ownedEpoch===world.epoch;
+   if(!acquired){
+    if(!this.claiming&&!this.recoveryTried&&this.ownedEpoch===null){this.recoveryTried=true;this.recoverExisting(world.epoch).catch(e=>this.fail(e));}
+    this.notify();return;
+   }
+   if(!this.simulator){this.ownedEpoch=world.epoch;this.simulator=new Simulator(world);this.state=this.simulator.live;}
+
+   // A new member is public durable admission, not a client-supplied actor.
+   for(const[ship,a]of Object.entries(world.players))if(!this.simulator.live.players[ship]||this.simulator.live.players[ship].session!==a.session){this.simulator.live.players[ship]=clone(a);this.simulator.committed.players[ship]=clone(a);}
+  }else{
+   this.simulator=null;
+   if(!this.state||this.state.tick<=world.tick)this.state=clone(world);
+   if(!this.booting&&own.active&&room.lease&&room.lease.expires>Date.now()){
+    this.booting=true;this.links.connect().catch(e=>this.fail(e)).finally(()=>{this.booting=false;});
+   }
+  }
+  this.notify();
+ }
+ async join(host){const result=await this.gateway.join(host);if(!result.ok)throw Error(result.reason);return result;}
+ async claim(){this.claiming=true;try{const result=await this.gateway.request('claim');if(!result.ok)throw Error(result.reason);this.ownedEpoch=result.room.world.epoch;this.observe(this.gateway.state);return result;}finally{this.claiming=false;}}
+ async recoverExisting(epoch){this.claiming=true;try{const result=await this.gateway.request('recover',{epoch});if(!result.ok)throw Error(result.reason);this.ownedEpoch=result.room.world.epoch;this.observe(this.gateway.state);return result;}finally{this.claiming=false;}}
+
+ async sync(){const result=await this.gateway.request('sync');if(!result.ok)throw Error(result.reason);return result;}
+ async reconnect(){
+  await this.sync();
+  if(this.home.room.lease?.holder===this.home.our)return this.recoverExisting(this.home.room.world.epoch);
+  await this.links.connect();this.links.send(this.home.room.lease?.holder,{type:'snapshot'});
+ }
+ peerChanged(peer){
+  if(peer.ready)this.lastError=null;
+  if(peer.ready&&this.simulator)this.links.send(peer.who,this.snapshot([]));
+  if(!peer.ready&&this.pending&&!this.simulator){this.pending.resolve({accepted:false,reason:'connection-lost',reconcile:true});this.pending=null;}
+  this.notify();
+ }
+ snapshot(receipts,event=++this.event){return{type:'state',epoch:this.state.epoch,tick:this.state.tick,version:1,map:1,committedTick:this.simulator?.committed.tick??this.home.room.world.tick,players:claim(this.state),receipts,event};}
+ receive(who,message){
+  if(message.epoch!==this.state?.epoch)return;
+  if(this.simulator){
+   if(message.type==='input'){
+    const player=this.state.players[who];if(!player||message.session!==player.session)return;
+    const input={ship:who,session:player.session,seq:message.seq,op:message.op,dir:message.dir||''};
+    const result=this.simulator.enqueue(input);if(!result.queued)this.links.send(who,{type:'receipt',result:{...result,ship:who,seq:input.seq}});
+   }else if(message.type==='applied'){
+    const confirmation=this.confirmations.get(message.event);if(!confirmation||message.tick!==confirmation.tick)return;
+    confirmation.waiting.delete(who);this.finishConfirmation(message.event);
+   }else if(message.type==='snapshot')this.links.send(who,this.snapshot([]));
+   return;
+  }
+  if(who!==this.home.room.lease?.holder)return;
+  if(message.type==='state'){
+   if(!Number.isInteger(message.tick)||message.tick<this.state.tick)return;
+   // This is live simulator state, visibly distinct from the Hoon checkpoint.
+   this.state={version:1,map:1,epoch:message.epoch,tick:message.tick,players:message.players};this.committedTick=message.committedTick;
+   for(const result of message.receipts||[])this.receipt(result);
+   this.links.send(who,{type:'applied',event:message.event,tick:message.tick});this.notify();
+  }else if(message.type==='receipt')this.receipt(message.result);
+  else if(message.type==='fanout'){
+   const record=this.metrics.live.findLast(r=>r.epoch===message.epoch&&r.seq===message.seq);
+   if(record)this.metrics.fanout.push({epoch:message.epoch,seq:message.seq,ms:performance.now()-record.started,participants:message.participants});
+  }
+ }
+ receipt(result){
+  if(result.ship!==this.home.our||result.seq!==this.pending?.input.seq)return;
+  const pending=this.pending;this.pending=null;
+  this.metrics.live.push({epoch:this.state.epoch,seq:result.seq,ms:performance.now()-pending.started,started:pending.started,accepted:!!result.accepted,reason:result.reason,transport:this.simulator?'local-simulator':'webrtc'});
+  if(this.metrics.live.length>10000)this.metrics.live.shift();pending.resolve(result);this.notify();
+ }
+ send(op,dir=''){
+  if(this.pending)return Promise.resolve({accepted:false,reason:'input-pending'});
+  const a=this.state?.players[this.home?.our];if(!a?.active)return Promise.resolve({accepted:false,reason:'not-admitted'});
+  if(this.transferring)return Promise.resolve({accepted:false,reason:'handoff-in-progress'});
+  const input={ship:this.home.our,session:this.home.session,seq:a.seq+1,op,dir};
+  return new Promise(resolve=>{
+   this.pending={input,resolve,started:performance.now(),retriedAt:performance.now()};
+   if(this.simulator){const result=this.simulator.enqueue(input);if(!result.queued)this.receipt({...result,ship:input.ship,seq:input.seq});}
+   else if(!this.links.send(this.home.room.lease?.holder,{type:'input',...input})){this.receipt({ship:input.ship,seq:input.seq,accepted:false,reason:'simulator-disconnected'});}
+  });
+ }
+ tick(){
+  if(this.stopped)return;
+  for(const[event,confirmation]of this.confirmations)if(performance.now()-confirmation.started>3000){this.metrics.failures.push({reason:'participant-ack-timeout',event,participants:[...confirmation.waiting]});this.confirmations.delete(event);}
+  if(!this.simulator){
+   if(this.pending&&performance.now()-this.pending.retriedAt>1000){this.pending.retriedAt=performance.now();this.links.send(this.home.room.lease?.holder,{type:'input',...this.pending.input});}
+   return;
+  }
+  if(this.home.room.lease?.expires<=Date.now())this.simulator.paused='lease-expired';
+  const heartbeat=this.simulator.live.tick===this.simulator.committed.tick&&performance.now()-this.simulator.lastCommit>=5000;
+  const results=this.simulator.tick({heartbeat});this.state=this.simulator.live;this.metrics.queueHigh=Math.max(this.metrics.queueHigh,this.simulator.highWater);
+  if(results){
+   if(results.length||heartbeat){
+    const frame=this.snapshot(results),participants=this.links.connected();
+    if(results.length)this.confirmations.set(frame.event,{waiting:new Set(participants),participants:participants.length+1,tick:frame.tick,results,started:performance.now()});
+    for(const who of participants)if(!this.links.send(who,frame))this.fail(Error('Live send backpressure: '+who));
+    for(const result of results)this.receipt(result);
+    this.finishConfirmation(frame.event);
+   }
+  }
+  const unsaved=this.state.tick-this.simulator.committed.tick;
+  if(!this.transferring&&unsaved>0&&(unsaved>=this.checkpointTicks||performance.now()-this.simulator.lastCommit>=this.checkpointTicks*LIMITS.tickMs))this.checkpoint();
+  this.notify();
+ }
+ finishConfirmation(event){
+  const confirmation=this.confirmations.get(event);if(!confirmation||confirmation.waiting.size)return;
+  this.confirmations.delete(event);
+  for(const r of confirmation.results){const value={type:'fanout',seq:r.seq,participants:confirmation.participants};
+   if(r.ship===this.home.our){const record=this.metrics.live.findLast(v=>v.epoch===this.state.epoch&&v.seq===r.seq);if(record)this.metrics.fanout.push({seq:r.seq,epoch:this.state.epoch,ms:performance.now()-record.started,participants:confirmation.participants});}
+   else this.links.send(r.ship,value);
+  }
+ }
+ async checkpoint(){
+  const simulator=this.simulator;if(!simulator||this.flushing)return;
+  const batch=simulator.batch();if(!batch)return;
+  this.flushing=true;const started=performance.now();
+  try{
+   const result=await this.gateway.request('checkpoint',{epoch:batch.epoch,batch});
+   if(this.simulator!==simulator)return;
+   if(result.ok){simulator.commit(result.room.world);this.metrics.commits.push({baseTick:batch.baseTick,tick:batch.endTick,ms:performance.now()-started,inputs:batch.inputs.length});}
+   else{
+    // A failed checkpoint invalidates the speculative suffix for every peer.
+    // Pause immediately, then recover through a durable epoch change so peers
+    // can accept a lower tick/sequence instead of ignoring it as an old frame.
+    simulator.paused='checkpoint-rejected';this.fail(Error('Checkpoint rejected: '+result.reason));
+    await this.recoverExisting(result.room.world.epoch);return;
+   }
+   this.state=simulator.live;
+   if(result.ok)for(const who of this.links.connected())this.links.send(who,this.snapshot([]));
+  }catch(error){simulator.inflight=null;this.fail(error);}
+  finally{this.flushing=false;}
+ }
+ async prepareHandoff(){
+  if(!this.simulator)throw Error('Only simulator can prepare handoff');this.transferring=true;this.simulator.paused='handoff';
+  while(this.flushing)await new Promise(r=>setTimeout(r,50));
+  while(this.simulator.live.tick>this.simulator.committed.tick){await this.checkpoint();if(this.simulator.inflight)throw Error('Checkpoint unresolved');}
+  return{epoch:this.state.epoch,tick:this.state.tick};
+ }
+ async ready(){await this.sync();this.handoffReadyEpoch=this.home.room.world.epoch;return this.gateway.request('ready',{epoch:this.home.room.world.epoch,tick:this.home.room.world.tick});}
+ async handoff(to){
+  if(!this.transferring||!this.simulator||this.simulator.live.tick!==this.simulator.committed.tick)throw Error('Prepare and commit the handoff first');
+  if(!this.links.connected().includes(to))throw Error('Successor must have a connected live channel');
+  const result=await this.gateway.request('handoff',{epoch:this.state.epoch,tick:this.state.tick,to,targetSession:this.state.players[to]?.session});
+  if(!result.ok)throw Error(result.reason);this.transferring=false;return result;
+ }
+ close(){this.stopped=true;clearInterval(this.timer);this.unsubscribe();this.links.close();this.gateway.stop();if(this.pending)this.pending.resolve({accepted:false,reason:'client-closed',reconcile:true});this.pending=null;}
+}
+
+return {NetworkClient};
+})();
+Modules["clients/web/core.mjs"]=(()=>{
+function blocked(zone, x, y) {
+  return zone === 'outdoor'
+    ? x <= 0 || y <= 0 || x >= 11 || y >= 9 || (x >= 5 && x <= 7 && y === 4) || (x >= 4 && x <= 6 && y === 2)
+    : x <= 0 || y <= 0 || x >= 7 || y >= 7 || (x >= 3 && x <= 4 && y === 3);
+}
+function nextCommand(snapshot, op, dir = '') {
+  const s = snapshot ?? {epoch: 0, seq: 0, revision: 0};
+  return {op, dir, epoch: op === 'admit' ? s.epoch + 1 : s.epoch,
+    seq: op === 'admit' ? 1 : s.seq + 1, expected: s.revision};
+}
+async function digest(bytes) {
+  return [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))]
+    .map(x => x.toString(16).padStart(2, '0')).join('');
+}
+async function validateBytes(bytes, spec, atlas) {
+  if (bytes.byteLength !== spec.bytes || bytes.byteLength > 1048576) throw Error('Asset size mismatch');
+  if (await digest(bytes) !== spec.sha256) throw Error('Asset digest mismatch');
+  const a = new Uint8Array(bytes), v = new DataView(bytes);
+  if (a.length < 24 || a.slice(0,8).join(',') !== '137,80,78,71,13,10,26,10' || v.getUint32(16) !== atlas.width || v.getUint32(20) !== atlas.height)
+    throw Error('Invalid atlas dimensions or format');
+  return bytes;
+}
+
+// Bounded scheduling is independent of rendering and game commands.
+class AssetQueue {
+  constructor(fetcher, {concurrency=2, maxQueued=4, maxBytes=2097152}={}) {
+    this.fetcher=fetcher; this.concurrency=concurrency;this.maxQueued=maxQueued;this.maxBytes=maxBytes;
+    this.tasks=new Map();this.active=0;this.bytes=0;this.high=0;this.canceled=0;
+  }
+  request(key, size, priority=0) {
+    const old=this.tasks.get(key);
+    if(old){old.priority=Math.min(old.priority,priority);return old.promise;}
+    if(size>this.maxBytes || this.tasks.size-this.active>=this.maxQueued) return Promise.reject(Error('Asset queue full'));
+    const task={key,size,priority,controller:new AbortController(),started:false};
+    task.promise=new Promise((resolve,reject)=>Object.assign(task,{resolve,reject}));
+    this.tasks.set(key,task);this.pump();return task.promise;
+  }
+  cancelExcept(keys) {
+    for(const [key,t] of this.tasks) if(!keys.has(key)) {
+      t.controller.abort();this.canceled++;
+      if(!t.started){this.tasks.delete(key);t.reject(new DOMException('Canceled','AbortError'));}
+    }
+    this.pump();
+  }
+  pump() {
+    for(const t of [...this.tasks.values()].filter(x=>!x.started).sort((a,b)=>a.priority-b.priority)) {
+      if(this.active>=this.concurrency || this.bytes+t.size>this.maxBytes) break;
+      t.started=true;this.active++;this.bytes+=t.size;this.high=Math.max(this.high,this.active);
+      Promise.resolve().then(()=>this.fetcher(t.key,t.controller.signal)).then(t.resolve,t.reject).finally(()=>{
+        this.tasks.delete(t.key);this.active--;this.bytes-=t.size;this.pump();
+      });
+    }
+  }
+}
+
+return {blocked,nextCommand,digest,validateBytes,AssetQueue};
+})();
+Modules["clients/game/catalog.mjs"]=(()=>{
+// Prototype balance is deliberately centralized; asset selections are settled.
+const SAVE_VERSION = 1;
+const RULE_VERSION = 'local-game-1';
+const POINT_BUDGET = 48;
+const RATING_CAP = 13;
+const HOME = 'hearth';
+const PLAYER = 'hero';
+const RATINGS = [
+ ['vitality','Vitality','Maximum health'],['defense','Defense','Physical mitigation'],['magic','Magic','Spell potency'],['ranged','Ranged attack','Bow damage'],
+ ['melee','Melee attack','Close damage'],['speed','Speed','Bounded action recovery'],['intellect','Intellect','Hints and spell efficiency'],['stamina','Stamina','Exertion pool'],
+ ['mana','Mana','Spell pool'],['accuracy','Accuracy','Hit chance'],['evasion','Evasion','Avoid attacks'],['block','Block','Shield defense'],
+ ['critChance','Critical chance','Critical hit chance'],['critPower','Critical power','Critical hit strength'],['warding','Warding','Elemental mitigation'],
+ ['fortitude','Fortitude','Poison resistance'],['resolve','Resolve','Control resistance'],['recovery','Recovery','Restoration out of combat'],
+ ['perception','Perception','Reveal hidden creatures and traps'],['stealth','Stealth','Concealment'],['luck','Luck','Exploration rewards'],
+ ['carry','Carry capacity','Backpack weight allowance'],['craft','Craftsmanship','Construction and repair'],['alchemy','Alchemy','Potions and reagents'],
+].map(([id,name,description])=>({id,name,description}));
+const ARCHETYPES = [
+ {id:'warrior',name:'Warrior',description:'A steady blade and a shield.',focus:['vitality','melee','defense','stamina','block','accuracy'],weapon:'sword',offhand:'shield',look:2},
+ {id:'guardian',name:'Guardian',description:'Hold the line and stagger attackers.',focus:['defense','vitality','block','resolve','fortitude','melee'],weapon:'mace',offhand:'shield',look:2},
+ {id:'ranger',name:'Ranger',description:'Scout ahead and fight at a distance.',focus:['ranged','accuracy','perception','evasion','speed','stamina'],weapon:'bow',look:0},
+ {id:'rogue',name:'Rogue',description:'Concealment, quick strikes and dual blades.',focus:['stealth','evasion','critChance','speed','melee','accuracy'],weapon:'dagger',offhand:'dagger',look:0},
+ {id:'mage',name:'Mage',description:'Fire, focus and careful mana use.',focus:['magic','mana','intellect','warding','recovery','accuracy'],weapon:'staff',look:1},
+ {id:'warden',name:'Warden',description:'Mend wounds, cleanse poison and endure.',focus:['magic','recovery','warding','mana','resolve','vitality'],weapon:'wand',offhand:'focus',look:1},
+ {id:'battlemage',name:'Battlemage',description:'Steel and spells in equal measure.',focus:['melee','magic','stamina','mana','vitality','warding'],weapon:'sword',offhand:'focus',look:2},
+ {id:'artificer',name:'Artificer',description:'Tools, supplies and the next invention.',focus:['craft','alchemy','intellect','carry','stamina','ranged'],weapon:'hammer',offhand:'lantern',look:0},
+];
+function allocation(archetype='warrior') {
+ const result=Object.fromEntries(RATINGS.map(r=>[r.id,0]));
+ const spec=ARCHETYPES.find(a=>a.id===archetype)||ARCHETYPES[0];
+ spec.focus.forEach((id,i)=>result[id]=[12,10,8,6,6,6][i]);return result;
+}
+const BIOMES = [
+ {id:'arctic-tundra',name:'Arctic Tundra',short:'Frostwake',colors:[0x93aeb3,0xc2c9c4,0x627c80],resources:['frost-crystal','fur','coldwater-oil'],description:'Pale ridges, ice pools and wind-cut stone.'},
+ {id:'mountain',name:'Mountain',short:'Ironreach',colors:[0x555e53,0x8a8878,0x35473c],resources:['granite','iron-ore','coal'],description:'Conifers, exposed veins and old watchtowers.'},
+ {id:'desert',name:'Desert',short:'Sunspoke',colors:[0x997b4e,0xc0a174,0x68583c],resources:['glass-sand','salts','sunstone'],description:'Dry mesas and weathered sandstone.'},
+ {id:'rain-forest',name:'Rain Forest',short:'Verdant Reach',colors:[0x354b36,0x6b7352,0x243d32],resources:['hardwood','resin','orchids'],description:'Wet paths, dense crowns and medicinal flowers.'},
+ {id:'prairie-river-valley',name:'Prairie / River Valley',short:'Riverhome',colors:[0x66734d,0xa19a71,0x4f6042],resources:['clay','flax','grain'],description:'Reed banks, fertile grass and river clay.'},
+ {id:'swampy-marshland',name:'Swampy Marshland',short:'Mirehaven',colors:[0x4b5942,0x777354,0x35463c],resources:['bog-iron','peat','fungi'],description:'Dark pools, twisted timber and reactive fungi.'},
+];
+const SLOTS = [['head','Head'],['chest','Chest'],['legs','Legs'],['feet','Feet'],['hands','Hands / wrists'],['main','Main hand'],['off','Off hand']];
+const ITEMS = {
+ sword:{name:'Iron sword',kind:'gear',slot:'main',weight:3,mods:{melee:3},power:4,range:2,durability:100},
+ mace:{name:'Watchman’s mace',kind:'gear',slot:'main',weight:4,mods:{melee:2,block:1},power:5,range:2,durability:110},
+ dagger:{name:'Riveted dagger',kind:'gear',slot:'main',off:true,weight:1,mods:{critChance:2},power:2,range:1.8,durability:80},
+ bow:{name:'Ash longbow',kind:'gear',slot:'main',twoHanded:true,weight:3,mods:{ranged:4},power:4,range:9,durability:90},
+ staff:{name:'Ember staff',kind:'gear',slot:'main',twoHanded:true,weight:3,mods:{magic:4,mana:2},power:2,range:2.5,durability:85},
+ wand:{name:'Willow focus wand',kind:'gear',slot:'main',weight:1,mods:{magic:2,recovery:2},power:1,range:2,durability:85},
+ hammer:{name:'Forge hammer',kind:'gear',slot:'main',weight:3,mods:{craft:3},power:3,range:2,durability:120},
+ shield:{name:'Kite shield',kind:'gear',slot:'off',weight:3,mods:{block:5,defense:2},durability:110},
+ focus:{name:'Runic focus',kind:'gear',slot:'off',weight:1,mods:{magic:2,mana:2},durability:80},
+ lantern:{name:'Brass lantern',kind:'gear',slot:'off',weight:1,mods:{perception:3},durability:100},
+ helm:{name:'Iron circlet',kind:'gear',slot:'head',weight:1,mods:{defense:2},durability:90},
+ armor:{name:'Leather coat',kind:'gear',slot:'chest',weight:3,mods:{defense:3,fortitude:1},durability:100},
+ trousers:{name:'Travel trousers',kind:'gear',slot:'legs',weight:1,mods:{evasion:1},durability:80},
+ boots:{name:'Trail boots',kind:'gear',slot:'feet',weight:1,mods:{speed:1},durability:80},
+ gloves:{name:'Reinforced gloves',kind:'gear',slot:'hands',weight:1,mods:{melee:1,craft:1},durability:80},
+ 'greatsword':{name:'Granite-forged greatsword',kind:'gear',slot:'main',twoHanded:true,weight:6,mods:{melee:7},requires:{melee:6},power:8,range:2.5,durability:130},
+ tonic:{name:'Restorative tonic',kind:'consumable',weight:.2,effect:'heal',amount:55,cooldown:3000},
+ ether:{name:'Mana draught',kind:'consumable',weight:.2,effect:'mana',amount:45,cooldown:3000},
+ ration:{name:'Travel ration',kind:'consumable',weight:.3,effect:'fed',duration:90000,amount:2,cooldown:1000},
+ antidote:{name:'Antidote',kind:'consumable',weight:.2,effect:'cleanse',cooldown:2000},
+ venom:{name:'Venom flask',kind:'consumable',weight:.3,effect:'venom',duration:20000,amount:3,cooldown:5000},
+ trophy:{name:'Obsidian victory trophy',kind:'decor',model:'pillar_decorated',weight:2},
+ console:{name:'Rune arcade cabinet',kind:'decor',model:'wall_shelves',weight:5},
+ chair:{name:'Carved chair',kind:'decor',model:'chair',weight:2},
+ table:{name:'Banquet table',kind:'decor',model:'table_long_decorated_A',weight:5},
+ 'keep-upgrade':{name:'Reinforced keep kit',kind:'structure',weight:6,tier:2},
+ 'lab-kit':{name:'Alchemy laboratory kit',kind:'structure',weight:5,tier:2},
+ wood:{name:'Common timber',kind:'resource',weight:.2},stone:{name:'Common stone',kind:'resource',weight:.25},
+ ingot:{name:'Refined iron ingot',kind:'resource',weight:.4},cloth:{name:'Woven cloth',kind:'resource',weight:.2},
+ 'frost-crystal':{name:'Frost crystal',kind:'resource',weight:.25},fur:{name:'Insulating fur',kind:'resource',weight:.2},'coldwater-oil':{name:'Coldwater oil',kind:'resource',weight:.2},
+ granite:{name:'Structural granite',kind:'resource',weight:.3},'iron-ore':{name:'Iron ore',kind:'resource',weight:.3},coal:{name:'Mineral coal',kind:'resource',weight:.25},
+ 'glass-sand':{name:'Glass sand',kind:'resource',weight:.2},salts:{name:'Mineral salts',kind:'resource',weight:.15},sunstone:{name:'Sunstone',kind:'resource',weight:.2},
+ hardwood:{name:'Dense hardwood',kind:'resource',weight:.3},resin:{name:'Binding resin',kind:'resource',weight:.15},orchids:{name:'Medicinal orchids',kind:'resource',weight:.1},
+ clay:{name:'River clay',kind:'resource',weight:.25},flax:{name:'Flax',kind:'resource',weight:.1},grain:{name:'Grain',kind:'resource',weight:.15},
+ 'bog-iron':{name:'Bog iron',kind:'resource',weight:.3},peat:{name:'Peat',kind:'resource',weight:.2},fungi:{name:'Reactive fungi',kind:'resource',weight:.1},
+};
+const RECIPES = [
+ {id:'ingots',name:'Smelt iron',station:'forge',inputs:{'iron-ore':3,coal:1},output:'ingot',quantity:2,duration:6000},
+ {id:'bog-ingots',name:'Smelt bog iron',station:'forge',inputs:{'bog-iron':3,peat:2},output:'ingot',quantity:2,duration:6000},
+ {id:'cloth',name:'Weave flax',station:'manufacturing',inputs:{flax:3},output:'cloth',quantity:2,duration:5000},
+ {id:'tonics',name:'Brew restorative tonics',station:'alchemy',inputs:{orchids:2,'coldwater-oil':1},output:'tonic',quantity:3,duration:6000},
+ {id:'antidotes',name:'Distill antidote',station:'alchemy',inputs:{fungi:2,salts:1},output:'antidote',quantity:3,duration:5000},
+ {id:'rations',name:'Bake travel rations',station:'workbench',inputs:{grain:2,wood:1},output:'ration',quantity:4,duration:4000},
+ {id:'chair',name:'Carve a chair',station:'workbench',inputs:{wood:4},output:'chair',quantity:1,duration:4000},
+ {id:'console',name:'Build an arcade cabinet',station:'manufacturing',inputs:{wood:6,ingot:2,sunstone:1},output:'console',quantity:1,duration:8000},
+ {id:'greatsword',name:'Forge a greatsword',station:'forge',inputs:{ingot:3,hardwood:2},output:'greatsword',quantity:1,duration:8000},
+ {id:'keep-upgrade',name:'Reinforce the keep',station:'workbench',inputs:{granite:4,hardwood:4,clay:4},output:'keep-upgrade',quantity:1,duration:10000,expedition:true},
+ {id:'lab-kit',name:'Build an alchemy laboratory',station:'alchemy',inputs:{'glass-sand':3,salts:2,fungi:2,'frost-crystal':2},output:'lab-kit',quantity:1,duration:10000,expedition:true},
+];
+const ABILITIES = [
+ {id:'strike',name:'Strike',key:'1',tag:'physical',range:2.2,stamina:3,power:10,rating:'melee',windup:300,recovery:750},
+ {id:'shoot',name:'Aimed shot',key:'2',tag:'physical',range:9,stamina:5,power:12,rating:'ranged',windup:650,recovery:1000},
+ {id:'ember',name:'Ember burst',key:'3',tag:'fire',range:7,mana:9,power:13,rating:'magic',windup:700,recovery:1100,area:2},
+ {id:'mend',name:'Mend',key:'4',tag:'heal',range:6,mana:10,power:22,rating:'magic',windup:500,recovery:1200},
+ {id:'guard',name:'Guard',key:'5',tag:'guard',range:0,stamina:5,windup:100,recovery:600,duration:6000},
+ {id:'cleanse',name:'Cleanse',key:'6',tag:'cleanse',range:0,mana:8,windup:350,recovery:1500},
+ {id:'conceal',name:'Conceal',key:'7',tag:'conceal',range:0,stamina:8,windup:300,recovery:1500,duration:12000},
+ {id:'bash',name:'Shield bash',key:'8',tag:'physical',range:2.2,stamina:9,power:15,rating:'melee',windup:650,recovery:1400,stun:1200,unlock:{block:6}},
+ {id:'venom-bite',name:'Venom bite',tag:'physical',range:2,stamina:0,power:7,rating:'melee',windup:500,recovery:1400,poison:16000},
+];
+const MONSTERS = [
+ {id:'sentinel',name:'Shield sentinel',sprite:'golem',behavior:'sentinel',health:120,power:5,budget:3,scale:2.7,ability:'strike',resist:'physical'},
+ {id:'archer',name:'Bone archer',sprite:'archer',behavior:'ranged',health:72,power:6,budget:2,scale:2.25,ability:'shoot'},
+ {id:'adept',name:'Ember adept',sprite:'adept',behavior:'mage',health:85,power:7,budget:3,scale:2.4,ability:'ember',resist:'fire'},
+ {id:'stalker',name:'Cave stalker',sprite:'stalker',behavior:'stalker',health:65,power:7,budget:2,scale:2.1,ability:'strike'},
+ {id:'slime',name:'Mire slime',sprite:'slime',behavior:'slime',health:75,power:4,budget:2,scale:1.65,ability:'venom-bite'},
+ {id:'mimic',name:'Hoard mimic',sprite:'mimic',behavior:'mimic',health:110,power:8,budget:3,scale:2.3,ability:'strike'},
+ {id:'guardian',name:'Rune guardian',sprite:'guardian',behavior:'guardian',health:230,power:9,budget:6,scale:3.6,ability:'ember',resist:'fire'},
+];
+const PUZZLES = [
+ {id:'memory',name:'Rune memory',description:'Repeat the revealed rune sequence.'},
+ {id:'sliding',name:'Sliding seal',description:'Arrange the eight tiles and an empty space.'},
+ {id:'circuit',name:'Aether circuit',description:'Rotate conduits to connect the left source to the right receiver.'},
+ {id:'tactical',name:'Watchman’s gambit',description:'Collect the key and reach the gate without entering a watched square.'},
+];
+const BUILD_PARTS = [
+ {id:'wall',name:'Stone wall',model:'wall_cracked',kind:'structure',size:[3.2,.8],cost:{stone:3},modes:['exterior','interior']},
+ {id:'broken-wall',name:'Broken wall',model:'wall_broken',kind:'structure',size:[3.2,.8],cost:{stone:2},modes:['exterior','interior']},
+ {id:'pillar',name:'Pillar',model:'pillar_decorated',kind:'structure',size:[1.3,1.3],cost:{stone:2},modes:['exterior','interior']},
+ {id:'floor',name:'Stone floor',model:'floor_tile_large',kind:'structure',size:[3.2,3.2],cost:{stone:1},modes:['exterior','interior'],walkable:true},
+ {id:'gate',name:'Open gate',model:'gate',kind:'structure',size:[4,1],cost:{stone:5,wood:2},modes:['exterior'],walkable:true},
+ {id:'keep',name:'Keep structure',model:'keep',kind:'structure',size:[7,5],cost:{stone:8,wood:6},modes:['exterior'],portal:'keep'},
+ {id:'well',name:'Dungeon well',model:'well',kind:'structure',size:[2,2],cost:{stone:4},modes:['exterior'],portal:'dungeon'},
+ {id:'door',name:'Linked doorway',model:'door',kind:'structure',size:[1.8,.7],cost:{wood:2},modes:['interior'],walkable:true,portal:'linked'},
+ {id:'workbench',name:'Crafting bench',model:'table_long_decorated_A',kind:'station',size:[2.5,1.5],cost:{wood:4},modes:['exterior']},
+ {id:'forge',name:'Forge',model:'forge',kind:'station',size:[2,2],cost:{stone:4,wood:2},modes:['exterior']},
+ {id:'alchemy',name:'Alchemy bench',model:'table_long_decorated_A',kind:'station',size:[2.5,1.5],cost:{wood:4,stone:2},modes:['exterior']},
+ {id:'manufacturing',name:'Manufacturing station',model:'table_long_decorated_A',kind:'station',size:[3,1.5],cost:{wood:5,stone:2},modes:['exterior']},
+ {id:'chest',name:'Ordinary chest',model:'chest',kind:'container',size:[1.5,1],cost:{wood:3},modes:['exterior','interior']},
+ {id:'torch',name:'Brazier',model:'brazier',kind:'light',size:[.7,.7],cost:{wood:1},modes:['exterior','interior']},
+ {id:'display',name:'Display pedestal',model:'pillar_decorated',kind:'display',size:[1,1],cost:{stone:2},modes:['interior']},
+ {id:'arcade',name:'Arcade console',model:'wall_shelves',kind:'possession',item:'console',size:[1.5,.8],cost:{},modes:['interior']},
+ {id:'chair',name:'Chair',model:'chair',kind:'possession',item:'chair',size:[.8,.8],cost:{},modes:['interior']},
+ {id:'table',name:'Table',model:'table_long_decorated_A',kind:'possession',item:'table',size:[2.5,1.5],cost:{},modes:['interior']},
+ {id:'trap',name:'Escape trap',model:'floor_tile_grate',kind:'trap',size:[2,2],cost:{stone:2,wood:1},modes:['interior'],walkable:true},
+ {id:'monster',name:'Monster encounter',model:'monster',kind:'spawn',size:[1,1],cost:{},modes:['interior'],walkable:true},
+];
+const lookup = (list,id) => list.find(x=>x.id===id);
+
+return {SAVE_VERSION,RULE_VERSION,POINT_BUDGET,RATING_CAP,HOME,PLAYER,RATINGS,ARCHETYPES,allocation,BIOMES,SLOTS,ITEMS,RECIPES,ABILITIES,MONSTERS,PUZZLES,BUILD_PARTS,lookup};
+})();
+Modules["clients/game/util.mjs"]=(()=>{
+function requireRule(condition,message) {if(!condition)throw new Error(message);}
+const clone = value => structuredClone(value);
+const clamp = (value,min,max) => Math.max(min,Math.min(max,value));
+const distance = (a,b) => Math.hypot(a.x-b.x,a.z-b.z);
+function hash(...values) {
+ let n=2166136261;for(const char of values.join(':'))n=Math.imul(n^char.charCodeAt(0),16777619);
+ return (n>>>0)/4294967296;
+}
+function random(state) {let x=state.seed>>>0;x^=x<<13;x^=x>>>17;x^=x<<5;state.seed=x>>>0;return state.seed/4294967296;}
+function id(state,prefix) {state.nextId++;return `${prefix}-${state.nextId}`;}
+function safeName(value,max=40) {return String(value??'').trim().replace(/[\x00-\x1f<>]/g,'').slice(0,max);}
+function finite(value,min,max,label='Value') {requireRule(Number.isFinite(value)&&value>=min&&value<=max,`${label} is out of bounds`);return value;}
+function integer(value,min,max,label='Value') {finite(value,min,max,label);requireRule(Number.isInteger(value),`${label} must be an integer`);return value;}
+
+return {requireRule,clone,clamp,distance,hash,random,id,safeName,finite,integer};
+})();
+Modules["clients/game/inventory.mjs"]=(()=>{
+const {ITEMS,RATINGS,SLOTS,PLAYER,HOME,POINT_BUDGET,RATING_CAP}=Modules["clients/game/catalog.mjs"];
+const {requireRule,id,clamp,integer}=Modules["clients/game/util.mjs"];
+
+const definition=(state,item)=>state.definitions[item?.definition]||ITEMS[item?.definition];
+const at=(state,location)=>Object.values(state.items).filter(i=>i.location===location);
+const carried=(state,actor=PLAYER)=>Object.values(state.items).filter(i=>i.location===`backpack:${actor}`||i.location.startsWith(`equipped:${actor}:`));
+function creators(item) {
+ if(!item||typeof item.issuer!=='string'||typeof item.creator!=='string'||!Array.isArray(item.creators)||item.creators.length>16||!item.creators.includes(item.issuer)||!item.creators.includes(item.creator)||!Array.isArray(item.lineage)||item.lineage.length>32)return null;
+ return item.creators;
+}
+function policyProblem(world,item) {
+ const ancestry=creators(item);if(!ancestry)return 'Unverifiable or over-budget provenance';
+ const blocked=ancestry.find(ship=>world.policy.bannedCreators.includes(ship));return blocked?`Creator ${blocked} is banned`:null;
+}
+function usable(state,item,worldId=state.actors[PLAYER].world) {
+ requireRule(item&&definition(state,item),'Unknown item');
+ const problem=policyProblem(state.worlds[worldId],item);requireRule(!problem,problem);return item;
+}
+function reserved(state,itemId,except=null) {
+ return Object.entries(state.reservations).reduce((sum,[key,res])=>sum+(key===except?0:(res.entries[itemId]||0)),0);
+}
+function available(state,item,except=null){return item.quantity-reserved(state,item.id,except);}
+function mint(state,def,quantity,location,{issuer=state.worlds[HOME].owner,creator=issuer,owner=state.actors[PLAYER]?.owner||issuer,creators:ancestry=[],lineage=[],source=null}={}) {
+ const d=state.definitions[def]||ITEMS[def];requireRule(d,'Unknown item definition');integer(quantity,1,9999,'Quantity');
+ requireRule(['resource','consumable'].includes(d.kind)||quantity===1,'Equipment and possessions are individual instances');
+ const inherited=[...new Set([issuer,creator,...ancestry])];requireRule(inherited.length<=16&&lineage.length<=32,'Provenance budget exceeded');
+ const item={id:id(state,issuer+'/item'),definition:def,quantity,owner,issuer,creator,creators:inherited,lineage:[...lineage],source,location,issuedAt:state.now,durability:d.durability??null};
+ state.items[item.id]=item;return item;
+}
+function moveQuantity(state,itemId,quantity,location,{owner=null,reservation=null}={}) {
+ const item=state.items[itemId];requireRule(item,'Item no longer exists');integer(quantity,1,item.quantity,'Quantity');
+ requireRule(available(state,item,reservation)>=quantity,'Those items are reserved for another operation');
+ if(quantity===item.quantity){item.location=location;if(owner)item.owner=owner;return item;}
+ item.quantity-=quantity;
+ const newItem={...structuredClone(item),id:id(state,item.issuer+'/lot'),quantity,location,owner:owner||item.owner};
+ state.items[newItem.id]=newItem;return newItem;
+}
+function consume(state,itemId,quantity,{reservation=null}={}) {
+ const item=state.items[itemId];requireRule(item,'Item no longer exists');integer(quantity,1,item.quantity,'Quantity');
+ requireRule(available(state,item,reservation)>=quantity,'Those items are reserved');
+ item.quantity-=quantity;if(!item.quantity)delete state.items[itemId];
+}
+function ratingValues(state,actor=state.actors[PLAYER],{gear=true}={}) {
+ const result=Object.fromEntries(RATINGS.map(r=>[r.id,1+(actor.allocation?.[r.id]||0)+(actor.training?.[r.id]||0)]));
+ if(gear)for(const item of carried(state,actor.id).filter(i=>i.location.startsWith('equipped:'))) {
+  if(policyProblem(state.worlds[actor.world],item)||item.durability===0)continue;
+  for(const [key,value]of Object.entries(definition(state,item).mods||{}))result[key]=(result[key]||0)+value;
+ }
+ for(const effect of actor.effects||[])if(effect.until>state.now&&effect.kind==='fed'&&!effect.creators?.some(c=>state.worlds[actor.world].policy.bannedCreators.includes(c)))result.recovery+=effect.amount;
+ return result;
+}
+function derived(state,actor=state.actors[PLAYER]) {
+ const r=ratingValues(state,actor);return{hp:actor.monster?actor.maxHp:80+r.vitality*6,mana:actor.monster?80:20+r.mana*4,stamina:40+r.stamina*3,
+  capacity:30+r.carry*5,hit:clamp(.72+r.accuracy*.008,.1,.98),crit:clamp(.04+r.critChance*.008,0,.5),recovery:clamp(1-r.speed*.012,.45,1),ratings:r};
+}
+function weight(state,actor=PLAYER) {return carried(state,actor).reduce((sum,item)=>sum+definition(state,item).weight*item.quantity,0);}
+function hasCapacity(state,actor,extra=0) {return weight(state,actor)+extra<=derived(state,state.actors[actor]).capacity+.0001;}
+function checkAllocation(points) {
+ requireRule(points&&Object.keys(points).length===24,'Allocate all 24 ratings');
+ for(const r of RATINGS)integer(points[r.id],0,RATING_CAP-1,r.name);
+ requireRule(Object.values(points).reduce((sum,v)=>sum+v,0)===POINT_BUDGET,`Spend exactly ${POINT_BUDGET} allocation points`);return true;
+}
+function equipment(state,actor=PLAYER) {return Object.fromEntries(SLOTS.map(([slot])=>[slot,at(state,`equipped:${actor}:${slot}`)[0]||null]));}
+function activeEquipment(state,actor=PLAYER) {
+ const world=state.worlds[state.actors[actor].world];return Object.fromEntries(Object.entries(equipment(state,actor)).map(([slot,item])=>[slot,item&&!policyProblem(world,item)&&item.durability!==0?item:null]));
+}
+function equip(state,actorId,itemId,slot=null) {
+ const actor=state.actors[actorId],item=usable(state,state.items[itemId],actor.world),d=definition(state,item),slots=equipment(state,actorId);
+ requireRule(item.owner===actor.owner&&item.location===`backpack:${actorId}`,'Only your backpack gear can be equipped');
+ requireRule(d.kind==='gear','This item is not equipment');requireRule(available(state,item)===1,'This gear is reserved');
+ const target=slot||d.slot;requireRule(SLOTS.some(([key])=>key===target),'Unknown equipment slot');
+ requireRule(target===d.slot||(target==='off'&&d.off),'Item does not fit that slot');
+ if(target==='off'&&d.off)requireRule(actor.unlocks.includes('dual-wield'),'Unlock dual wield before using an off-hand weapon');
+ const base=ratingValues(state,actor,{gear:false});for(const [key,value]of Object.entries(d.requires||{}))requireRule(base[key]>=value,`Requires ${value} ${key}`);
+ requireRule(d.durability===undefined||item.durability>0,'Repair this broken item first');
+ const remove=new Set();if(slots[target])remove.add(slots[target].id);
+ if(target==='main'&&d.twoHanded&&slots.off)remove.add(slots.off.id);
+ if(target==='off'&&slots.main&&definition(state,slots.main).twoHanded)remove.add(slots.main.id);
+ for(const key of remove){requireRule(available(state,state.items[key])===1,'Conflicting equipment is reserved');state.items[key].location=`backpack:${actorId}`;}
+ item.location=`equipped:${actorId}:${target}`;
+ const caps=derived(state,actor);actor.hp=Math.min(actor.hp,caps.hp);actor.mana=Math.min(actor.mana,caps.mana);actor.stamina=Math.min(actor.stamina,caps.stamina);
+}
+function reserveIngredients(state,actor,requirements,key) {
+ const entries={},items=at(state,`backpack:${actor.id}`);
+ for(const [def,quantity]of Object.entries(requirements)) {
+  let left=quantity;
+  for(const item of items.filter(i=>i.definition===def)) {
+   usable(state,item,actor.world);const take=Math.min(left,available(state,item));if(take>0){entries[item.id]=take;left-=take;}if(!left)break;
+  }requireRule(left===0,`Need ${quantity} ${ITEMS[def]?.name||def}`);
+ }
+ state.reservations[key]={kind:'production',entries};return entries;
+}
+function consumeReservation(state,key) {
+ const reservation=state.reservations[key];requireRule(reservation,'Reservation was lost');
+ const items=Object.keys(reservation.entries).map(id=>state.items[id]);requireRule(items.every(Boolean),'Reserved input is missing');
+ const ancestry=[...new Set(items.flatMap(item=>creators(item)||[]))],lineage=items.map(item=>item.id);
+ requireRule(ancestry.length<=16&&lineage.length<=32,'Provenance budget exceeded');
+ for(const [itemId,quantity]of Object.entries(reservation.entries))consume(state,itemId,quantity,{reservation:key});
+ delete state.reservations[key];return {creators:ancestry,lineage};
+}
+function validateLedger(state) {
+ const occupied=new Set();
+ for(const [key,item]of Object.entries(state.items)) {
+  requireRule(item.id===key&&definition(state,item),'Invalid item identity');integer(item.quantity,1,9999,'Item quantity');requireRule(creators(item),'Invalid item provenance');
+  requireRule(typeof item.location==='string'&&item.location.length<200,'Invalid item location');
+  if(item.location.startsWith('equipped:')) {requireRule(item.quantity===1&&!occupied.has(item.location),'Duplicate equipment slot');occupied.add(item.location);}
+  requireRule(reserved(state,item.id)<=item.quantity,'Over-reserved item quantity');
+ }
+ for(const reservation of Object.values(state.reservations))for(const [key,n]of Object.entries(reservation.entries)){requireRule(state.items[key],'Reservation points to a missing item');integer(n,1,state.items[key].quantity,'Reserved quantity');}
+ for(const actor of Object.values(state.actors)) {
+  const gear=equipment(state,actor.id);requireRule(!(gear.main&&definition(state,gear.main).twoHanded&&gear.off),'Two-handed equipment conflicts');
+ }
+ return true;
+}
+
+return {definition,at,carried,creators,policyProblem,usable,reserved,available,mint,moveQuantity,consume,ratingValues,derived,weight,hasCapacity,checkAllocation,equipment,activeEquipment,equip,reserveIngredients,consumeReservation,validateLedger};
+})();
+Modules["clients/game/sprites.mjs"]=(()=>{
+const {activeEquipment}=Modules["clients/game/inventory.mjs"];
+const {requireRule}=Modules["clients/game/util.mjs"];
+
+const DIRECTIONS=['N','NE','E','SE','S','SW','W','NW'];
+function effectiveLook(art,appearance,equipment={}) {
+ const preset=art.cozyric.presets[appearance?.preset||0],body=appearance?.body||preset.body;
+ const parts={...preset.parts,...appearance?.parts};
+ if(equipment.main||equipment.off){
+  parts.Weapon=({sword:'Sword_Steel',greatsword:'Sword_Steel',mace:'Hammer_Steel',hammer:'Hammer_Steel',dagger:'Dagger_Steel',staff:'Magic_Staff_Blue',wand:'Wand_Blue'})[equipment.main?.definition]||'';
+  parts.Offhand=equipment.main?.definition==='bow'?'Bow_Wood':({shield:'Kite_Shield_Steel',focus:'Book_Purple',lantern:'Lantern_Brass',dagger:'Dagger_Steel'})[equipment.off?.definition]||'';
+ }
+ return {body,parts,custom:appearance?.custom||null};
+}
+function createSprites(art,getCustom=()=>({})) {
+ const composites=new Map(),pending=new Map(),monsters=new Map();let builds=0;
+ const decode=async src=>{const img=new Image();img.src=src;await img.decode();return img;};
+ function remember(key,value){composites.set(key,value);while(composites.size>36)composites.delete(composites.keys().next().value);return value;}
+ async function sheet(appearance,clip='stand',equipment={}) {
+  const look=effectiveLook(art,appearance,equipment),custom=getCustom()[look.custom],key=JSON.stringify([look,clip,custom?.image?.length]);
+  if(composites.has(key)){const value=composites.get(key);composites.delete(key);composites.set(key,value);return value;}
+  if(pending.has(key))return pending.get(key);
+  const promise=(async()=>{
+   if(custom){const image=await decode(custom.image);return remember(key,{image,cell:48,anchor:[24,42],heightPx:23,frames:custom.frames,fps:custom.fps,loop:true,key});}
+   const meta=art.cozyric.clips[clip]||art.cozyric.clips.stand,canvas=document.createElement('canvas');canvas.width=48*meta.frames;canvas.height=384;
+   const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
+   const paths=[...art.cozyric.backOrder.map(kind=>[kind,true]),...art.cozyric.frontOrder.map(kind=>[kind,false])];
+   for(const [kind,back] of paths){const value=look.parts[kind];if(!value)continue;const src=art.cozyric.layers[`${look.body}/${kind}/${value}${back?'_back':''}.png`]?.[clip];if(!src)continue;const image=await decode(src);ctx.drawImage(image,0,0);image.src='';}
+   builds++;return remember(key,{image:canvas,cell:48,anchor:[24,42],heightPx:23,...meta,key});
+  })().finally(()=>pending.delete(key));pending.set(key,promise);return promise;
+ }
+ async function monster(key){if(monsters.has(key))return monsters.get(key);const meta=art.monsters[key];if(!meta)throw Error('Missing monster art: '+key);const result={...meta,image:await decode(meta.image)};monsters.set(key,result);return result;}
+ function draw(ctx,sheet,clip,heading,time,{x=0,y=0,size=48}={}) {
+  const cell=sheet.cell;ctx.imageSmoothingEnabled=false;
+  if(sheet.columns){const meta=sheet.clips[clip==='stand'?'idle':clip==='walk'?'run':clip]||sheet.clips.idle,frame=meta.start+(clip==='death'?Math.min(meta.count-1,Math.floor(time*meta.fps)):Math.floor(time*meta.fps)%meta.count);ctx.save();if(heading>4){ctx.translate(x+size,y);ctx.scale(-1,1);x=0;y=0;}ctx.drawImage(sheet.image,(frame%sheet.columns)*cell,Math.floor(frame/sheet.columns)*cell,cell,cell,x,y,size,size);ctx.restore();}
+  else {const f=Math.floor(time*sheet.fps),frame=sheet.loop?f%sheet.frames:Math.min(f,sheet.frames-1);ctx.drawImage(sheet.image,frame*cell,((heading+8)%8)*cell,cell,cell,x,y,size,size);}
+ }
+ return {sheet,monster,draw,equipment:(s,a)=>activeEquipment(s,a.id),stats:()=>({composites:composites.size,pending:pending.size,monsters:monsters.size,builds})};
+}
+async function validateCustomSprite(file) {
+ requireRule(file&&file.size<=2*1024*1024,'Choose a PNG smaller than 2 MB');
+ const bytes=new Uint8Array(await file.arrayBuffer());requireRule(bytes.length>24&&[137,80,78,71,13,10,26,10].every((b,i)=>bytes[i]===b),'Choose a genuine PNG image');
+ const view=new DataView(bytes.buffer),width=view.getUint32(16),height=view.getUint32(20);
+ requireRule(height===384&&width>=48&&width<=288&&width%48===0,'Use 48 px cells: 8 direction rows, and 1–6 frames per row (48–288 × 384 px)');
+ const image=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file);});
+ const check=new Image();check.src=image;await check.decode();requireRule(check.naturalWidth===width&&check.naturalHeight===height,'PNG dimensions do not match');
+ return {name:file.name.replace(/\.png$/i,'').slice(0,60),image,frames:width/48,fps:6,cell:48,directions:DIRECTIONS,anchor:[24,42],contract:1};
+}
+
+return {DIRECTIONS,effectiveLook,createSprites,validateCustomSprite};
+})();
+Modules["clients/network/assets.mjs"]=(()=>{
+const {AssetQueue,validateBytes}=Modules["clients/web/core.mjs"];
+const {createSprites}=Modules["clients/game/sprites.mjs"];
+class NetworkArt {
+ constructor({base='/apps/dungeons',fetcher=(...args)=>globalThis.fetch(...args)}={}){
+  this.base=base;this.fetcher=fetcher;this.cache=new Map();this.errors=[];this.loading=new Set();this.drawSprite=createSprites({}).draw;
+  this.queue=new AssetQueue(async(key,signal)=>{
+   const [publisher,pack]=key.split('/'),spec=this.manifest.packs[pack];
+   const url=this.base+'/asset/'+encodeURIComponent(publisher)+'/'+pack+'/'+spec.sha256;
+   const response=await this.fetcher(url,{credentials:'same-origin',signal});if(!response.ok)throw Error('Asset unavailable ('+response.status+')');
+   const bytes=await response.arrayBuffer();await validateBytes(bytes,spec,spec.width?spec:this.manifest);
+   // Decode only bytes verified against the immutable manifest, never another URL.
+   const image=await createImageBitmap(new Blob([bytes],{type:'image/png'}));
+   if(image.width!==(spec.width||this.manifest.width)||image.height!==(spec.height||this.manifest.height)){image.close();throw Error('Decoded asset dimensions');}
+   const result={image,spec,bytes:bytes.byteLength};this.cache.set(key,result);while(this.cache.size>4){const first=this.cache.keys().next().value;this.cache.get(first).image.close();this.cache.delete(first);}return result;
+  },{concurrency:2,maxQueued:3,maxBytes:1100000});
+ }
+ async init(){const response=await this.fetcher(this.base+'/manifest',{credentials:'same-origin',cache:'no-store'});if(!response.ok)throw Error('Manifest unavailable');this.manifest=await response.json();}
+ load(publisher,pack='hearth',priority=0){
+  const key=publisher+'/'+pack;if(this.cache.has(key))return Promise.resolve(this.cache.get(key));
+  const spec=this.manifest?.packs[pack];if(!spec)return Promise.reject(Error('Unknown pack'));
+  this.loading.add(key);return this.queue.request(key,spec.bytes,priority).catch(error=>{this.errors.push({key,reason:error.message});this.errors=this.errors.slice(-20);throw error;}).finally(()=>this.loading.delete(key));
+ }
+ focus(publisher){this.publisher=publisher;this.queue.cancelExcept(new Set([publisher+'/hearth',publisher+'/tiny']));return this.load(publisher,'hearth',0);}
+ prefetch(publisher){return this.load(publisher,'tiny',5);}
+ draw(ctx,actor,{x,y,size=96,time=0,heading=4,moving=false}={}){
+  const entry=this.cache.get(this.publisher+'/hearth');if(!entry)return false;
+  const clip=moving?'walk':'stand',meta=entry.spec.clips[clip];
+  // Reuse the selected client's direction/frame/anchor contract and drawing code.
+  if(!entry[clip]){const canvas=document.createElement('canvas');canvas.width=entry.spec.width;canvas.height=384;canvas.getContext('2d').drawImage(entry.image,0,meta.y,canvas.width,384,0,0,canvas.width,384);entry[clip]={image:canvas,cell:48,anchor:entry.spec.anchor,heightPx:entry.spec.heightPx,...meta};}
+  this.drawSprite(ctx,entry[clip],clip,heading,time,{x:x-size/2,y:y-size*42/48,size});return true;
+ }
+ close(){this.queue.cancelExcept(new Set());for(const v of this.cache.values())v.image.close();this.cache.clear();}
+}
+
+return {NetworkArt};
+})();
+Modules["clients/network/entry.mjs"]=(()=>{
+const {NetworkClient}=Modules["clients/network/client.mjs"];
+const {NetworkArt}=Modules["clients/network/assets.mjs"];
+const {blocked}=Modules["clients/network/rules.mjs"];
+async function startNetwork(root=document.getElementById('game')){
+ root.innerHTML=`<div class="network-shell"><header><strong>The Hearth · shared exploration</strong><span id="identity"></span><a href="/apps/dungeons/">Action-response experiment</a></header><form id="join-form"><label>World ship <input id="world-host" value="~nec" pattern="~[a-z-]+" required></label><button>Enter world</button><button type="button" id="claim">Host live simulation</button><button type="button" id="sync">Reconnect</button></form><p id="connection" role="status">Connecting to your home ship…</p><div class="network-stage"><canvas id="network-map" tabindex="0" aria-label="Shared exploration map. Arrow keys or WASD move; E uses a door."></canvas></div><nav><button data-dir="north">↑</button><button data-dir="west">←</button><button data-dir="south">↓</button><button data-dir="east">→</button><button id="enter">Enter</button><button id="exit">Exit</button><button id="return">Return home</button></nav><details><summary>Session and handoff</summary><p>Live movement is provisional until the destination commits it. Home updates arrive separately. The world ship must remain online.</p><button id="prepare">Pause and commit for handoff</button><button id="ready">Ready to take over</button><label>Successor <input id="successor" value="~nec"></label><button id="handoff">Transfer simulator</button><pre id="diagnostics"></pre></details><p id="notice" role="status"></p></div>`;
+ const style=document.createElement('style');style.textContent=`.network-shell{font:15px system-ui;background:#172322;color:#ede4cc;min-height:100dvh;padding:16px;box-sizing:border-box}.network-shell header,.network-shell form,.network-shell nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px}.network-shell header strong{flex:1}.network-shell button,.network-shell input{font:inherit;padding:9px;border:1px solid #61746b;border-radius:5px;background:#293a35;color:inherit}.network-shell button{cursor:pointer}.network-shell a{color:#d9c083}.network-stage{height:min(62dvh,650px);min-height:260px;background:#101918;border:1px solid #627365}.network-stage canvas{width:100%;height:100%;display:block;touch-action:none}.network-shell details{max-width:900px}.network-shell pre{white-space:pre-wrap;font-size:12px}.network-shell #notice{min-height:1.3em}`;document.head.append(style);
+ const el=id=>root.querySelector('#'+id),notice=message=>{el('notice').textContent=message;};
+ const client=new NetworkClient(),art=new NetworkArt();window.dungeonsNetwork={client,art,ready:false};
+ const action=fn=>async()=>{try{const result=await fn();if(result&&!result.ok&&!result.accepted&&!result.queued)notice(result.reason||'Request complete');}catch(error){notice(error.message);}};
+ el('join-form').onsubmit=event=>{event.preventDefault();action(()=>client.join(el('world-host').value.trim()))();};
+ for(const button of root.querySelectorAll('[data-dir]'))button.onclick=action(()=>client.send('move',button.dataset.dir));
+ for(const op of ['enter','exit','return'])el(op).onclick=action(()=>client.send(op));
+ el('claim').onclick=action(()=>client.claim());el('sync').onclick=action(()=>client.reconnect());
+ el('prepare').onclick=action(async()=>{const at=await client.prepareHandoff();notice('Committed through tick '+at.tick+'. The successor can now click Ready.');});
+ el('ready').onclick=action(()=>client.ready());el('handoff').onclick=action(()=>client.handoff(el('successor').value.trim()));
+ const canvas=el('network-map'),ctx=canvas.getContext('2d');let frame,publisher=null,locations=new Map(),moving=new Map(),headings=new Map();
+ canvas.onkeydown=event=>{const dir={ArrowUp:'north',w:'north',ArrowDown:'south',s:'south',ArrowLeft:'west',a:'west',ArrowRight:'east',d:'east'}[event.key];if(dir){event.preventDefault();action(()=>client.send('move',dir))();}else if(event.key==='e')action(()=>client.send(client.state?.players[client.home?.our]?.zone==='outdoor'?'enter':'exit'))();};
+ canvas.onpointerdown=event=>{canvas.focus();const self=client.state?.players[client.home?.our],view=canvas._view;if(!self||!view)return;const r=canvas.getBoundingClientRect(),x=(event.clientX-r.left-view.ox)/view.cell,y=(event.clientY-r.top-view.oy)/view.cell,dx=x-self.x-.5,dy=y-self.y-.5;action(()=>client.send('move',Math.abs(dx)>Math.abs(dy)?dx>0?'east':'west':dy>0?'south':'north'))();};
+ client.subscribe(()=>{
+  const h=client.home,s=client.state;if(!h)return;el('identity').textContent=h.our;el('connection').textContent=!s?'Choose a world, then claim the simulator if no client is hosting.':`${h.host} · ${client.simulator?'hosting':client.links.connected().length?'connected':'connecting'} · live ${s.tick} · committed ${client.simulator?.committed.tick??client.committedTick??h.room.world.tick} · home revision ${h.replica.revision}${client.simulator?.paused?' · paused: '+client.simulator.paused:''}`;
+  el('diagnostics').textContent=JSON.stringify({epoch:s?.epoch,lease:h.room?.lease,home:h.replica,outbox:h.outboxDepth,unsavedHigh:client.metrics.queueHigh,checkpointCount:client.metrics.commits.length,art:{active:art.queue.active,queued:art.queue.tasks.size,high:art.queue.high,canceled:art.queue.canceled,errors:art.errors},error:client.lastError},null,2);
+  // A world owner may load the immutable atlas from an admitted peer, still
+  // exercising remote scry rather than bypassing the cross-ship asset boundary.
+  const desired=h.host===h.our?Object.keys(s?.players||{}).find(p=>p!==h.our):h.host;
+  if(desired&&desired!==publisher&&art.manifest){publisher=desired;art.focus(desired).catch(e=>notice('Using placeholders: '+e.message));art.prefetch(desired).catch(()=>{});}
+ });
+ function draw(time){frame=requestAnimationFrame(draw);const rect=canvas.getBoundingClientRect();if(canvas.width!==Math.round(rect.width)||canvas.height!==Math.round(rect.height)){canvas.width=Math.round(rect.width);canvas.height=Math.round(rect.height);}ctx.fillStyle='#15231f';ctx.fillRect(0,0,canvas.width,canvas.height);const s=client.state,self=s?.players[client.home?.our];if(!self){ctx.fillStyle='#dccba4';ctx.fillText('Enter a world to begin.',24,36);return;}
+  const outdoor=self.zone==='outdoor',width=outdoor?12:8,height=outdoor?10:8,cell=Math.min(canvas.width/(width+1),canvas.height/(height+1)),ox=(canvas.width-width*cell)/2,oy=(canvas.height-height*cell)/2;canvas._view={cell,ox,oy};
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++){ctx.fillStyle=blocked({zone:self.zone,x,y})?'#3a4640':outdoor?(x>=3&&x<=9&&y>=2&&y<=6?'#77725c':'#49634b'):'#62615a';ctx.fillRect(ox+x*cell,oy+y*cell,cell-1,cell-1);}
+  const doors=outdoor?[[5,3,'Keep'],[8,3,'Dungeon']]:[[1,1,'Exit']];for(const[x,y,label]of doors){ctx.strokeStyle='#e6c982';ctx.lineWidth=3;ctx.strokeRect(ox+x*cell+4,oy+y*cell+4,cell-9,cell-9);ctx.fillStyle='#fff1c8';ctx.font='12px system-ui';ctx.fillText(label,ox+x*cell+4,oy+y*cell-5);}
+  for(const[ship,a]of Object.entries(s.players)){if(!a.active||a.zone!==self.zone)continue;const prior=locations.get(ship);if(prior&&(prior.x!==a.x||prior.y!==a.y)){moving.set(ship,time+200);headings.set(ship,a.x>prior.x?2:a.x<prior.x?6:a.y>prior.y?4:0);}locations.set(ship,{x:a.x,y:a.y});const x=ox+(a.x+.5)*cell,y=oy+(a.y+.8)*cell;
+   if(!art.draw(ctx,a,{x,y,size:cell*1.5,time:time/1000,heading:headings.get(ship)||4,moving:time<(moving.get(ship)||0)})){ctx.fillStyle=ship===client.home.our?'#f2cb6b':'#b5d6ed';ctx.fillRect(x-cell*.13,y-cell*.55,cell*.26,cell*.5);}
+   ctx.fillStyle='#fff1c8';ctx.font='11px system-ui';ctx.textAlign='center';ctx.fillText(ship,x,y+12);ctx.textAlign='left';
+  }
+ }
+ frame=requestAnimationFrame(draw);await art.init().catch(e=>notice('Using placeholders: '+e.message));await client.start();window.dungeonsNetwork.ready=true;
+ window.addEventListener('pagehide',()=>{client.close();art.close();cancelAnimationFrame(frame);},{once:true});return client;
+}
+
+return {startNetwork};
+})();
+Modules["clients/network/boot.mjs"]=(()=>{
+const {startNetwork}=Modules["clients/network/entry.mjs"];
+startNetwork().catch(error=>{document.getElementById('game').textContent='Unable to connect: '+error.message;console.error(error);});
+
+return {};
+})();</script></body></html>

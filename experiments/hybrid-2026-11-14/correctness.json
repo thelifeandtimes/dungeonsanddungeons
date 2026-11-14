@@ -1,0 +1,936 @@
+{
+  "hybrid-runtime-restart-2": {
+    "evidenceSha256": "b5bd2d2ea8f3dc0e030228d27dfeb168f02f2ed8a0b58c5c577a150fa2bb27bb",
+    "result": {
+      "checks": [
+        {
+          "name": "destination actually stopped",
+          "passed": true
+        },
+        {
+          "name": "home durably queues while destination is offline",
+          "passed": true
+        },
+        {
+          "name": "home nexus reload retains exact pending checkpoint",
+          "passed": true
+        },
+        {
+          "name": "transport absence cannot commit game state",
+          "passed": true
+        },
+        {
+          "name": "expired lease fences the delayed checkpoint",
+          "passed": true
+        },
+        {
+          "name": "checkpoint accepted with a valid recovered lease",
+          "passed": true
+        },
+        {
+          "name": "checkpoint applied exactly once",
+          "passed": true
+        },
+        {
+          "name": "completed checkpoint retry deduplicates",
+          "passed": true
+        },
+        {
+          "name": "home replica catches up after runtime recovery",
+          "passed": true
+        },
+        {
+          "name": "destination snapshot matches recovered checkpoint",
+          "passed": true
+        }
+      ],
+      "boundary": "actual runtime stop/start with a durable checkpoint outstanding over Ames",
+      "recoveryAfterHttpReadyMs": 11584.023789037019,
+      "outageCheckpointReason": "not-simulator",
+      "passed": true
+    }
+  },
+  "hybrid-framework": {
+    "evidenceSha256": "f5c01affbab82ff49fada2f72daed35e4622f51bd0dbecadf8e6595f1b74ab63",
+    "result": {
+      "utc": "2026-11-14T20:31:36.162826+00:00",
+      "frameworkCommit": "ff2b66b58d1ed15f4aecbe7a065559028eb1fb7b",
+      "files": 1441,
+      "sourceTreeSha256": "02f651d30a80e4743b24e9d17925a360872d462b0b160535b59f56870ac5d291",
+      "definition": "sorted desk-relative path + NUL + bytes",
+      "ships": [
+        {
+          "ship": "zod",
+          "missing": [],
+          "mismatched": [],
+          "additions": []
+        },
+        {
+          "ship": "nec",
+          "missing": [],
+          "mismatched": [],
+          "additions": []
+        },
+        {
+          "ship": "bud",
+          "missing": [],
+          "mismatched": [],
+          "additions": []
+        }
+      ]
+    }
+  },
+  "hybrid-original-smoke": {
+    "evidenceSha256": "97d0d9b05514bbd1643fbce3d6de115ad100462e27dfd7607d4d5b056c60f6c2",
+    "result": {
+      "checks": [
+        {
+          "check": "pure Hoon rules on home and host",
+          "passed": true
+        },
+        {
+          "check": "state migration: fresh, legacy pending, reload",
+          "passed": true
+        },
+        {
+          "check": "strict absolute cadence deadlines, including submillisecond arrivals",
+          "passed": true
+        },
+        {
+          "check": "optional timing preserves old pending state and never reports invalid spans as zero RTT",
+          "passed": true
+        },
+        {
+          "check": "unauthenticated state forbidden",
+          "passed": true
+        },
+        {
+          "check": "actual foreign private read and write veto",
+          "passed": true
+        },
+        {
+          "check": "host rejects wall without changing revision",
+          "passed": true
+        },
+        {
+          "check": "rejected command deduplicates",
+          "passed": true
+        },
+        {
+          "check": "same id altered payload rejected",
+          "passed": true
+        },
+        {
+          "check": "host accepts cardinal movement",
+          "passed": true
+        },
+        {
+          "check": "accepted command deduplicates",
+          "passed": true
+        },
+        {
+          "check": "stale revision corrects snapshot",
+          "passed": true
+        },
+        {
+          "check": "invalid direction rejected",
+          "passed": true
+        },
+        {
+          "check": "invalid HTTP envelope rejected",
+          "passed": true
+        },
+        {
+          "check": "fortress boundary keeps outdoor coordinates",
+          "passed": true
+        },
+        {
+          "check": "keep door changes to interior scale",
+          "passed": true
+        },
+        {
+          "check": "dungeon entrance changes mode",
+          "passed": true
+        },
+        {
+          "check": "reload accepted",
+          "passed": true
+        },
+        {
+          "check": "reload accepted",
+          "passed": true
+        },
+        {
+          "check": "reload and fresh snapshot preserve session",
+          "passed": true
+        },
+        {
+          "check": "duplicate after both reloads applies once",
+          "passed": true
+        },
+        {
+          "check": "pending intent survives browser disconnect and home reload",
+          "passed": true
+        },
+        {
+          "check": "retry after lost response is deduplicated",
+          "passed": true
+        },
+        {
+          "check": "dungeon exit restores outdoor door",
+          "passed": true
+        },
+        {
+          "check": "return closes admission",
+          "passed": true
+        },
+        {
+          "check": "remote sprite tiny",
+          "passed": true
+        },
+        {
+          "check": "remote sprite 64k",
+          "passed": true
+        },
+        {
+          "check": "remote sprite 256k",
+          "passed": true
+        },
+        {
+          "check": "remote sprite 1m",
+          "passed": true
+        },
+        {
+          "check": "warm ship cache avoids new remote read",
+          "passed": true
+        },
+        {
+          "check": "reject wrong-mark",
+          "passed": true
+        },
+        {
+          "check": "reject malformed",
+          "passed": true
+        },
+        {
+          "check": "reject wrong-digest",
+          "passed": true
+        },
+        {
+          "check": "reject oversized",
+          "passed": true
+        },
+        {
+          "check": "reject extra-bytes",
+          "passed": true
+        },
+        {
+          "check": "missing revision cancellation",
+          "passed": true
+        },
+        {
+          "check": "asset failures drain bounded work",
+          "passed": true
+        },
+        {
+          "check": "movement independent of art",
+          "passed": true
+        }
+      ]
+    }
+  },
+  "hybrid-transport-proof": {
+    "evidenceSha256": "79b90c48bd3f41f6f5605b2ccda8055e4f37914b25b468f16af78cc5d6087f2c",
+    "result": {
+      "checks": [
+        {
+          "check": "publisher HTTP negative-control copy exists",
+          "passed": true
+        },
+        {
+          "check": "game does not request Iris HTTP capability",
+          "passed": true
+        },
+        {
+          "check": "remote Grubbery payload peeks are denied",
+          "passed": true
+        },
+        {
+          "check": "publisher source HTTP copy absent during acquisition",
+          "passed": true
+        },
+        {
+          "check": "app-cold exact bytes acquired by remote scry",
+          "passed": true
+        },
+        {
+          "check": "native Eyre only serves already validated home bytes",
+          "passed": true
+        },
+        {
+          "check": "owned publisher source restored exactly",
+          "passed": true
+        },
+        {
+          "check": "missing remote revision has no HTTP or peek fallback",
+          "passed": true
+        }
+      ]
+    }
+  },
+  "hybrid-cache-integrity": {
+    "evidenceSha256": "31dc3b5e61a5474fa365991339447bf3af6df9a55a206bf582cc19d7777af2b8",
+    "result": {
+      "checks": [
+        {
+          "check": "exact bytes nec/tiny",
+          "passed": true
+        },
+        {
+          "check": "exact bytes nec/tiny",
+          "passed": true
+        },
+        {
+          "check": "native response installed",
+          "passed": true
+        },
+        {
+          "check": "corrupt home fixture installed",
+          "passed": true
+        },
+        {
+          "check": "reload clears native responses",
+          "passed": true
+        },
+        {
+          "check": "exact bytes nec/tiny",
+          "passed": true
+        },
+        {
+          "check": "corrupt cache caused one real remote-scry attempt",
+          "passed": true
+        },
+        {
+          "check": "exact bytes nec/tiny",
+          "passed": true
+        },
+        {
+          "check": "corrupt bytes never became native response",
+          "passed": true
+        },
+        {
+          "check": "exact bytes nec/64k",
+          "passed": true
+        },
+        {
+          "check": "exact bytes nec/256k",
+          "passed": true
+        },
+        {
+          "check": "exact bytes nec/1m",
+          "passed": true
+        },
+        {
+          "check": "exact bytes zod/tiny",
+          "passed": true
+        },
+        {
+          "check": "eviction keeps four blobs",
+          "passed": true
+        },
+        {
+          "check": "eldest blob removed",
+          "passed": true
+        },
+        {
+          "check": "exact bytes nec/tiny",
+          "passed": true
+        },
+        {
+          "check": "evicted native URL no longer bypasses loader",
+          "passed": true
+        },
+        {
+          "check": "evicted binding reacquired through remote scry",
+          "passed": true
+        },
+        {
+          "check": "exact bytes nec/tiny",
+          "passed": true
+        },
+        {
+          "check": "replacement restored native delivery",
+          "passed": true
+        },
+        {
+          "check": "exact bytes nec/tiny",
+          "passed": true
+        },
+        {
+          "check": "exact bytes nec/64k",
+          "passed": true
+        },
+        {
+          "check": "exact bytes nec/256k",
+          "passed": true
+        },
+        {
+          "check": "exact bytes nec/1m",
+          "passed": true
+        },
+        {
+          "check": "unversioned loader reuse returns exact bytes",
+          "passed": true
+        },
+        {
+          "check": "loader reuse is a home hit without remote acquisition",
+          "passed": true
+        },
+        {
+          "check": "exact bytes zod/tiny",
+          "passed": true
+        },
+        {
+          "check": "recently reused home blob survives cross-publisher pressure",
+          "passed": true
+        },
+        {
+          "check": "older untouched binding is evicted instead",
+          "passed": true
+        },
+        {
+          "check": "exact bytes nec/tiny",
+          "passed": true
+        },
+        {
+          "check": "retained tiny still has native delivery",
+          "passed": true
+        },
+        {
+          "check": "exact bytes nec/64k",
+          "passed": true
+        },
+        {
+          "check": "evicted older native URL was removed",
+          "passed": true
+        },
+        {
+          "check": "older binding reacquired through remote scry",
+          "passed": true
+        }
+      ]
+    }
+  },
+  "hybrid-eyre-hearth": {
+    "evidenceSha256": "68ff558b74f18fe3a27860de7f9dd9abdd855d60d28bd291920cc2677b954879",
+    "result": {
+      "checks": [
+        {
+          "check": "versioned request served by Eyre",
+          "passed": true
+        },
+        {
+          "check": "versioned request served by Eyre",
+          "passed": true
+        },
+        {
+          "check": "versioned request served by Eyre",
+          "passed": true
+        },
+        {
+          "check": "versioned request served by Eyre",
+          "passed": true
+        },
+        {
+          "check": "versioned request served by Eyre",
+          "passed": true
+        },
+        {
+          "check": "versioned request served by Eyre",
+          "passed": true
+        },
+        {
+          "check": "versioned request served by Eyre",
+          "passed": true
+        },
+        {
+          "check": "versioned request served by Eyre",
+          "passed": true
+        },
+        {
+          "check": "versioned request served by Eyre",
+          "passed": true
+        },
+        {
+          "check": "versioned request served by Eyre",
+          "passed": true
+        },
+        {
+          "check": "versioned request served by Eyre",
+          "passed": true
+        },
+        {
+          "check": "versioned request served by Eyre",
+          "passed": true
+        },
+        {
+          "check": "versioned request served by Eyre",
+          "passed": true
+        },
+        {
+          "check": "versioned request served by Eyre",
+          "passed": true
+        },
+        {
+          "check": "versioned request served by Eyre",
+          "passed": true
+        },
+        {
+          "check": "versioned request served by Eyre",
+          "passed": true
+        },
+        {
+          "check": "versioned request served by Eyre",
+          "passed": true
+        },
+        {
+          "check": "versioned request served by Eyre",
+          "passed": true
+        },
+        {
+          "check": "versioned request served by Eyre",
+          "passed": true
+        },
+        {
+          "check": "versioned request served by Eyre",
+          "passed": true
+        },
+        {
+          "check": "versioned request served by Eyre",
+          "passed": true
+        },
+        {
+          "check": "versioned request served by Eyre",
+          "passed": true
+        },
+        {
+          "check": "versioned request served by Eyre",
+          "passed": true
+        },
+        {
+          "check": "versioned request served by Eyre",
+          "passed": true
+        },
+        {
+          "check": "versioned request served by Eyre",
+          "passed": true
+        },
+        {
+          "check": "versioned request served by Eyre",
+          "passed": true
+        },
+        {
+          "check": "versioned request served by Eyre",
+          "passed": true
+        },
+        {
+          "check": "versioned request served by Eyre",
+          "passed": true
+        },
+        {
+          "check": "versioned request served by Eyre",
+          "passed": true
+        },
+        {
+          "check": "versioned request served by Eyre",
+          "passed": true
+        },
+        {
+          "check": "warm Eyre bypasses game loader and remote reads",
+          "passed": true
+        },
+        {
+          "check": "auth remains required",
+          "passed": true
+        },
+        {
+          "check": "wrong immutable digest is not delivered",
+          "passed": true
+        },
+        {
+          "check": "wrong digest did not start a remote fetch",
+          "passed": true
+        },
+        {
+          "check": "reload accepted",
+          "passed": true
+        },
+        {
+          "check": "Eyre response restored after reload",
+          "passed": true
+        },
+        {
+          "check": "reload retained home bytes",
+          "passed": true
+        }
+      ],
+      "requests": [
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.5652449801564217,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.6778840217739344,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.4900320675224066,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.2877780245617032,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.1239700252190232,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.0633689817041159,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.495781005360186,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.195318065583706,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.100786030292511,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.0888880351558328,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.0619580280035734,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.033975975587964,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.8080200534313917,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.5934969997033477,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.4351990539580584,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.143369940109551,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.2431599898263812,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.1369009735062718,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.152312965132296,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.3478579930961132,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.1746579548344016,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.1030599707737565,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.1127330362796783,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.3148878933861852,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.2610970297828317,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.1511120246723294,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.1103599099442363,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.0486680548638105,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.0675459634512663,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.3105809921398759,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 1.347137033008039,
+          "delivery": "eyre-response-cache"
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 397.45649904944,
+          "delivery": null
+        },
+        {
+          "status": 200,
+          "bytes": 10038,
+          "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+          "latencyMs": 6.856964901089668,
+          "delivery": "eyre-response-cache"
+        }
+      ]
+    }
+  },
+  "hybrid-private-https": {
+    "evidenceSha256": "46e0417a0721ae7327c1c5a51c0a41d54e1ddaa099b8b593d8235c1109a102e5",
+    "result": {
+      "boundary": "server-local private tailnet HTTPS; not independent Sourceport device",
+      "ships": [
+        {
+          "ship": "zod",
+          "status": 200,
+          "bytes": 79203,
+          "matchesSource": true,
+          "anonymousLoginStatus": 200
+        },
+        {
+          "ship": "nec",
+          "status": 200,
+          "bytes": 79203,
+          "matchesSource": true,
+          "anonymousLoginStatus": 200
+        },
+        {
+          "ship": "bud",
+          "status": 200,
+          "bytes": 79203,
+          "matchesSource": true,
+          "anonymousLoginStatus": 200
+        }
+      ]
+    }
+  },
+  "hybrid-fixtures-final": {
+    "evidenceSha256": "80a29648a9b7e9909f25606eb65e23de617ff5d473ec65cf49d045a0b0eec0ca",
+    "result": {
+      "ship": "bud",
+      "boundary": "actual Hoon pure replay; no transport performance claim",
+      "checks": [
+        {
+          "name": "wall consumes sequence without movement",
+          "passed": true
+        },
+        {
+          "name": "move east and west",
+          "passed": true
+        },
+        {
+          "name": "keep door changes mode at the physical entrance",
+          "passed": true
+        },
+        {
+          "name": "dungeon return uses the same interior scale",
+          "passed": true
+        },
+        {
+          "name": "unsupported health mutation rejected as an input",
+          "passed": true
+        },
+        {
+          "name": "return deactivates expedition",
+          "passed": true
+        },
+        {
+          "name": "forged health cannot commit",
+          "passed": true
+        },
+        {
+          "name": "old simulator epoch cannot commit",
+          "passed": true
+        },
+        {
+          "name": "unsaved batch duration is bounded",
+          "passed": true
+        },
+        {
+          "name": "duplicate input replay retains one movement",
+          "passed": true
+        },
+        {
+          "name": "changed duplicate input is rejected",
+          "passed": true
+        },
+        {
+          "name": "sequence gap is rejected",
+          "passed": true
+        },
+        {
+          "name": "one input per actor per tick",
+          "passed": true
+        },
+        {
+          "name": "eight actors fill the 256-input checkpoint budget",
+          "passed": true
+        }
+      ],
+      "ruleAssertions": 10,
+      "controlAssertions": 32,
+      "migrationAssertions": 5
+    }
+  },
+  "hybrid-source-0.6.19": {
+    "evidenceSha256": "ca2a2659c822be3cf9e8d94ea0d7307132870efe3001c06e5b68012362b5987d",
+    "result": {
+      "version": "0.6.19",
+      "codeTreeSha256": "f78e2f60922c5b5774e48eef19303693c6e8b4e58752dcdc264e646a25c2d123",
+      "ships": [
+        {
+          "ship": "bud",
+          "passed": true,
+          "checks": 29,
+          "extraSourceFiles": []
+        },
+        {
+          "ship": "nec",
+          "passed": true,
+          "checks": 29,
+          "extraSourceFiles": []
+        },
+        {
+          "ship": "zod",
+          "passed": true,
+          "checks": 29,
+          "extraSourceFiles": []
+        }
+      ]
+    }
+  }
+}

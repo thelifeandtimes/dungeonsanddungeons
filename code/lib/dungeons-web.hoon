@@ -3,7 +3,7 @@
 ++  jget
   |=  [j=json key=@t]
   ^-  @t
-  ?.  ?=(%o -.j)  ''
+  ?.  ?=([%o *] j)  ''
   =/  val  (~(get by p.j) key)
   ?~  val  ''
   ?.  ?=(%s -.u.val)  ''
@@ -11,7 +11,7 @@
 ++  jnum
   |=  [j=json key=@t default=@ud]
   ^-  @ud
-  ?.  ?=(%o -.j)  default
+  ?.  ?=([%o *] j)  default
   =/  val  (~(get by p.j) key)
   ?.  ?=([~ %n *] val)  default
   (fall (rush p.u.val dem) default)
@@ -35,7 +35,7 @@
     |=  [id=@ta suffix=path]
     =/  m  (fiber:fiber:nexus ,~)
     =/  name=@ta  ?~(suffix %'index.html' ?:(=('' i.suffix) %'index.html' i.suffix))
-    ?.  |(=(%'index.html' name) =(%'app.js' name) =(%'core.mjs' name))  (reply id 404 'Not found')
+    ?.  |(=(%'index.html' name) =(%'app.js' name) =(%'core.mjs' name) =(%'network.html' name))  (reply id 404 'Not found')
     ;<  v=view:nexus  bind:m  (peek:io [%| 1 %& / name] ~)
     ?.  ?=(%file -.v)  (reply id 404 'Not found')
     (send-simple:http-res:io id (mime-response:http-utils !<(mime (need-vase:tarball sang.v))))

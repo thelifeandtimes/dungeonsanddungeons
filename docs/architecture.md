@@ -249,3 +249,13 @@ this protocol addresses cooperative consistency, not trustless adjudication.
    conservation and that neither a trade nor a ban restores lost cargo.
 6. Run identical contracts on web, Android and iOS. Expand templates and content
    after this slice, then qualify a controlled real-ship pair for actual latency.
+
+## Implemented hybrid experiment boundary
+
+The [hybrid exploration slice](hybrid-exploration.md) implements admission, a
+leased client simulator, deterministic movement checkpoints and committed home
+replicas. Live browser input/outcomes use authenticated WebRTC; admission,
+signaling, leases and durable checkpoints use home/destination Grubbery over
+Ames. Its compact encounter and fixed health do not implement the proposed
+cargo delegation, combat, inventory settlement or hidden-state systems above.
+The original action-response protocol remains available as a separate baseline.

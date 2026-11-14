@@ -124,3 +124,12 @@ room links, combat, production, trade, full-loot death, recovery, save/reload,
 terrain editing, responsive layouts and renderer fallback. See
 [`browser-report.json`](test-results/browser-report.json) and
 [`extra-report.json`](test-results/extra-report.json) for the recorded journeys.
+
+## Shared exploration mode
+
+`?network` opens the compact [network exploration scene](../../docs/hybrid-exploration.md)
+when this bundle is served from an authenticated home ship origin. The installed
+standalone entry is `/apps/dungeons/network`. It reuses selected character art and
+the sprite anchor/direction contract, with independent deterministic movement
+rules shared with Hoon. The rich local world, combat, vaults and puzzle behavior
+remain a local prototype; they are not included in visitor snapshots.

@@ -56,7 +56,16 @@ def deploy(s, directory, prune=False):
         parent, name = path.rsplit('/', 1)
         mkdir(parent)
         text = f.read_text()
-        if s.request('/grubbery/api/peek' + path) == (200, text.encode()): continue
+        status, installed = s.request('/grubbery/api/peek' + path)
+        if status == 200:
+            if installed == text.encode(): continue
+            # JSON grubs are rendered canonically by Grubbery; whitespace is
+            # not a source change and must not trigger a needless rewrite.
+            if f.suffix == '.json':
+                try:
+                    if json.loads(installed) == json.loads(text): continue
+                except (ValueError, UnicodeDecodeError):
+                    pass
         ext = f.suffix
         mark = {'.hoon': '/hoon', '.json': '/json'}.get(ext, '/mime')
         if name not in children(parent):

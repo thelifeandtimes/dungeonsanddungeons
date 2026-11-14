@@ -43,7 +43,9 @@ def verify(name):
     actual_files={p.removeprefix(desk+'/code/') for p in enumerate_files(desk+'/code')}
     extras=sorted(actual_files-{rel for rel,_ in files})
     for rel,data in files:compare(rel,'/grubbery/api/peek'+desk+'/code/'+rel,data)
-    for file in ('app.js','core.mjs','index.html'):
+    clients=['app.js','core.mjs','index.html']
+    if (code/'nex/dungeons/network.html').exists():clients.append('network.html')
+    for file in clients:
         compare('served/'+file,'/apps/dungeons/'+('' if file=='index.html' else file),
                 (code/'nex/dungeons'/file).read_bytes())
     for file in ('groups.json','weir.json'):

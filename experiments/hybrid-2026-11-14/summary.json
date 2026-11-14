@@ -1,0 +1,660 @@
+{
+  "quantiles": "nearest-rank; no timeouts silently excluded",
+  "trials": [
+    {
+      "evidenceSha256": "fed86d6d7b0fae34e12aec159f63ad6e551a613c02fbed1b9d604cc5606e1cfd",
+      "source": {
+        "appVersion": "0.6.17",
+        "sourceSha256": "b94494d9977a0758c66ffe0163f65413e967b40ba88f53734ae8235df9a02d65"
+      },
+      "startedUtc": "2026-11-14T20:32:01.634Z",
+      "finishedUtc": "2026-11-14T20:34:05.010Z",
+      "boundary": "three same-host fakes, Chromium browser contexts, actual Ames control/checkpoints and RTCDataChannels for live movement",
+      "passed": true,
+      "samples": 200,
+      "checkpointTicks": 20,
+      "checks": [
+        {
+          "name": "owner browser absent",
+          "passed": true
+        },
+        {
+          "name": "bud admitted to foreign world",
+          "passed": true
+        },
+        {
+          "name": "zod admitted to foreign world",
+          "passed": true
+        },
+        {
+          "name": "visitor receives simulator lease",
+          "passed": true
+        },
+        {
+          "name": "authenticated live data channel established",
+          "passed": true
+        },
+        {
+          "name": "live collision refused",
+          "passed": true
+        },
+        {
+          "name": "live movement preserves expected position",
+          "passed": true
+        },
+        {
+          "name": "Ames checkpoints and home replication progressed during live movement",
+          "passed": true
+        },
+        {
+          "name": "fortress grounds retain outdoor mode",
+          "passed": true
+        },
+        {
+          "name": "dungeon door changes to shared interior mode",
+          "passed": true
+        },
+        {
+          "name": "interior exploration returns to the same outdoor world",
+          "passed": true
+        },
+        {
+          "name": "returning owner admitted without stealing lease",
+          "passed": true
+        },
+        {
+          "name": "owner initially joins as participant",
+          "passed": true
+        },
+        {
+          "name": "all three participants confirm live movement",
+          "passed": true
+        },
+        {
+          "name": "successor validates final committed checkpoint",
+          "passed": true
+        },
+        {
+          "name": "destination commits simulator handoff",
+          "passed": true
+        },
+        {
+          "name": "new epoch fences previous simulator",
+          "passed": true
+        },
+        {
+          "name": "live movement resumes after handoff",
+          "passed": true
+        },
+        {
+          "name": "provisional input accepted before forced simulator loss",
+          "passed": true
+        },
+        {
+          "name": "simulator reload fences old epoch",
+          "passed": true
+        },
+        {
+          "name": "participant reconnects after simulator reload",
+          "passed": true
+        },
+        {
+          "name": "crash recovers committed state and discards provisional suffix",
+          "passed": true
+        },
+        {
+          "name": "accepted provisional rollback is counted",
+          "passed": true
+        },
+        {
+          "name": "participant browser reload resumes persisted admission",
+          "passed": true
+        },
+        {
+          "name": "destination nexus reload resumes durable queues and checkpoint commits",
+          "passed": true
+        },
+        {
+          "name": "selected character atlas acquired from home asset endpoint",
+          "passed": true
+        },
+        {
+          "name": "no browser HTTP requests to another ship",
+          "passed": true
+        },
+        {
+          "name": "no browser runtime errors",
+          "passed": true
+        }
+      ],
+      "browserErrorCount": 0,
+      "liveOutcomeMs": {
+        "n": 200,
+        "min": 30.6,
+        "p50": 48.3,
+        "p95": 49,
+        "p99": 51.8,
+        "max": 64.2
+      },
+      "liveRejections": 0,
+      "twoParticipantConfirmationMs": {
+        "n": 200,
+        "min": 31,
+        "p50": 48.8,
+        "p95": 49.6,
+        "p99": 52.7,
+        "max": 67
+      },
+      "checkpointReceiptMs": {
+        "n": 10,
+        "min": 1619.1,
+        "p50": 1693.2,
+        "p95": 2077.3,
+        "p99": 2077.3,
+        "max": 2077.3
+      },
+      "unsavedTickHigh": 40,
+      "movementFailures": {},
+      "rtc": [
+        {
+          "ship": "~bud",
+          "state": "connected",
+          "setupMs": 4437.199999928474,
+          "buffered": 0,
+          "localCandidate": "host",
+          "remoteCandidate": "host"
+        }
+      ],
+      "threeParticipantConfirmationMs": {
+        "n": 20,
+        "min": 19.1,
+        "p50": 48.9,
+        "p95": 49.5,
+        "p99": 50.1,
+        "max": 50.1
+      },
+      "waitAfterTrialForFinalHomeReplicaMs": 2278.67,
+      "recoveryRollbacks": [
+        {
+          "fromEpoch": 7,
+          "toEpoch": 8,
+          "fromTick": 356,
+          "toTick": 355,
+          "inputs": 1
+        }
+      ],
+      "fullJourneyDiagnostics": {
+        "bud": {
+          "failures": {
+            "data-channel-error": 2
+          },
+          "rtc": {
+            "retiredConnections": 3,
+            "obsoleteSignals": 0
+          },
+          "queueHigh": 40
+        },
+        "zod": {
+          "failures": {},
+          "rtc": {
+            "retiredConnections": 0,
+            "obsoleteSignals": 0
+          },
+          "queueHigh": 0
+        },
+        "nec": {
+          "failures": {
+            "data-channel-error": 1
+          },
+          "rtc": {
+            "retiredConnections": 1,
+            "obsoleteSignals": 0
+          },
+          "queueHigh": 1
+        }
+      }
+    },
+    {
+      "evidenceSha256": "77b17bc8e0de0e89a4763680378ea49b078122faa540181ce54d22bae6f9283d",
+      "source": {
+        "appVersion": "0.6.17",
+        "sourceSha256": "b94494d9977a0758c66ffe0163f65413e967b40ba88f53734ae8235df9a02d65"
+      },
+      "startedUtc": "2026-11-14T20:34:25.981Z",
+      "finishedUtc": "2026-11-14T20:36:28.684Z",
+      "boundary": "three same-host fakes, Chromium browser contexts, actual Ames control/checkpoints and RTCDataChannels for live movement",
+      "passed": true,
+      "samples": 200,
+      "checkpointTicks": 40,
+      "checks": [
+        {
+          "name": "owner browser absent",
+          "passed": true
+        },
+        {
+          "name": "bud admitted to foreign world",
+          "passed": true
+        },
+        {
+          "name": "zod admitted to foreign world",
+          "passed": true
+        },
+        {
+          "name": "visitor receives simulator lease",
+          "passed": true
+        },
+        {
+          "name": "authenticated live data channel established",
+          "passed": true
+        },
+        {
+          "name": "live collision refused",
+          "passed": true
+        },
+        {
+          "name": "live movement preserves expected position",
+          "passed": true
+        },
+        {
+          "name": "Ames checkpoints and home replication progressed during live movement",
+          "passed": true
+        },
+        {
+          "name": "fortress grounds retain outdoor mode",
+          "passed": true
+        },
+        {
+          "name": "dungeon door changes to shared interior mode",
+          "passed": true
+        },
+        {
+          "name": "interior exploration returns to the same outdoor world",
+          "passed": true
+        },
+        {
+          "name": "returning owner admitted without stealing lease",
+          "passed": true
+        },
+        {
+          "name": "owner initially joins as participant",
+          "passed": true
+        },
+        {
+          "name": "all three participants confirm live movement",
+          "passed": true
+        },
+        {
+          "name": "successor validates final committed checkpoint",
+          "passed": true
+        },
+        {
+          "name": "destination commits simulator handoff",
+          "passed": true
+        },
+        {
+          "name": "new epoch fences previous simulator",
+          "passed": true
+        },
+        {
+          "name": "live movement resumes after handoff",
+          "passed": true
+        },
+        {
+          "name": "provisional input accepted before forced simulator loss",
+          "passed": true
+        },
+        {
+          "name": "simulator reload fences old epoch",
+          "passed": true
+        },
+        {
+          "name": "participant reconnects after simulator reload",
+          "passed": true
+        },
+        {
+          "name": "crash recovers committed state and discards provisional suffix",
+          "passed": true
+        },
+        {
+          "name": "accepted provisional rollback is counted",
+          "passed": true
+        },
+        {
+          "name": "participant browser reload resumes persisted admission",
+          "passed": true
+        },
+        {
+          "name": "destination nexus reload resumes durable queues and checkpoint commits",
+          "passed": true
+        },
+        {
+          "name": "selected character atlas acquired from home asset endpoint",
+          "passed": true
+        },
+        {
+          "name": "no browser HTTP requests to another ship",
+          "passed": true
+        },
+        {
+          "name": "no browser runtime errors",
+          "passed": true
+        }
+      ],
+      "browserErrorCount": 0,
+      "liveOutcomeMs": {
+        "n": 200,
+        "min": 35.2,
+        "p50": 48.3,
+        "p95": 48.8,
+        "p99": 49,
+        "max": 60.8
+      },
+      "liveRejections": 0,
+      "twoParticipantConfirmationMs": {
+        "n": 200,
+        "min": 35.8,
+        "p50": 48.7,
+        "p95": 49.2,
+        "p99": 49.8,
+        "max": 76.5
+      },
+      "checkpointReceiptMs": {
+        "n": 7,
+        "min": 1496.7,
+        "p50": 1658.6,
+        "p95": 1929.5,
+        "p99": 1929.5,
+        "max": 1929.5
+      },
+      "unsavedTickHigh": 59,
+      "movementFailures": {},
+      "rtc": [
+        {
+          "ship": "~bud",
+          "state": "connected",
+          "setupMs": 4371.799999952316,
+          "buffered": 0,
+          "localCandidate": "host",
+          "remoteCandidate": "host"
+        }
+      ],
+      "threeParticipantConfirmationMs": {
+        "n": 20,
+        "min": 28,
+        "p50": 48.9,
+        "p95": 49.4,
+        "p99": 49.6,
+        "max": 49.6
+      },
+      "waitAfterTrialForFinalHomeReplicaMs": 4157.59,
+      "recoveryRollbacks": [
+        {
+          "fromEpoch": 10,
+          "toEpoch": 11,
+          "fromTick": 604,
+          "toTick": 603,
+          "inputs": 1
+        }
+      ],
+      "fullJourneyDiagnostics": {
+        "bud": {
+          "failures": {
+            "data-channel-error": 3
+          },
+          "rtc": {
+            "retiredConnections": 3,
+            "obsoleteSignals": 0
+          },
+          "queueHigh": 59
+        },
+        "zod": {
+          "failures": {},
+          "rtc": {
+            "retiredConnections": 0,
+            "obsoleteSignals": 0
+          },
+          "queueHigh": 0
+        },
+        "nec": {
+          "failures": {
+            "data-channel-error": 1
+          },
+          "rtc": {
+            "retiredConnections": 1,
+            "obsoleteSignals": 0
+          },
+          "queueHigh": 1
+        }
+      }
+    },
+    {
+      "evidenceSha256": "2233eb250dd5756579bad6a3941dc4154dec2072a6cdb41b29203cb9c769da1e",
+      "source": {
+        "appVersion": "0.6.19",
+        "sourceSha256": "f78e2f60922c5b5774e48eef19303693c6e8b4e58752dcdc264e646a25c2d123"
+      },
+      "startedUtc": "2026-11-14T20:52:35.084Z",
+      "finishedUtc": "2026-11-14T20:54:32.141Z",
+      "boundary": "three same-host fakes, Chromium browser contexts, actual Ames control/checkpoints and RTCDataChannels for live movement",
+      "passed": true,
+      "samples": 40,
+      "checkpointTicks": 20,
+      "checks": [
+        {
+          "name": "owner browser absent",
+          "passed": true
+        },
+        {
+          "name": "bud admitted to foreign world",
+          "passed": true
+        },
+        {
+          "name": "zod admitted to foreign world",
+          "passed": true
+        },
+        {
+          "name": "visitor receives simulator lease",
+          "passed": true
+        },
+        {
+          "name": "authenticated live data channel established",
+          "passed": true
+        },
+        {
+          "name": "live collision refused",
+          "passed": true
+        },
+        {
+          "name": "live movement preserves expected position",
+          "passed": true
+        },
+        {
+          "name": "Ames checkpoints and home replication progressed during live movement",
+          "passed": true
+        },
+        {
+          "name": "fortress grounds retain outdoor mode",
+          "passed": true
+        },
+        {
+          "name": "dungeon door changes to shared interior mode",
+          "passed": true
+        },
+        {
+          "name": "interior exploration returns to the same outdoor world",
+          "passed": true
+        },
+        {
+          "name": "returning owner admitted without stealing lease",
+          "passed": true
+        },
+        {
+          "name": "owner initially joins as participant",
+          "passed": true
+        },
+        {
+          "name": "all three participants confirm live movement",
+          "passed": true
+        },
+        {
+          "name": "successor validates final committed checkpoint",
+          "passed": true
+        },
+        {
+          "name": "destination commits simulator handoff",
+          "passed": true
+        },
+        {
+          "name": "new epoch fences previous simulator",
+          "passed": true
+        },
+        {
+          "name": "live movement resumes after handoff",
+          "passed": true
+        },
+        {
+          "name": "forged checkpoint rejected without mutating durable health",
+          "passed": true
+        },
+        {
+          "name": "checkpoint rejection reconciles every participant through a new epoch",
+          "passed": true
+        },
+        {
+          "name": "provisional input accepted before forced simulator loss",
+          "passed": true
+        },
+        {
+          "name": "simulator reload fences old epoch",
+          "passed": true
+        },
+        {
+          "name": "participant reconnects after simulator reload",
+          "passed": true
+        },
+        {
+          "name": "crash recovers committed state and discards provisional suffix",
+          "passed": true
+        },
+        {
+          "name": "accepted provisional rollback is counted",
+          "passed": true
+        },
+        {
+          "name": "participant browser reload resumes persisted admission",
+          "passed": true
+        },
+        {
+          "name": "destination nexus reload resumes durable queues and checkpoint commits",
+          "passed": true
+        },
+        {
+          "name": "selected character atlas acquired from home asset endpoint",
+          "passed": true
+        },
+        {
+          "name": "no browser HTTP requests to another ship",
+          "passed": true
+        },
+        {
+          "name": "no browser runtime errors",
+          "passed": true
+        }
+      ],
+      "browserErrorCount": 0,
+      "liveOutcomeMs": {
+        "n": 40,
+        "min": 44.4,
+        "p50": 48.5,
+        "p95": 49.1,
+        "p99": 50.8,
+        "max": 50.8
+      },
+      "liveRejections": 0,
+      "twoParticipantConfirmationMs": {
+        "n": 40,
+        "min": 44.7,
+        "p50": 48.9,
+        "p95": 49.6,
+        "p99": 53.3,
+        "max": 53.3
+      },
+      "checkpointReceiptMs": {
+        "n": 3,
+        "min": 1810.1,
+        "p50": 2033.5,
+        "p95": 4400.6,
+        "p99": 4400.6,
+        "max": 4400.6
+      },
+      "unsavedTickHigh": 39,
+      "movementFailures": {},
+      "rtc": [
+        {
+          "ship": "~bud",
+          "state": "connected",
+          "setupMs": 9220.100000023842,
+          "buffered": 0,
+          "localCandidate": "host",
+          "remoteCandidate": "host"
+        }
+      ],
+      "threeParticipantConfirmationMs": {
+        "n": 20,
+        "min": 39.7,
+        "p50": 49.1,
+        "p95": 49.6,
+        "p99": 49.6,
+        "max": 49.6
+      },
+      "waitAfterTrialForFinalHomeReplicaMs": 1601.6,
+      "finalInputToHomeReplicaObservedMs": 1708,
+      "recoveryRollbacks": [
+        {
+          "fromEpoch": 20,
+          "toEpoch": 21,
+          "fromTick": 784,
+          "toTick": 783,
+          "inputs": 1
+        },
+        {
+          "fromEpoch": 21,
+          "toEpoch": 22,
+          "fromTick": 785,
+          "toTick": 784,
+          "inputs": 1
+        }
+      ],
+      "fullJourneyDiagnostics": {
+        "bud": {
+          "failures": {
+            "data-channel-error": 4
+          },
+          "rtc": {
+            "retiredConnections": 4,
+            "obsoleteSignals": 0
+          },
+          "queueHigh": 39
+        },
+        "zod": {
+          "failures": {},
+          "rtc": {
+            "retiredConnections": 0,
+            "obsoleteSignals": 0
+          },
+          "queueHigh": 0
+        },
+        "nec": {
+          "failures": {
+            "data-channel-error": 1
+          },
+          "rtc": {
+            "retiredConnections": 1,
+            "obsoleteSignals": 0
+          },
+          "queueHigh": 1
+        }
+      }
+    }
+  ]
+}

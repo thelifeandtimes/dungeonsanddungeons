@@ -17,7 +17,8 @@ Source layout:
 - `code/`: Grubbery app desk, nexus, marks, and pure Hoon rules
 - `tests/`: rule, lifecycle, protocol and two-ship tests
 - `clients/web/`: minimal Urbit exploration reference client
-- `clients/game/`: local gameplay client, selected art and future multiplayer adapter
+- `clients/game/`: local gameplay prototype and selected art
+- `clients/network/`: compact shared exploration client and browser simulator
 - `clients/android/`: Stuart's client
 - `clients/ios/`: Dustin's client
 - `protocol/`: versioned schemas, examples and conformance fixtures
@@ -38,7 +39,9 @@ CI checks client contracts and reproducible generated assets. The pinned fake
 network must additionally pass `dev/check.py` (actual Hoon compile/assertions),
 `dev/smoke.py` (actual peer transport/lifecycle), and the optional Chromium UI
 battery. See [exact commands](docs/exploration-setup.md). CI does not claim to run
-Urbit. Physical Android/iOS verification remains a later release gate.
+Urbit. The hybrid slice additionally requires the actual Hoon fixtures, three-ship
+RTC browser battery and selected-runtime restart probe in the
+[hybrid guide](docs/hybrid-exploration.md). Physical Android/iOS verification remains a later release gate.
 
 ## Iterating on a Grubbery app
 

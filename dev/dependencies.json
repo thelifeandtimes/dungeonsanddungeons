@@ -27,5 +27,19 @@
     "python": ">=3.11",
     "browserTest": "Chromium with DevTools protocol (optional)"
   },
-  "qualification": "Local disposable fakes only. See experiments/local-2026-11-14; bundled shell tools have four recorded build failures. This is not a blanket production endorsement."
+  "qualification": "Local disposable fakes only. See experiments/local-2026-11-14; bundled shell tools have four recorded build failures. This is not a blanket production endorsement.",
+  "hybrid": {
+    "wireProtocol": 1,
+    "savedStateSchema": 2,
+    "rules": 1,
+    "map": 1,
+    "liveTransport": "Browser RTCDataChannel; no native RTC library",
+    "browserQualification": {
+      "chromium": "155.0.8059.84",
+      "playwright": "1.62.1"
+    },
+    "selectedAtlasBuilder": "Pillow 13.0.0",
+    "qualificationReport": "experiments/hybrid-2026-11-14/README.md",
+    "qualifiedAppVersion": "0.6.19"
+  }
 }

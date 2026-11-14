@@ -3,7 +3,10 @@
 This client and its selected assets were integrated from feature/client-ux at
 43d6c3e. It coexists with clients/web/ and the protocol-1 Hoon exploration nexus;
 its local adapter is not connected to those ships. Prototype balance and local
-save schema are not a production wire protocol.
+save schema are not a production wire protocol. The separate
+[hybrid exploration mode](../../docs/hybrid-exploration.md) now uses selected art
+and the sprite contract with an actual Grubbery/WebRTC adapter. Its compact
+movement scene does not expose this local prototype's inventory or hidden state.
 
 ## What the client already supplies
 
@@ -21,7 +24,7 @@ save schema are not a production wire protocol.
 - Shared puzzle inputs/validators, map modes, physical door links, monster budgets,
   character imports, equipment/appearance separation and semantic art metadata.
 
-## Integration boundaries (implementation remains future work)
+## Integration boundaries beyond the exploration slice
 
 1. **Freeze portable fixtures, not browser internals.** Translate accepted and
    rejected scenarios in `engine.test.mjs` and `adapter.test.mjs` into the shared
