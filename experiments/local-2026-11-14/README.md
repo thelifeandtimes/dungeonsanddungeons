@@ -17,6 +17,16 @@ and rules are unchanged.
 These trials are shorter than the proposed 1,000-command qualification, which
 remains unfinished. No missing samples are presented as measurements.
 
+**Cache-reset erratum (performance experiment 02):** the old reset driver used
+the file-deletion action for the cache directory. It reset counters but retained
+blobs. `app-cache-empty-probe.jsonl` therefore does **not** establish an empty home
+cache or a cold remote read. The raw observations are retained. The corrected
+driver deletes the directory and verifies its contents; the new
+[transport-proof summary](../performance-2026-11-14/README.md#asset-recovery-and-measurement-corrections)
+checks a real app-cache miss separately from native Eyre delivery. Earlier first
+transfers with successful remote-scry traces are separate evidence and are not
+invalidated by this reset bug.
+
 ## Measured cadence and loading
 
 | Trial | n | p50 ms | p95 ms | p99 ms | max ms | failures / rejections / corrections | queue max |

@@ -1,1 +1,1 @@
-{"/public":{"poke":["/main.sig"],"peek":["/protocol.json"]}}
+{"/public":{"poke":["/main.sig","/state.noun"],"peek":["/protocol.json"]}}

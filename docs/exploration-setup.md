@@ -62,15 +62,29 @@ python3 dev/publish.py --config "$DND_CONFIG" --ship nec --reader zod
 python3 dev/publish.py --config "$DND_CONFIG" --ship bud --reader zod
 ```
 
-`--approve` grants this experiment's declared local capabilities and shares only
-`/main.sig` (poke) and `/protocol.json` (peek) through the `dungeons` alias. Use it
-only on the disposable test ships. The pinned shell requires a registry refresh
+`--approve` grants this experiment's declared local capabilities and the public
+paths enumerated in `code/nex/dungeons/groups.json`: game inbox pokes and
+protocol metadata reads. Sprite source/cache bodies and saved game state remain
+private. Use it only on the disposable test ships. The pinned shell requires a registry refresh
 **after** permission approval; the helper performs it, then reloads the instance.
 It discovers the installed instance through the actual tree, instead of assuming
 an old `shell.shell` path. The source code tree is `/dnd-dev/code`; do not reuse
 that source name for unrelated work. Updates upload changed text, set the version
 last, and inspect every game Hoon build plus instance/process errors. The
 framework's unrelated tools are not silently treated as successful builds.
+
+The dedicated source tree must match the selected snapshot. Deployment refuses
+unexpected extra files; `--prune` explicitly removes stale files within
+`/dnd-dev/code` before writing the new version. Use this option when removing retired diagnostic source, so an installed app
+cannot silently retain a discarded library.
+It does not touch application session data or another desk's source.
+
+Deployment also verifies the local `dungeons` discovery binding. The performance
+run found one missing local entry even while remote discovery probes succeeded.
+With `--approve`, the helper repairs an absent entry through the supported
+`link-set` configuration action only if the sole advertised claimant is this
+instance. It refuses to replace an existing binding to another instance. This
+is setup qualification, not a change to the framework's discovery implementation.
 
 The publisher uploads binary PNGs to local data grubs, then requests `grow`.
 Only a second ship's `keen` read and exact-byte comparison establish publication.
@@ -113,8 +127,10 @@ sample is permitted but must not be called a 1,000-command qualification.
 Each JSONL file records metadata, every attempted command (including failures),
 host queue timing and a summary. It stops on an unresolved command rather than
 advancing the ID and hiding the timeout. Reconcile `/state` before retrying.
-Use a fresh home/publisher pair for a truly cold remote-scry cache: evicting the
-app cache alone does **not** clear Vere/Ames namespace caches. `--asset` starts
+A fresh home/publisher pair is a useful separate condition, but does not prove
+every runtime cache is empty. Use unique namespace paths and unique bytes for a
+first-read experiment; evicting the app cache alone does **not** clear Vere/Ames
+namespace caches. `--asset` starts
 one concurrent transfer; record which cache layers were already warm.
 
 The HTTP driver measures through the home ship to the actual destination and
@@ -169,3 +185,45 @@ python3 dev/loading-report.py experiments/local-2026-11-14
 
 `loading-report.py` reads the named smoke observations and resource JSONL in that
 evidence directory. It does not synthesize absent samples for a new experiment.
+
+## Retained correctness checks
+
+The performance loop is closed; see the [benchmark archive](../experiments/performance-2026-11-14/README.md).
+Cleanup app 0.5.48 retains the movement-qualified 0.5.44 implementation and removes
+synthetic performance/fresh-scry endpoints. No new latency claim is attached to
+this cleanup version. Use the source tree matching the deployed version.
+
+```sh
+export DND_CODE=/absolute/path/to/dungeonsanddungeons/code
+python3 dev/smoke.py --config "$DND_CONFIG" --home bud --host nec --state-migration --output /absolute/private/results/smoke.json
+python3 dev/inbox-proof.py --config "$DND_CONFIG" --code "$DND_CODE" --home bud --host nec --idle-lab --output /absolute/private/results/inbox.json
+python3 dev/transport-proof.py --config "$DND_CONFIG" --home bud --host nec --idle-lab --output /absolute/private/results/transport.json
+python3 dev/cache-integrity.py --config "$DND_CONFIG" --home bud --host nec --second zod --idle-lab --output /absolute/private/results/cache.json
+python3 dev/eyre-cache.py --config "$DND_CONFIG" --home bud --host nec --pack tiny --output /absolute/private/results/eyre.json
+python3 dev/verify-app.py --config "$DND_CONFIG" --code "$DND_CODE" --ships zod nec bud --output /absolute/private/results/source.json
+```
+
+The cache checks deliberately alter only the selected disposable home cache;
+run them in an idle lab. Remote-byte proof, exact source verification and native
+Eyre delivery test different boundaries. The optional restart probe requires an
+explicit private lifecycle adapter; never substitute arbitrary process kills.
+
+## Local game client
+
+The imported client and selected art are in [clients/game](../clients/game/README.md).
+Open its generated index.html directly, or rebuild with `npm run build:game`.
+`npm test` runs both clients' contracts and terrain tests. The local game's
+multiplayer adapter remains a stub; the Urbit exploration UI is still the separate
+`/apps/dungeons/` reference client. Importing the art does not publish it over
+remote scry or wire the local simulation into the nexus.
+
+Cleanup validation on November 14, 2026: app 0.5.48 compiled on all three fakes
+and passed 37 real-ship smoke assertions, 11 inbox permission checks, 8 transport
+checks (including removal/restoration of the publisher HTTP source fixture),
+34 cache integrity checks and 37 authenticated Eyre-cache checks. Exact source
+verification passed 24 checks per ship; all 1,441 pinned framework files matched
+and the separate diagnostic Gall agent/source was retired. All queues were idle
+with no pending commands, crashed fibers or skipped messages. The integrated
+local client passed 42 combined unit tests and 25 browser checks; art and HTML
+regenerated without changes. These are local correctness checks, not a new
+latency trial or independent Sourceport-device verification.

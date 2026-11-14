@@ -16,7 +16,8 @@ Source layout:
 
 - `code/`: Grubbery app desk, nexus, marks, and pure Hoon rules
 - `tests/`: rule, lifecycle, protocol and two-ship tests
-- `clients/web/`: shared reference client
+- `clients/web/`: minimal Urbit exploration reference client
+- `clients/game/`: local gameplay client, selected art and future multiplayer adapter
 - `clients/android/`: Stuart's client
 - `clients/ios/`: Dustin's client
 - `protocol/`: versioned schemas, examples and conformance fixtures
@@ -30,7 +31,9 @@ pier. Record runtime, pill and desk revisions so environments can be recreated.
 Start with the [tmux fakeship guide](README.md#local-fakeships-in-tmux) and
 [network experiment plan](docs/network-experiments.md). Keep personal runner
 tooling and deployment configuration outside this repository.
-Run `npm test`, `python3 dev/build.py`, and `python3 -m py_compile dev/*.py`.
+Run `npm test`, `python3 dev/build.py`, `npm run build:game`, and
+`python3 -m py_compile dev/*.py`. The default tests include both clients and
+the terrain streamer; the local client tests do not establish Urbit transport.
 CI checks client contracts and reproducible generated assets. The pinned fake
 network must additionally pass `dev/check.py` (actual Hoon compile/assertions),
 `dev/smoke.py` (actual peer transport/lifecycle), and the optional Chromium UI

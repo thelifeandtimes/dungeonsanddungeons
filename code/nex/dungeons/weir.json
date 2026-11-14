@@ -9,6 +9,10 @@
       "why": "Serve authenticated exploration UI"
     },
     {
+      "road": "/sys/gall/",
+      "why": "Ask local Hood to cache validated immutable responses in Eyre for authenticated browser delivery"
+    },
+    {
       "road": "/sys/behn/",
       "why": "Bound peer requests and retry pending commands"
     },

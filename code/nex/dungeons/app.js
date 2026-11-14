@@ -3,12 +3,14 @@ const $=id=>document.getElementById(id), canvas=$('world'),ctx=canvas.getContext
 let snapshot=null,home='',host='',pending=null,queued=null,manifest=null,atlas=null,scenePack='',online=true;
 const telemetry={commands:0,corrections:0,deviceHits:0,downloaded:0,failures:0,lastMs:0,firstShellMs:performance.now(),firstArtMs:null,firstActionableMs:null,longTasks:0,maxLongTaskMs:0,maxFeedbackFrameMs:0};
 if(globalThis.PerformanceObserver?.supportedEntryTypes.includes('longtask')){new PerformanceObserver(list=>{for(const e of list.getEntries()){telemetry.longTasks++;telemetry.maxLongTaskMs=Math.max(telemetry.maxLongTaskMs,e.duration);}}).observe({entryTypes:['longtask']});}
+const prefetchEnabled=new URLSearchParams(location.search).get('prefetch')!=='off';
+const prefetched=new Set();
 let cache=null;try{cache=await caches.open('dnd-atlas-v1');}catch{}
 const saveKey=()=>`dnd-pending-v1:${home}`;
 function status(message){$('status').textContent=message;}
 function log(message){const p=document.createElement('div');p.textContent=message;$('log').prepend(p);while($('log').children.length>8)$('log').lastChild.remove();}
 async function api(path,body,signal){const r=await fetch('/apps/dungeons'+path,{method:body===undefined?'GET':'POST',body:body===undefined?undefined:JSON.stringify(body),headers:{'Content-Type':'application/json'},signal});if(!r.ok)throw Error(`HTTP ${r.status}: ${await r.text()}`);return r;}
-function reconcile(s){host=s.host;snapshot=s.result;online=true;telemetry.firstActionableMs??=performance.now();$('net').textContent=`Home ${home} → ${host} · ${s.pending?'pending':'connected'}`;$('state').textContent=JSON.stringify(s,null,2);draw();if(manifest&&snapshot?.active)loadScene();}
+function reconcile(s){host=s.host;snapshot=s.result;online=true;if(snapshot?.active)telemetry.firstActionableMs??=performance.now();$('net').textContent=`Home ${home} → ${host} · ${s.pending?'pending':'connected'}`;$('state').textContent=JSON.stringify(s,null,2);draw();if(manifest&&snapshot?.active)loadScene();else loader.cancelExcept(new Set());}
 const loader=new AssetQueue(async(key,signal)=>{
   const [publisher,pack]=key.split('|'),spec=manifest.packs[pack];
   const cacheKey=new URL(`/apps/dungeons/device-cache/${spec.sha256}`,location.origin).href;
@@ -18,7 +20,7 @@ const loader=new AssetQueue(async(key,signal)=>{
   signal.addEventListener('abort',canceled,{once:true});
   try{
     if(signal.aborted)throw new DOMException('Canceled','AbortError');
-    const r=await api(`/asset/${publisher}/${pack}`,undefined,signal);
+    const r=await api(`/asset/${publisher}/${pack}/${spec.sha256}`,undefined,signal);
     const b=await validateBytes(await r.arrayBuffer(),spec,manifest);
     if(signal.aborted)throw new DOMException('Canceled','AbortError');
     const bitmap=await createImageBitmap(new Blob([b],{type:'image/png'}));
@@ -28,12 +30,21 @@ const loader=new AssetQueue(async(key,signal)=>{
     return b;
   }finally{signal.removeEventListener('abort',canceled);}
 });
+function prefetch(pack,priority=1){
+  if(!prefetchEnabled||!manifest||!host)return;
+  const key=`${host}|${pack}`;
+  if(prefetched.has(key))return;
+  // A failed/canceled read is eligible again; queue and byte bounds still apply.
+  if(prefetched.size>=32)prefetched.delete(prefetched.values().next().value);
+  prefetched.add(key);
+  loader.request(key,manifest.packs[pack].bytes,priority).catch(()=>prefetched.delete(key));
+}
 async function loadScene(){
   const pack=snapshot.zone==='outdoor'?'tiny':'64k',key=`${host}|${pack}`;
   if(scenePack!==key){scenePack=key;atlas?.close();atlas=null;loader.cancelExcept(new Set([key]));$('loading').textContent='Placeholders · fetching visible terrain first…';
     loader.request(key,manifest.packs[pack].bytes,0).then(async b=>{if(scenePack!==key)return;const decoded=await createImageBitmap(new Blob([b],{type:'image/png'}));if(scenePack!==key){decoded.close();return;}atlas?.close();atlas=decoded;telemetry.firstArtMs??=performance.now();$('loading').textContent=`${pack} atlas verified · ${telemetry.deviceHits} device cache hits`;draw();}).catch(e=>{if(scenePack===key&&e.name!=='AbortError'){telemetry.failures++;$('loading').textContent=`Placeholders · ${e.message}`;}});
   }
-  if(snapshot.zone==='outdoor'&&snapshot.y<=4&&snapshot.x>=4)loader.request(`${host}|64k`,manifest.packs['64k'].bytes,1).catch(()=>{});
+  if(snapshot.zone==='outdoor')prefetch('64k');
 }
 function sprite(id,px,py,width,anchored=false){
   const spec=manifest?.sprites[id];if(!atlas||!spec)return;
@@ -77,13 +88,13 @@ async function reconnect(){
     if(saved){pending=null;await deliver(saved);}else{pending=null;if(snapshot?.active){await act('sync');}else{status('No active visit.');draw();}}
   }catch(e){status(`Reconnect failed: ${e.message}`);}
 }
-$('visit').onclick=async()=>{if(pending||snapshot?.active){status('Resolve the current command and return home first.');return;}host=$('host').value.trim();await act('sync');if(!pending)await act('admit');};
+$('visit').onclick=async()=>{if(pending||snapshot?.active){status('Resolve the current command and return home first.');return;}host=$('host').value.trim();await act('sync');if(!pending){prefetch('tiny',0);await act('admit');}};
 for(const b of document.querySelectorAll('[data-dir]'))b.onclick=()=>act('move',b.dataset.dir);
 $('interact').onclick=()=>act('enter');$('exit').onclick=()=>act('exit');$('return').onclick=()=>act('return');$('reconnect').onclick=reconnect;
 window.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))return;const dir={ArrowUp:'north',ArrowDown:'south',ArrowLeft:'west',ArrowRight:'east',w:'north',s:'south',a:'west',d:'east'}[e.key];if(dir){e.preventDefault();act('move',dir);}else if(e.key==='Enter')act(snapshot?.zone==='outdoor'?'enter':'exit');});
 $('load').onclick=()=>{if(!manifest||!host)return;for(const p of ['256k','1m'])loader.request(`${host}|${p}`,manifest.packs[p].bytes,2).then(()=>$('loading').textContent=`${p} optional pack verified`).catch(e=>$('loading').textContent=e.message);};
 $('cancel').onclick=()=>loader.cancelExcept(new Set([scenePack]));
-$('cold').onclick=async()=>{if(cache)for(const key of await cache.keys())await cache.delete(key);scenePack='';status('Device cache cleared. Ship cache remains warm.');if(snapshot?.active)loadScene();};
+$('cold').onclick=async()=>{if(cache)for(const key of await cache.keys())await cache.delete(key);scenePack='';prefetched.clear();status('Device cache cleared. Ship cache remains warm.');if(snapshot?.active)loadScene();};
 window.addEventListener('online',reconnect);window.addEventListener('offline',()=>{online=false;$('net').textContent='Browser offline';});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reconnect();});
 try{home=(await(await fetch('/~/host')).text()).trim();if(home==='~nec')$('host').value='~zod';manifest=await(await api('/manifest')).json();await reconnect();}catch(e){status(`Initialization: ${e.message}. Log into this ship and reload.`);}draw();
 setInterval(async()=>{try{const m=await(await api('/assets')).json();$('metrics').textContent=JSON.stringify({...telemetry,clientQueue:loader.tasks.size,clientActive:loader.active,clientMaxActive:loader.high,clientCanceled:loader.canceled,ship:m},null,2);}catch{}},5000);

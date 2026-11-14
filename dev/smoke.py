@@ -6,7 +6,7 @@ from deploy import find_instance
 from driver import Player
 
 
-def smoke(config,home,host,output):
+def smoke(config,home,host,output,state_migration=False,cadence_math=False,timing_observer=False):
     s,cfg=selected(config,home);peer,_=selected(config,host);p=Player(s,host)
     checks=[]
     def check(name,condition,detail=None):
@@ -16,6 +16,9 @@ def smoke(config,home,host,output):
         pathlib.Path(output).write_text(json.dumps(checks,indent=2)+'\n')
         assert condition,name
     check('pure Hoon rules on home and host',s.json('/apps/dungeons/test')==18 and peer.json('/apps/dungeons/test')==18)
+    if state_migration:check('state migration: fresh, legacy pending, reload',s.json('/apps/dungeons/test-state')==5 and peer.json('/apps/dungeons/test-state')==5)
+    if cadence_math:check('strict absolute cadence deadlines, including submillisecond arrivals',s.json('/apps/dungeons/test-cadence')==48 and peer.json('/apps/dungeons/test-cadence')==48)
+    if timing_observer:check('optional timing preserves old pending state and never reports invalid spans as zero RTT',s.json('/apps/dungeons/test-observer')==3 and peer.json('/apps/dungeons/test-observer')==3)
     peer.json('/apps/dungeons/cadence',{'windowMs':0})
     anon=Ship(cfg['url'],'/nonexistent-dnd-cookie-file')
     check('unauthenticated state forbidden',anon.request('/apps/dungeons/state')[0] in (401,403,307))
@@ -94,4 +97,4 @@ def smoke(config,home,host,output):
     return checks
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--config',required=True);p.add_argument('--home',required=True);p.add_argument('--host',required=True);p.add_argument('--output',required=True);a=p.parse_args();smoke(a.config,a.home,a.host,a.output)
+    p=argparse.ArgumentParser();p.add_argument('--config',required=True);p.add_argument('--home',required=True);p.add_argument('--host',required=True);p.add_argument('--output',required=True);p.add_argument('--state-migration',action='store_true');p.add_argument('--cadence-math',action='store_true');p.add_argument('--timing-observer',action='store_true');a=p.parse_args();smoke(a.config,a.home,a.host,a.output,a.state_migration,a.cadence_math,a.timing_observer)

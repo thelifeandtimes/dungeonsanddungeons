@@ -7,9 +7,15 @@ backpacks and raid one another. Trading grants no protection: carried possession
 can be lost on death. Displayed items can be stolen; only the core vault protects
 stored items. World owners can ban visitors and items from unwanted creators.
 
-**Status:** experimental foreign-world exploration nexus and reference web client.
+**Status:** a local gameplay client with selected art, alongside an experimental
+foreign-world exploration nexus and reference web client. Open
+[The Hearth](clients/game/index.html) directly in a browser; its
+[guide](clients/game/README.md) explains the local simulation and asset pipeline.
+Its multiplayer adapter is a stub and is not connected to the Urbit nexus yet.
+
 Admission, movement, keep/dungeon transitions, remote-scry sprites and reconnects
 run on disposable local fakes. The complete game remains in architecture discussion.
+The stopped optimization loop is summarized in [the benchmark archive](experiments/performance-2026-11-14/README.md).
 See [setup and tests](docs/exploration-setup.md), [protocol 1](protocol/README.md),
 and [measured evidence and limitations](experiments/local-2026-11-14/README.md).
 

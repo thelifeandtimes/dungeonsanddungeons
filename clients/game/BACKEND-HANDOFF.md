@@ -1,10 +1,9 @@
 # Backend handoff after the complete local client
 
-This client is deliberately isolated from the ongoing network/performance work.
-It does not alter `clients/web/`, protocol 1, Hoon rules, running piers, or the
-performance branch. The existing architecture documents remain proposals where
-marked. Prototype balance and local save schema are not a new production wire
-protocol.
+This client and its selected assets were integrated from feature/client-ux at
+43d6c3e. It coexists with clients/web/ and the protocol-1 Hoon exploration nexus;
+its local adapter is not connected to those ships. Prototype balance and local
+save schema are not a production wire protocol.
 
 ## What the client already supplies
 
@@ -22,7 +21,7 @@ protocol.
 - Shared puzzle inputs/validators, map modes, physical door links, monster budgets,
   character imports, equipment/appearance separation and semantic art metadata.
 
-## Replace the local host adapter in this order
+## Integration boundaries (implementation remains future work)
 
 1. **Freeze portable fixtures, not browser internals.** Translate accepted and
    rejected scenarios in `engine.test.mjs` and `adapter.test.mjs` into the shared
@@ -32,10 +31,11 @@ protocol.
 2. **Session and command writer.** Resolve the installed Grubbery nexus through
    the player's own ship. Authenticate identity, admit one active expedition,
    reserve the departure loadout, pin layout/policy/asset revisions, and serialize
-   typed intents. Return correlated authoritative outcomes. Keep durable phase
-   records before yielding on peer I/O.
-3. **Home/host delegation.** Implement authoritative movement, encounter AI,
-   production and puzzle clocks at the admitted host. Keep the home vault private.
+   durable decisions. Live inputs go to the destination-leased simulator; correlate
+   live outcomes separately from checkpoint commits. Keep durable phase records
+   before yielding on peer I/O.
+3. **Home/host delegation.** Keep one live simulator per admitted encounter and
+   validate its checkpoint history at the destination nexus. Keep the home vault private.
    Revalidate policy and bounded provenance on admission and relevant mutations.
    A returned cargo ledger, not the departure snapshot, determines survival.
 4. **Ownership and transfers.** Implement durable offer revisions, reservations,
@@ -58,27 +58,28 @@ protocol.
    clients, policy races, incomplete downloads and old/new framework combinations.
    Final schema migrations and durable receipt retention belong to this pass.
 
-## Use the existing performance improvement loop
+## Next networking boundary
 
-Use the checked-in performance experiment/report workflow and the active
-performance-testing branch as the source of truth for harness configuration.
-Do not copy observed browser timings into Hoon tick or batching decisions.
+The prior optimization loop is stopped. Keep its
+[benchmark summary](../../experiments/performance-2026-11-14/README.md) as historical
+evidence, not an active harness or a timing guarantee for this client.
 
-For each backend slice:
+The approved next design separates live host simulation from destination Grubbery
+validation and checkpoint commits. A fourth flow sends incremental committed
+expedition state over Ames from the destination nexus to each player's home nexus.
+The destination grants one simulator lease/epoch per encounter; the owner can be
+offline as a player while their ship remains the durable authority. Client-hosted
+handoff requires a validated checkpoint, an explicit final tick and epoch fencing.
+A raider simulator's access to hidden state and ordering power remains a trust
+tradeoff, not something authentication or replay automatically solves.
 
-1. Capture the relevant branch/framework/runtime/desk/protocol revisions and a
-   baseline with the existing harness.
-2. Implement one authority or transport boundary; preserve the same behavior
-   fixtures and input sequence.
-3. Run correctness and recovery fixtures before throughput experiments. A faster
-   path that duplicates items, drops durable decisions or leaks vault data fails.
-4. Measure p50/p95/p99 accepted-outcome latency separately from HTTP acknowledgement;
-   command queue depth, writer occupancy, event backlog, snapshot frequency, cache
-   hit/miss and remote-scry bytes; cancellation and reconnect behavior under load.
-5. Apply one measured improvement, rerun the comparable workload, record regressions
-   and keep the result only when the correctness gates and evidence support it.
-6. Exercise the same client journeys against the backend adapter. Keep the local
-   adapter available for fast development and deterministic regression fixtures.
+Use the pure local rules, explicit clock/RNG, intent adapter and existing fixtures
+as the starting point. Preserve local mode for deterministic regression tests.
+Implement and measure one boundary at a time: live movement, bounded checkpoints,
+home replication, then simulator handoff/recovery. Test correctness before latency;
+report live acceptance, durable commit and home application separately. See the
+[next experiment plan](../../docs/performance-experiments.md). None of these network
+or simulator-leasing mechanisms are implemented by this integration.
 
 Client-only rendering measurements are separate: the browser battery exercises
 24 distant positions, checks bounded GPU resources, and verifies responsive

@@ -3,10 +3,11 @@
 This remains the broader proposed test plan. The first local-fake implementation
 and its raw measurements are recorded in [experiment 01](../experiments/local-2026-11-14/README.md).
 Unmeasured items below are requirements for later experiments, not delivered features.
-The next [12-hour performance plan](performance-experiments.md) targets 50–100 ms
-state propagation and remote-scry-only ship-to-ship file acquisition, with
-browser-to-home HTTP allowed and Eyre response caching excluded. It is a proposed
-run, not a claim that those targets have been met.
+The prior performance loop is stopped; its [retained findings](../experiments/performance-2026-11-14/README.md)
+record the measured gains and unmet target. The [next experiment boundary](performance-experiments.md)
+separates live simulation, durable checkpoints and incremental home replication.
+Browser-to-home HTTP and authenticated Eyre caching remain allowed; cross-ship
+file bytes still require remote scry. The hybrid design is not implemented yet.
 The goal is to choose a game loop from measured Urbit/Grubbery behavior, including
 cold asset loads, rather than infer real-time suitability from local fake ships.
 
