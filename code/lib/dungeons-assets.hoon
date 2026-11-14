@@ -18,7 +18,7 @@
   ^-  (unit spec:packs)
   =/  normal  (lookup:packs pack)
   ?^  normal  normal
-  ?.  (~(has in (sy ~['missing' 'wrong-mark' 'wrong-digest' 'malformed' 'oversized'])) pack)  ~
+  ?.  (~(has in (sy ~['missing' 'wrong-mark' 'wrong-digest' 'malformed' 'oversized' 'extra-bytes'])) pack)  ~
   =/  tiny  (need (lookup:packs 'tiny'))
   `tiny(path /g/x/1/grubbery//1/dungeons/test/[pack])
 ++  status
@@ -102,6 +102,7 @@
     ?&  =(/image/png p.u.body)
         =(size.expected p.q.u.body)
         (lte p.q.u.body 1.048.576)
+        (lte (met 3 q.q.u.body) p.q.u.body)
         =(digest.expected (shay p.q.u.body q.q.u.body))
     ==
   =/  outcome=@t  ?:(valid 'ready' ?~(answer 'canceled-or-timeout' 'invalid-payload'))
@@ -137,6 +138,7 @@
     ;<  ~  bind:m  (grow:io /dungeons/test/wrong-mark [%noun data])
     ;<  ~  bind:m  (grow:io /dungeons/test/malformed [%mime 42])
     ;<  ~  bind:m  (grow:io /dungeons/test/wrong-digest [%mime [/image/png p.q.data 123]])
+    ;<  ~  bind:m  (grow:io /dungeons/test/extra-bytes [%mime [/image/png p.q.data (add q.q.data (bex (mul 8 p.q.data)))]])
     (grow:io /dungeons/test/oversized [%mime [/image/png 1.048.577 0]])
   $(todo t.todo)
 ++  metrics

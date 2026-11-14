@@ -78,8 +78,11 @@ def run(a):
             begin=time.perf_counter()
             row=dict(kind='command',index=i,elapsedMs=(begin-started)*1000)
             try:
+                previous=player.state['result']
                 state,ms,cmd=player.intent('move','east' if i%2==0 else 'west')
-                r=state['result'];row.update(latencyMs=ms,command=cmd,accepted=r['accepted'],reason=r['reason'],revision=r['revision'],x=r['x'],y=r['y'],transportAck=state['transportAck'],timing=state['timing'])
+                r=state['result'];row.update(latencyMs=ms,command=cmd,accepted=r['accepted'],reason=r['reason'],revision=r['revision'],x=r['x'],y=r['y'],transportAck=state['transportAck'],timing=state['timing'],predictionCorrection=(r['x']!=2-i%2 or r['y']!=1))
+                if r['accepted'] and (r['seq']!=cmd['seq'] or r['revision']!=previous['revision']+1):
+                    raise RuntimeError('Accepted receipt did not advance exactly this command once')
             except Exception as e:
                 row.update(latencyMs=(time.perf_counter()-begin)*1000,error=str(e))
                 # An unresolved intent must be reconciled, never replaced by a new id.
@@ -92,7 +95,7 @@ def run(a):
     pool.shutdown()
     if not any(r.get('error') for r in rows):player.intent('return')
     print(json.dumps(summarize(rows),indent=2))
-    if len(rows)!=a.count or any(r.get('error') for r in rows):raise SystemExit('trial failed; retained all attempts')
+    if len(rows)!=a.count or any(r.get('error') or not r.get('accepted') or r.get('predictionCorrection') for r in rows):raise SystemExit('trial failed; retained all attempts')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--config',required=True);p.add_argument('--home',required=True);p.add_argument('--host',required=True);p.add_argument('--count',type=int,default=1000);p.add_argument('--warmup',type=int,default=20);p.add_argument('--window',type=int,choices=[0,250,500,1000,2000],default=0);p.add_argument('--asset',choices=['tiny','64k','256k','1m']);p.add_argument('--output',required=True)

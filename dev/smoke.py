@@ -78,7 +78,7 @@ def smoke(config,home,host,output):
         check('remote sprite '+pack,status==200 and data==pathlib.Path('assets/'+pack+'.png').read_bytes(),{'status':status,'bytes':len(data),'ms':(time.perf_counter()-start)*1000,'sha256':hashlib.sha256(data).hexdigest()})
     before=s.json('/apps/dungeons/assets');s.request('/apps/dungeons/asset/~'+host+'/tiny');after=s.json('/apps/dungeons/assets')
     check('warm ship cache avoids new remote read',before['remoteReads']==after['remoteReads'] and after['cacheHits']>before['cacheHits'])
-    for pack in ('wrong-mark','malformed','wrong-digest','oversized'):
+    for pack in ('wrong-mark','malformed','wrong-digest','oversized','extra-bytes'):
         status,data=s.request('/apps/dungeons/asset/~'+host+'/'+pack,timeout=45)
         check('reject '+pack,status==503,{'response':data.decode()})
     # Missing immutable revision remains a failed remote read; cancellation must unwind.
