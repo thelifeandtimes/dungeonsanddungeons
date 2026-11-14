@@ -1,6 +1,8 @@
 # Networking and turn-cadence experiments
 
-This is a proposed test plan. **There are no project latency measurements yet.**
+This remains the broader proposed test plan. The first local-fake implementation
+and its raw measurements are recorded in [experiment 01](../experiments/local-2026-11-14/README.md).
+Unmeasured items below are requirements for later experiments, not delivered features.
 The goal is to choose a game loop from measured Urbit/Grubbery behavior, including
 cold asset loads, rather than infer real-time suitability from local fake ships.
 

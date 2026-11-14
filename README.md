@@ -7,8 +7,11 @@ backpacks and raid one another. Trading grants no protection: carried possession
 can be lost on death. Displayed items can be stolen; only the core vault protects
 stored items. World owners can ban visitors and items from unwanted creators.
 
-**Status:** game-design baseline and dependency research. No playable game or game
-nexus exists yet. Requirements are recorded separately from proposed mechanics.
+**Status:** experimental foreign-world exploration nexus and reference web client.
+Admission, movement, keep/dungeon transitions, remote-scry sprites and reconnects
+run on disposable local fakes. The complete game remains in architecture discussion.
+See [setup and tests](docs/exploration-setup.md), [protocol 1](protocol/README.md),
+and [measured evidence and limitations](experiments/local-2026-11-14/README.md).
 
 - Android: Stuart (@thelifeandtimes)
 - iOS: Dustin (@jestryn)
@@ -22,10 +25,10 @@ Read the [engine design](docs/game-engine.md), [architecture](docs/architecture.
 
 Install a compatible [Urbit/Vere runtime](https://docs.urbit.org/get-on-urbit)
 and [tmux](https://github.com/tmux/tmux/wiki/Getting-Started), with `urbit` and
-`tmux` on PATH. Linux or macOS works for this workflow. Lattice's inspected CI
-uses Vere 4.6 and its matching pill; our Grubbery/runtime combination still
-needs a two-ship qualification. Record versions rather than silently upgrading
-one developer's environment.
+`tmux` on PATH. Linux or macOS works for this workflow. The experiment locks Vere 4.6, its exact pill and the Grubbery source commit in
+[`dev/dependencies.json`](dev/dependencies.json). Use that combination; do not
+silently upgrade one developer's environment. This optional manual example does
+not provision an isolated namespace; create one before launching these commands.
 
 Use two distinct fake galaxies on the **same machine and network namespace**.
 They communicate locally, not with live Urbit ships. Separate containers with
@@ -85,7 +88,9 @@ use `tmux kill-session` as the normal shutdown procedure. After both ships exit,
 you may close their shells and session. Snapshot/copy piers only while stopped.
 
 The boot flags were checked against Vere 4.6 and the [runtime reference](https://docs.urbit.org/user-manual/running/vere).
-These instructions have not yet been exercised end to end for this project.
+The tmux lifecycle itself was not used for the recorded experiment. The tested
+framework installation, deployment, permission and validation steps are in the
+[experiment setup](docs/exploration-setup.md).
 
 ## Grubbery on the fake network
 
@@ -125,7 +130,8 @@ Then in zod's Dojo:
 Repeat in nec's Dojo. Wait for compilation, log into each ship, and inspect
 `/apps/grubbery`. This adapts the local-desk installation used by
 [Lattice's CI bootstrap](https://github.com/nisfeb/lattice/blob/78c055fb742bb516a7114a9049e59145b85d3945/scripts/hoon-build.sh).
-Framework installation does not install our game. Public-network app sources
+Framework installation alone does not install the game; follow the
+[deployment and sprite publication steps](docs/exploration-setup.md#framework-and-game). Public-network app sources
 preconfigured by the framework may be unreachable on fakes; use local source
 for the game desk. Do not change an existing live ship's publisher for this test.
 

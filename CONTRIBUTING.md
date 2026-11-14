@@ -12,7 +12,7 @@ cd dungeonsanddungeons
 git switch -c yourname/feature
 ```
 
-Proposed source layout when implementation starts:
+Source layout:
 
 - `code/`: Grubbery app desk, nexus, marks, and pure Hoon rules
 - `tests/`: rule, lifecycle, protocol and two-ship tests
@@ -30,9 +30,12 @@ pier. Record runtime, pill and desk revisions so environments can be recreated.
 Start with the [tmux fakeship guide](README.md#local-fakeships-in-tmux) and
 [network experiment plan](docs/network-experiments.md). Keep personal runner
 tooling and deployment configuration outside this repository.
-There is no build/test command yet. Add CI with the first runnable component:
-protocol validation, Hoon rule/nexus tests, and relevant client checks. A release
-candidate should also pass the two-ship smoke test and both physical phone tests.
+Run `npm test`, `python3 dev/build.py`, and `python3 -m py_compile dev/*.py`.
+CI checks client contracts and reproducible generated assets. The pinned fake
+network must additionally pass `dev/check.py` (actual Hoon compile/assertions),
+`dev/smoke.py` (actual peer transport/lifecycle), and the optional Chromium UI
+battery. See [exact commands](docs/exploration-setup.md). CI does not claim to run
+Urbit. Physical Android/iOS verification remains a later release gate.
 
 ## Iterating on a Grubbery app
 
@@ -61,11 +64,10 @@ rendering technology remains their choice.
 ## Design first, then independent feature branches
 
 Land the game-design baseline on `master` before starting the networking spike.
-The next planned branch is `feature/network-exploration`: two ships, admission,
-basic traversal into a foreign dungeon, remote-scry art and measured response.
+The first implementation branch is `feature/network-exploration`: isolated ships,
+admission, foreign dungeon traversal, remote-scry art and measured response.
 Visual mockups can proceed separately on `design/visual-mockups`, guided by the
-[visual design brief](docs/visual-design.md). These are planned branch names, not
-currently delivered features.
+[visual design brief](docs/visual-design.md). The experiment report distinguishes delivered behavior from the broader design.
 
 Keep their shared contract small: semantic asset IDs, outdoor/interior map modes,
 keep-door/dungeon transitions, anchors and pending/confirmed UI states. Submit

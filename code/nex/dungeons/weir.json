@@ -1,0 +1,37 @@
+{
+  "poke": [
+    {
+      "road": "/sys/bowl.sig",
+      "why": "Read ship identity and clock"
+    },
+    {
+      "road": "/sys/eyre/",
+      "why": "Serve authenticated exploration UI"
+    },
+    {
+      "road": "/sys/behn/",
+      "why": "Bound peer requests and retry pending commands"
+    },
+    {
+      "road": "/sys/scry/",
+      "why": "Publish and acquire immutable sprite bytes through remote scry"
+    },
+    {
+      "road": "/sys/ames/ships/",
+      "why": "Send game commands and outcomes to peer nexuses"
+    }
+  ],
+  "peek": [
+    {
+      "road": "/sys/link/dungeons/",
+      "why": "Resolve this installed instance"
+    },
+    {
+      "road": "/sys/ames/ships/",
+      "why": "Resolve peer aliases; no sprite payload peeks"
+    }
+  ],
+  "groups": [
+    "/public"
+  ]
+}

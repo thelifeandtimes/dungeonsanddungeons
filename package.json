@@ -1,0 +1,1 @@
+{"name":"dungeonsanddungeons-exploration","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.mjs","build":"python3 dev/build.py"},"engines":{"node":">=22"}}
