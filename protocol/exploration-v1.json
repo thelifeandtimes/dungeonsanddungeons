@@ -1,0 +1,160 @@
+{
+  "protocol": 1,
+  "description": "Pure golden fixtures for one initially unknown player in an empty host world; no other actors. These are contract examples, not captured network measurements.",
+  "cases": [
+    {
+      "name": "admit",
+      "intent": {
+        "epoch": 1,
+        "seq": 1,
+        "expected": 0,
+        "op": "admit",
+        "dir": ""
+      },
+      "result": {
+        "epoch": 1,
+        "seq": 1,
+        "revision": 1,
+        "worldRevision": 1,
+        "accepted": true,
+        "reason": "accepted",
+        "zone": "outdoor",
+        "x": 1,
+        "y": 1,
+        "active": true
+      }
+    },
+    {
+      "name": "collision",
+      "intent": {
+        "epoch": 1,
+        "seq": 2,
+        "expected": 1,
+        "op": "move",
+        "dir": "north"
+      },
+      "result": {
+        "epoch": 1,
+        "seq": 2,
+        "revision": 1,
+        "worldRevision": 1,
+        "accepted": false,
+        "reason": "collision",
+        "zone": "outdoor",
+        "x": 1,
+        "y": 1,
+        "active": true
+      }
+    },
+    {
+      "name": "duplicate rejected command",
+      "intent": {
+        "epoch": 1,
+        "seq": 2,
+        "expected": 1,
+        "op": "move",
+        "dir": "north"
+      },
+      "result": {
+        "epoch": 1,
+        "seq": 2,
+        "revision": 1,
+        "worldRevision": 1,
+        "accepted": false,
+        "reason": "collision",
+        "zone": "outdoor",
+        "x": 1,
+        "y": 1,
+        "active": true
+      }
+    },
+    {
+      "name": "legal move",
+      "intent": {
+        "epoch": 1,
+        "seq": 3,
+        "expected": 1,
+        "op": "move",
+        "dir": "east"
+      },
+      "result": {
+        "epoch": 1,
+        "seq": 3,
+        "revision": 2,
+        "worldRevision": 2,
+        "accepted": true,
+        "reason": "accepted",
+        "zone": "outdoor",
+        "x": 2,
+        "y": 1,
+        "active": true
+      }
+    },
+    {
+      "name": "stale revision",
+      "intent": {
+        "epoch": 1,
+        "seq": 4,
+        "expected": 1,
+        "op": "move",
+        "dir": "east"
+      },
+      "result": {
+        "epoch": 1,
+        "seq": 4,
+        "revision": 2,
+        "worldRevision": 2,
+        "accepted": false,
+        "reason": "stale-revision",
+        "zone": "outdoor",
+        "x": 2,
+        "y": 1,
+        "active": true
+      }
+    },
+    {
+      "name": "return",
+      "intent": {
+        "epoch": 1,
+        "seq": 5,
+        "expected": 2,
+        "op": "return",
+        "dir": ""
+      },
+      "result": {
+        "epoch": 1,
+        "seq": 5,
+        "revision": 3,
+        "worldRevision": 3,
+        "accepted": true,
+        "reason": "accepted",
+        "zone": "outdoor",
+        "x": 1,
+        "y": 1,
+        "active": false
+      }
+    },
+    {
+      "name": "snapshot",
+      "intent": {
+        "epoch": 1,
+        "seq": 6,
+        "expected": 3,
+        "op": "sync",
+        "dir": ""
+      },
+      "result": {
+        "epoch": 1,
+        "seq": 5,
+        "revision": 3,
+        "worldRevision": 3,
+        "accepted": true,
+        "reason": "snapshot",
+        "zone": "outdoor",
+        "x": 1,
+        "y": 1,
+        "active": false
+      }
+    }
+  ]
+}

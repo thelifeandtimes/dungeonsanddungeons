@@ -17,7 +17,12 @@
   "framework": "ff2b66b58d1ed15f4aecbe7a065559028eb1fb7b",
   "privateHTTPS": "three dedicated private-tailnet mappings, existing mappings preserved",
   "anotherDeviceVerified": false,
-  "gameCommit": "fb66cc52b69423df809933b77b733c05a70def2b",
-  "appVersion": "0.4.5",
-  "node": "v26.13.0"
+  "gameCommit": "d05ced8",
+  "appVersion": "0.4.6",
+  "node": "v26.13.0",
+  "samplePlan": {
+    "explicitTrialSamples": 100,
+    "scheduledTrialSamples": 60,
+    "planned1000CommandQualificationComplete": false
+  }
 }

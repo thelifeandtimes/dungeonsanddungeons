@@ -103,9 +103,9 @@ that contention. The smoke battery reloads both game instances.
 ## Reproduce measurements
 
 ```sh
-python3 dev/driver.py --config "$DND_CONFIG" --home zod --host nec --count 1000 --warmup 20 --window 0 --output /absolute/private/results/explicit-1.jsonl
-python3 dev/driver.py --config "$DND_CONFIG" --home zod --host nec --count 1000 --warmup 20 --window 0 --output /absolute/private/results/explicit-2.jsonl
-python3 dev/driver.py --config "$DND_CONFIG" --home nec --host zod --count 1000 --warmup 20 --window 0 --asset 1m --output /absolute/private/results/load.jsonl
+python3 dev/driver.py --config "$DND_CONFIG" --home bud --host nec --count 1000 --warmup 20 --window 0 --output /absolute/private/results/explicit-1.jsonl
+python3 dev/driver.py --config "$DND_CONFIG" --home bud --host nec --count 1000 --warmup 20 --window 0 --output /absolute/private/results/explicit-2.jsonl
+python3 dev/driver.py --config "$DND_CONFIG" --home bud --host nec --count 1000 --warmup 20 --window 0 --asset 1m --output /absolute/private/results/load.jsonl
 ```
 
 Repeat with `--window 250`, `500`, `1000`, and `2000`. A shorter exploratory
@@ -127,3 +127,23 @@ For another-device access, add dedicated private HTTPS mappings for each ship,
 keep ship login enabled, and verify all preexisting proxy mappings remain
 unchanged. Record local HTTPS checks separately from laptop/phone checks. Do not
 publish machine addresses or personal lifecycle configuration in Git.
+
+To run the same comparison matrix used by the first exploratory report:
+
+```sh
+python3 dev/battery.py --config "$DND_CONFIG" --output-dir /absolute/private/results/new-trials --samples 100 --window-samples 60
+/usr/bin/python3 dev/report.py /absolute/private/results/new-trials
+```
+
+`report.py` needs Matplotlib; the other drivers use only the standard library.
+The full planned qualification uses the battery's default 1,000 samples for each
+condition. The first report deliberately labels its shorter trials exploratory.
+All principal comparisons use the same home/destination pair to avoid confusing
+identity/routing differences with scheduling or loading effects.
+
+For an **idle, exclusively controlled lab**, `dev/clear-asset-cache.py --config
+"$DND_CONFIG" --ship zod --idle-lab` removes only the game's app cache and asset
+counters, then reloads to initialize them. It refuses active reads. It preserves
+sessions and publication sources, and does not clear the runtime namespace cache;
+a subsequent transfer is not necessarily cold remote scry. Do not run it during
+a performance trial or a human playtest.

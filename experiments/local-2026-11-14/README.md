@@ -6,9 +6,11 @@ performance**. See [setup](../../docs/exploration-setup.md),
 [protocol](../../protocol/README.md), [dependency lock](../../dev/dependencies.json)
 and [host/topology metadata](environment.json).
 
-The sustained latency battery is still running. The report will be completed
-with its raw samples, distributions and cadence recommendation before this PR
-is marked ready for review. No missing samples are presented as measurements.
+The exploratory latency comparison is running on one consistent pair (`~bud`
+home, `~nec` destination): two 100-command explicit trials, 100 commands during
+one cold-pack launch, 100 during a warm-cache launch, and 60 commands at each
+candidate window. These are shorter than the proposed 1,000-command qualification,
+which remains unfinished. No missing samples are presented as measurements.
 
 ## Implemented and verified
 
@@ -79,6 +81,31 @@ an identical receipt to a retry. Recovery from the runner start request took
   is not a sustained trial.
 - Asset tracing originally hashed oversized payloads unnecessarily. It now bounds
   hashing; validated MIME atoms may not contain bytes outside their declared size.
+
+
+## Diagnostic asymmetry and sample policy
+
+An attempted 1,000-command run on `~zod` → `~nec` was stopped after **120 completed
+samples** to investigate high home-ship CPU usage and multi-second round trips.
+All [completed samples](development-state-diagnostic.jsonl) are retained. One
+in-flight attempt lacked a completed client timing when the driver was interrupted;
+its durable result was later recovered (sequence 122, revision 222). It was not
+silently counted as a measured success or omitted timeout.
+
+A [runtime restart](restart-probe.jsonl) and [empty app-cache probe](app-cache-empty-probe.jsonl)
+did not materially remove that latency. The [state-read diagnostic](development-state-diagnostic.json)
+showed four local snapshot reads per action, rather than an unbounded polling loop.
+A [different home ship](other-home-probe.json) reached the same destination in
+about 1.2–1.3 seconds. This is an observed asymmetry, **not a proven explanation**
+involving fake identity, routing, cache size or the runtime. Neither the restart
+nor cache clearing is presented as a performance fix.
+
+The main comparison therefore keeps home/destination fixed. It is an exploratory
+cadence rejection/next-experiment study, not the full planned throughput or p99
+qualification. The driver still defaults to 1,000 commands for follow-up work.
+Diagnostic resource samples are retained separately in
+[resources-diagnostic.jsonl](resources-diagnostic.jsonl). The isolated project
+shares a development host with unrelated workloads; those were not modified.
 
 ## Dependency qualification limits
 

@@ -18,7 +18,8 @@ for name in ['explicit-1','explicit-2','cold-load','warm-load','window-250','win
   row['withinWindowMs']=sum(x['latencyMs']<=meta['windowMs'] for x in rows)
   row['within16msOfBoundary']=sum(x.get('timing',{}).get('lateMs',float('inf'))<=16 for x in rows)
  if asset:
-  row['asset']=asset;end=asset['startedMs']+asset['latencyMs']
+  spec=json.loads(pathlib.Path('assets/manifest.json').read_text())['packs'][asset['pack']]
+  row['asset']=asset;row['assetVerified']=(asset['status']==200 and asset['bytes']==spec['bytes'] and asset['sha256']==spec['sha256']);end=asset['startedMs']+asset['latencyMs']
   overlap=[x for x in rows if x['elapsedMs']<end and x['elapsedMs']+x['latencyMs']>asset['startedMs']]
   row['commandsOverlappingAsset']=stats([x['latencyMs'] for x in overlap])
  trials.append(row)

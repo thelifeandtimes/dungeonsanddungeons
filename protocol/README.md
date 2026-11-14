@@ -3,7 +3,9 @@
 Native-client compatibility boundary: HTTP intent and JSON snapshot schemas below;
 Grubbery noun messages use protocol tag `%1`. App distribution version lives in
 `code/version.json`; persisted state is `%1`; neither is the wire version.
-No native client has yet passed these fixtures. This is not the final game protocol.
+Machine-readable [golden fixtures](exploration-v1.json) cover admission, collision,
+duplicate rejection, movement, stale revision, return and snapshot. No native
+client has yet passed these fixtures. This is not the final game protocol.
 
 The authenticated owner talks only to their **home** ship. The home resolves the
 foreign `dungeons` alias and checks `/protocol.json` before sync/admission. A
@@ -103,3 +105,6 @@ repeating multiple remote control reads for every movement. Admission still
 checks the current peer protocol. The routing cache is not authoritative game
 state; concurrent refreshes may discard another cache entry without discarding a
 command or session.
+
+`homeStateReads` is an optional diagnostic count on completed HTTP commands;
+GET `/state` reports zero. It measures local snapshot reads, not network hops.
