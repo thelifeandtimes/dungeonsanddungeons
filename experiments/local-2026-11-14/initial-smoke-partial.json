@@ -1,0 +1,74 @@
+[
+  {
+    "check": "pure Hoon rules on home and host",
+    "passed": true
+  },
+  {
+    "check": "unauthenticated state forbidden",
+    "passed": true
+  },
+  {
+    "check": "actual foreign private read and write veto",
+    "passed": true
+  },
+  {
+    "check": "host rejects wall without changing revision",
+    "passed": true
+  },
+  {
+    "check": "rejected command deduplicates",
+    "passed": true
+  },
+  {
+    "check": "same id altered payload rejected",
+    "passed": true
+  },
+  {
+    "check": "host accepts cardinal movement",
+    "passed": true
+  },
+  {
+    "check": "accepted command deduplicates",
+    "passed": true
+  },
+  {
+    "check": "stale revision corrects snapshot",
+    "passed": true
+  },
+  {
+    "check": "invalid direction rejected",
+    "passed": true
+  },
+  {
+    "check": "invalid HTTP envelope rejected",
+    "passed": true
+  },
+  {
+    "check": "fortress boundary keeps outdoor coordinates",
+    "passed": true
+  },
+  {
+    "check": "keep door changes to interior scale",
+    "passed": true
+  },
+  {
+    "check": "dungeon entrance changes mode",
+    "passed": true
+  },
+  {
+    "check": "reload accepted",
+    "passed": true
+  },
+  {
+    "check": "reload accepted",
+    "passed": true
+  },
+  {
+    "check": "reload and fresh snapshot preserve session",
+    "passed": true
+  },
+  {
+    "check": "duplicate after both reloads applies once",
+    "passed": true
+  }
+]

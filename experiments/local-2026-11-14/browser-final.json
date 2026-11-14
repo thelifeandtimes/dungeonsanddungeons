@@ -1,0 +1,95 @@
+{
+  "browser": "Chromium headless",
+  "endpoint": "private configured home ship",
+  "checks": [
+    {
+      "name": "reference UI initialized",
+      "passed": true
+    },
+    {
+      "name": "real foreign admission",
+      "passed": true
+    },
+    {
+      "name": "movement rendered after authoritative result",
+      "passed": true
+    },
+    {
+      "name": "browser reload reconciles fresh destination snapshot",
+      "passed": true
+    },
+    {
+      "name": "warm device cache reused",
+      "passed": true
+    },
+    {
+      "name": "narrow browser viewport fits",
+      "passed": true
+    },
+    {
+      "name": "no JavaScript exceptions",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "all browser requests are same origin",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "requests": [
+    "/apps/dungeons/",
+    "/apps/dungeons/app.js",
+    "/apps/dungeons/core.mjs",
+    "/favicon.ico",
+    "/~/host",
+    "/apps/landscape/",
+    "/apps/dungeons/manifest",
+    "/apps/dungeons/state",
+    "/apps/dungeons/command",
+    "/apps/dungeons/asset/~zod/tiny",
+    "/apps/dungeons/assets"
+  ],
+  "shellMs": 1008,
+  "artAfterAdmissionMs": 406,
+  "clientTelemetry": {
+    "commands": 1,
+    "corrections": 0,
+    "deviceHits": 1,
+    "downloaded": 0,
+    "failures": 0,
+    "lastMs": 1703.2999999523163,
+    "firstShellMs": 541,
+    "firstArtMs": 1053.7000000476837,
+    "firstActionableMs": 1047,
+    "longTasks": 0,
+    "maxLongTaskMs": 0,
+    "maxFeedbackFrameMs": 1,
+    "clientQueue": 0,
+    "clientActive": 0,
+    "clientMaxActive": 1,
+    "clientCanceled": 0,
+    "ship": {
+      "failures": 0,
+      "cancellations": 0,
+      "cached": 1,
+      "remoteReads": 1,
+      "trace": [
+        {
+          "status": "ready",
+          "key": "~zod-tiny",
+          "digest": "0xe2c1.8ae5.be77.caab.59d5.1ca7.5019.da44.4436.dec3.7147.3727.48ff.3483.2378.fc8e",
+          "transport": "remote-scry",
+          "bytes": 204,
+          "ship": "~zod",
+          "elapsedMs": 486,
+          "path": "/g/x/1/grubbery//1/dungeons/assets/8efc78238334ff4827374771c3de364444da1950a71cd559abca77bee58ac1e2"
+        }
+      ],
+      "cacheHits": 2,
+      "payloadTransport": "remote-scry-only",
+      "active": 0,
+      "maxActive": 1
+    }
+  }
+}

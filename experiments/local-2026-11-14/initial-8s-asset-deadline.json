@@ -1,0 +1,53 @@
+{
+  "failures": 1,
+  "httpFallbacks": 0,
+  "cancellations": 0,
+  "cached": 3,
+  "remoteReads": 4,
+  "trace": [
+    {
+      "status": "canceled-or-timeout",
+      "key": "~zod-1m",
+      "digest": "",
+      "transport": "remote-scry",
+      "bytes": 0,
+      "ship": "~zod",
+      "elapsedMs": 8978,
+      "path": "/g/x/1/grubbery//1/dungeons/assets/1978f9c6241e13ee65c535a9ddc20e1717a18ee49903fc9065bb66229c1a3b42"
+    },
+    {
+      "status": "ready",
+      "key": "~zod-256k",
+      "digest": "0xde0b.0f65.4f2b.a447.99f6.c4a1.5af2.28ba.1264.ab56.1b94.7bc9.bba6.fb90.59a9.efd6",
+      "transport": "remote-scry",
+      "bytes": 262144,
+      "ship": "~zod",
+      "elapsedMs": 3891,
+      "path": "/g/x/1/grubbery//1/dungeons/assets/d6efa95990fba6bbc97b941b56ab6412ba28f25aa1c4f69947a42b4f650f0bde"
+    },
+    {
+      "status": "ready",
+      "key": "~zod-64k",
+      "digest": "0x6287.3548.dda4.7be8.fb97.2c21.2dea.7cd9.a283.41b0.80c3.f503.df17.7015.a5da.b28a",
+      "transport": "remote-scry",
+      "bytes": 65536,
+      "ship": "~zod",
+      "elapsedMs": 1032,
+      "path": "/g/x/1/grubbery//1/dungeons/assets/8ab2daa5157017df03f5c380b04183a2d97cea2d212c97fbe87ba4dd48358762"
+    },
+    {
+      "status": "ready",
+      "key": "~zod-tiny",
+      "digest": "0xe2c1.8ae5.be77.caab.59d5.1ca7.5019.da44.4436.dec3.7147.3727.48ff.3483.2378.fc8e",
+      "transport": "remote-scry",
+      "bytes": 204,
+      "ship": "~zod",
+      "elapsedMs": 573,
+      "path": "/g/x/1/grubbery//1/dungeons/assets/8efc78238334ff4827374771c3de364444da1950a71cd559abca77bee58ac1e2"
+    }
+  ],
+  "cacheHits": 0,
+  "active": 0,
+  "maxActive": 1,
+  "peekFallbacks": 0
+}
