@@ -12,11 +12,11 @@ export async function digest(bytes) {
   return [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))]
     .map(x => x.toString(16).padStart(2, '0')).join('');
 }
-export async function validateBytes(bytes, spec) {
+export async function validateBytes(bytes, spec, atlas) {
   if (bytes.byteLength !== spec.bytes || bytes.byteLength > 1048576) throw Error('Asset size mismatch');
   if (await digest(bytes) !== spec.sha256) throw Error('Asset digest mismatch');
   const a = new Uint8Array(bytes), v = new DataView(bytes);
-  if (a.length < 24 || a.slice(0,8).join(',') !== '137,80,78,71,13,10,26,10' || v.getUint32(16) !== 64 || v.getUint32(20) !== 16)
+  if (a.length < 24 || a.slice(0,8).join(',') !== '137,80,78,71,13,10,26,10' || v.getUint32(16) !== atlas.width || v.getUint32(20) !== atlas.height)
     throw Error('Invalid atlas dimensions or format');
   return bytes;
 }

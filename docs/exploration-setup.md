@@ -135,6 +135,17 @@ python3 dev/battery.py --config "$DND_CONFIG" --output-dir /absolute/private/res
 /usr/bin/python3 dev/report.py /absolute/private/results/new-trials
 ```
 
+For a fresh pair whose 64 KiB/256 KiB packs have not been fetched, also run:
+
+```sh
+python3 dev/parallel-assets.py --config "$DND_CONFIG" --home zod --publisher bud --output /absolute/private/results/parallel-assets.json
+```
+
+This check deliberately requires two **new** remote reads; a cache hit is not
+accepted as a concurrency test. Run it separately from the cadence matrix.
+`dev/asset-stress.py` covers missing reads, the third-fetch bound, cancellation
+and reload. Its selected third-fetch pack must likewise be uncached.
+
 `report.py` needs Matplotlib; the other drivers use only the standard library.
 The full planned qualification uses the battery's default 1,000 samples for each
 condition. The first report deliberately labels its shorter trials exploratory.
@@ -147,3 +158,14 @@ counters, then reloads to initialize them. It refuses active reads. It preserves
 sessions and publication sources, and does not clear the runtime namespace cache;
 a subsequent transfer is not necessarily cold remote scry. Do not run it during
 a performance trial or a human playtest.
+
+The checked-in evidence also includes single-read and container-resource charts.
+Regenerate all report figures with a Python environment containing Matplotlib:
+
+```sh
+python3 dev/report.py experiments/local-2026-11-14
+python3 dev/loading-report.py experiments/local-2026-11-14
+```
+
+`loading-report.py` reads the named smoke observations and resource JSONL in that
+evidence directory. It does not synthesize absent samples for a new experiment.

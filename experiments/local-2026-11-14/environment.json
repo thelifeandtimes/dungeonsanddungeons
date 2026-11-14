@@ -24,5 +24,7 @@
     "explicitTrialSamples": 100,
     "scheduledTrialSamples": 60,
     "planned1000CommandQualificationComplete": false
-  }
+  },
+  "finalReviewAppVersion": "0.4.7",
+  "finalReviewChanges": "Client-only atlas metadata/scaling/late-decode and walking instructions; Hoon unchanged from measured 0.4.6"
 }

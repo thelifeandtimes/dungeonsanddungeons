@@ -1,0 +1,85 @@
+{
+  "checkedAtUTC": "2026-11-14T06:58:05.890726+00:00",
+  "ships": [
+    {
+      "ship": "~zod",
+      "observedRuntime": "running",
+      "runtimeHealth": "healthy",
+      "mode": "fake",
+      "appVersion": "0.4.7",
+      "compiledGameSources": [
+        "lib/dungeons-assets.hoon",
+        "lib/dungeons-groups.hoon",
+        "lib/dungeons-manifest.hoon",
+        "lib/dungeons-packs.hoon",
+        "lib/dungeons-permissions.hoon",
+        "lib/dungeons-rules.hoon",
+        "lib/dungeons-tests.hoon",
+        "lib/dungeons-web.hoon",
+        "nex/dungeons/app.hoon"
+      ],
+      "pureRuleAssertions": 18,
+      "authenticatedHTTPS": true,
+      "unauthenticatedLoginPageStatus": 200,
+      "deployedClientExactBytes": true,
+      "pendingCommand": false,
+      "activeVisit": false,
+      "cadenceMs": 0,
+      "activeAssetReads": 0
+    },
+    {
+      "ship": "~nec",
+      "observedRuntime": "running",
+      "runtimeHealth": "healthy",
+      "mode": "fake",
+      "appVersion": "0.4.7",
+      "compiledGameSources": [
+        "lib/dungeons-assets.hoon",
+        "lib/dungeons-groups.hoon",
+        "lib/dungeons-manifest.hoon",
+        "lib/dungeons-packs.hoon",
+        "lib/dungeons-permissions.hoon",
+        "lib/dungeons-rules.hoon",
+        "lib/dungeons-tests.hoon",
+        "lib/dungeons-web.hoon",
+        "nex/dungeons/app.hoon"
+      ],
+      "pureRuleAssertions": 18,
+      "authenticatedHTTPS": true,
+      "unauthenticatedLoginPageStatus": 200,
+      "deployedClientExactBytes": true,
+      "pendingCommand": false,
+      "activeVisit": false,
+      "cadenceMs": 0,
+      "activeAssetReads": 0
+    },
+    {
+      "ship": "~bud",
+      "observedRuntime": "running",
+      "runtimeHealth": "healthy",
+      "mode": "fake",
+      "appVersion": "0.4.7",
+      "compiledGameSources": [
+        "lib/dungeons-assets.hoon",
+        "lib/dungeons-groups.hoon",
+        "lib/dungeons-manifest.hoon",
+        "lib/dungeons-packs.hoon",
+        "lib/dungeons-permissions.hoon",
+        "lib/dungeons-rules.hoon",
+        "lib/dungeons-tests.hoon",
+        "lib/dungeons-web.hoon",
+        "nex/dungeons/app.hoon"
+      ],
+      "pureRuleAssertions": 18,
+      "authenticatedHTTPS": true,
+      "unauthenticatedLoginPageStatus": 200,
+      "deployedClientExactBytes": true,
+      "pendingCommand": false,
+      "activeVisit": false,
+      "cadenceMs": 0,
+      "activeAssetReads": 0
+    }
+  ],
+  "existingTailnetMappingsPreserved": true,
+  "anotherDeviceVerified": false
+}

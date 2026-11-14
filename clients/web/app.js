@@ -13,16 +13,16 @@ const loader=new AssetQueue(async(key,signal)=>{
   const [publisher,pack]=key.split('|'),spec=manifest.packs[pack];
   const cacheKey=new URL(`/apps/dungeons/device-cache/${spec.sha256}`,location.origin).href;
   const hit=cache&&await cache.match(cacheKey);
-  if(hit){try{const b=await validateBytes(await hit.arrayBuffer(),spec);telemetry.deviceHits++;return b;}catch{await cache.delete(cacheKey);}}
+  if(hit){try{const b=await validateBytes(await hit.arrayBuffer(),spec,manifest);telemetry.deviceHits++;return b;}catch{await cache.delete(cacheKey);}}
   const canceled=()=>{fetch(`/apps/dungeons/asset-cancel/${publisher}/${pack}`,{method:'POST',body:'{}',headers:{'Content-Type':'application/json'}}).catch(()=>{});};
   signal.addEventListener('abort',canceled,{once:true});
   try{
     if(signal.aborted)throw new DOMException('Canceled','AbortError');
     const r=await api(`/asset/${publisher}/${pack}`,undefined,signal);
-    const b=await validateBytes(await r.arrayBuffer(),spec);
+    const b=await validateBytes(await r.arrayBuffer(),spec,manifest);
     if(signal.aborted)throw new DOMException('Canceled','AbortError');
     const bitmap=await createImageBitmap(new Blob([b],{type:'image/png'}));
-    if(bitmap.width!==64||bitmap.height!==16){bitmap.close();throw Error('Decoded atlas dimensions');}bitmap.close();
+    if(bitmap.width!==manifest.width||bitmap.height!==manifest.height){bitmap.close();throw Error('Decoded atlas dimensions');}bitmap.close();
     telemetry.downloaded+=b.byteLength;
     if(cache){await cache.put(cacheKey,new Response(b));const keys=await cache.keys();for(const old of keys.slice(0,-4))await cache.delete(old);}
     return b;
@@ -31,13 +31,13 @@ const loader=new AssetQueue(async(key,signal)=>{
 async function loadScene(){
   const pack=snapshot.zone==='outdoor'?'tiny':'64k',key=`${host}|${pack}`;
   if(scenePack!==key){scenePack=key;atlas?.close();atlas=null;loader.cancelExcept(new Set([key]));$('loading').textContent='Placeholders · fetching visible terrain first…';
-    loader.request(key,manifest.packs[pack].bytes,0).then(async b=>{if(scenePack!==key)return;atlas=await createImageBitmap(new Blob([b],{type:'image/png'}));telemetry.firstArtMs??=performance.now();$('loading').textContent=`${pack} atlas verified · ${telemetry.deviceHits} device cache hits`;draw();}).catch(e=>{if(e.name!=='AbortError'){telemetry.failures++;$('loading').textContent=`Placeholders · ${e.message}`;}});
+    loader.request(key,manifest.packs[pack].bytes,0).then(async b=>{if(scenePack!==key)return;const decoded=await createImageBitmap(new Blob([b],{type:'image/png'}));if(scenePack!==key){decoded.close();return;}atlas?.close();atlas=decoded;telemetry.firstArtMs??=performance.now();$('loading').textContent=`${pack} atlas verified · ${telemetry.deviceHits} device cache hits`;draw();}).catch(e=>{if(scenePack===key&&e.name!=='AbortError'){telemetry.failures++;$('loading').textContent=`Placeholders · ${e.message}`;}});
   }
   if(snapshot.zone==='outdoor'&&snapshot.y<=4&&snapshot.x>=4)loader.request(`${host}|64k`,manifest.packs['64k'].bytes,1).catch(()=>{});
 }
-function sprite(id,px,py,scale=1,anchored=false){
+function sprite(id,px,py,width,anchored=false){
   const spec=manifest?.sprites[id];if(!atlas||!spec)return;
-  const [sx,sy,w,h]=spec.rect,[ax,ay]=spec.anchor;
+  const [sx,sy,w,h]=spec.rect,[ax,ay]=spec.anchor,scale=width/w;
   ctx.drawImage(atlas,sx,sy,w,h,px-(anchored?ax*scale:0),py-(anchored?ay*scale:0),w*scale,h*scale);
 }
 function draw(){
@@ -45,11 +45,11 @@ function draw(){
   ctx.clearRect(0,0,canvas.width,canvas.height);
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
     const wall=blocked(p.zone,x,y);ctx.fillStyle=wall?'#283638':(outdoor?'#344b44':'#39384b');ctx.fillRect(x*t+1,y*t+1,t-2,t-2);
-    if(atlas&&!wall){ctx.globalAlpha=.5;sprite(outdoor?'terrain/mountain/granite':'interior/floor',x*t+1,y*t+1,(t-2)/16);ctx.globalAlpha=1;}
+    if(atlas&&!wall){ctx.globalAlpha=.5;sprite(outdoor?'terrain/mountain/granite':'interior/floor',x*t+1,y*t+1,t-2);ctx.globalAlpha=1;}
   }
   if(outdoor){ctx.save();ctx.strokeStyle='#9fac7f';ctx.setLineDash([5,5]);ctx.strokeRect(3*t+.5,1*t+.5,5*t,5*t);ctx.restore();for(const[x,color]of[[5,'#c9a65e'],[8,'#a88ed0']]){ctx.fillStyle=color;ctx.fillRect(x*t+9,3*t+9,t-18,t-18);}}
   else{ctx.fillStyle='#d8bf80';ctx.fillRect(t+8,t+8,t-16,t-16);}
-  if(snapshot?.active){ctx.fillStyle='#d9ede1';ctx.beginPath();ctx.arc((p.x+.5)*t,(p.y+.5)*t,t*.22,0,Math.PI*2);ctx.fill();sprite('actor/sentinel/idle',(p.x+.5)*t,(p.y+.8)*t,(t-24)/16,true);}
+  if(snapshot?.active){ctx.fillStyle='#d9ede1';ctx.beginPath();ctx.arc((p.x+.5)*t,(p.y+.5)*t,t*.22,0,Math.PI*2);ctx.fill();sprite('actor/sentinel/idle',(p.x+.5)*t,(p.y+.8)*t,t-24,true);}
   if(pending?.op==='move'){const d={north:[0,-1],south:[0,1],east:[1,0],west:[-1,0]}[pending.dir];if(d){ctx.strokeStyle='#edd49a';ctx.setLineDash([4,4]);ctx.strokeRect((p.x+d[0])*t+6,(p.y+d[1])*t+6,t-12,t-12);ctx.setLineDash([]);}}
   $('scene').textContent=snapshot?.active?`${host} · ${p.zone} · revision ${p.revision}`:'World preview · visit to begin';
 }

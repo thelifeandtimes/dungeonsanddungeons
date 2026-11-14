@@ -30,7 +30,8 @@ test('queued and active cancellation frees the bounded queue',async()=>{
 test('byte digest and dimensions gate trusted art; corruption is rejected',async()=>{
  const m=JSON.parse(await readFile(new URL('../assets/manifest.json',import.meta.url)));
  const b=await readFile(new URL('../assets/tiny.png',import.meta.url));const bytes=Uint8Array.from(b).buffer;
- await validateBytes(bytes,m.packs.tiny);
- const corrupt=bytes.slice(0);new Uint8Array(corrupt)[32]^=1;await assert.rejects(validateBytes(corrupt,m.packs.tiny),/digest/);
- await assert.rejects(validateBytes(bytes.slice(0,-1),m.packs.tiny),/size/);
+ await validateBytes(bytes,m.packs.tiny,m);
+ const corrupt=bytes.slice(0);new Uint8Array(corrupt)[32]^=1;await assert.rejects(validateBytes(corrupt,m.packs.tiny,m),/digest/);
+ await assert.rejects(validateBytes(bytes.slice(0,-1),m.packs.tiny,m),/size/);
+ await assert.rejects(validateBytes(bytes,m.packs.tiny,{...m,width:128}),/dimensions/);
 });

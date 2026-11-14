@@ -6,11 +6,104 @@ performance**. See [setup](../../docs/exploration-setup.md),
 [protocol](../../protocol/README.md), [dependency lock](../../dev/dependencies.json)
 and [host/topology metadata](environment.json).
 
-The exploratory latency comparison is running on one consistent pair (`~bud`
-home, `~nec` destination): two 100-command explicit trials, 100 commands during
-one cold-pack launch, 100 during a warm-cache launch, and 60 commands at each
-candidate window. These are shorter than the proposed 1,000-command qualification,
-which remains unfinished. No missing samples are presented as measurements.
+The exploratory latency comparison completed **640 measured commands** on one
+consistent pair (`~bud` home, `~nec` destination), using app 0.4.6 / commit
+`d05ced8`. Every raw trial records the combined source SHA-256. There were 20
+warm-up moves before each trial, excluded from the reported samples. The final
+0.4.7 change only makes client atlas dimensions/scaling metadata-driven, handles
+late bitmap decoding, and corrects the walking instructions; the Hoon transport
+and rules are unchanged.
+
+These trials are shorter than the proposed 1,000-command qualification, which
+remains unfinished. No missing samples are presented as measurements.
+
+## Measured cadence and loading
+
+| Trial | n | p50 ms | p95 ms | p99 ms | max ms | failures / rejections / corrections | queue max |
+|---|---:|---:|---:|---:|---:|---|---:|
+| explicit-1 | 100 | 1315 | 1749 | 1853 | 1868 | 0 / 0 / 0 | 1 |
+| explicit-2 | 100 | 1319 | 1655 | 1717 | 1721 | 0 / 0 / 0 | 1 |
+| cold-load | 100 | 1318 | 1785 | 2301 | 5957 | 0 / 0 / 0 | 1 |
+| warm-load | 100 | 1322 | 1627 | 1664 | 1931 | 0 / 0 / 0 | 1 |
+| window-250 | 60 | 1491 | 1778 | 1843 | 1861 | 0 / 0 / 0 | 1 |
+| window-500 | 60 | 1549 | 1887 | 1975 | 2041 | 0 / 0 / 0 | 1 |
+| window-1000 | 60 | 2004 | 2180 | 2219 | 2229 | 0 / 0 / 0 | 1 |
+| window-2000 | 60 | 2000 | 2202 | 2222 | 2280 | 0 / 0 / 0 | 1 |
+
+The two explicit trials have similar medians (1.315 and 1.319 seconds). Adding a
+250 or 500 ms host window increased the median to 1.491 or 1.549 seconds. The
+1,000 and 2,000 ms conditions both reached about two seconds. None satisfies the
+proposed p95-within-window target, including the 2,000 ms condition (p95 2,202 ms).
+These are client-to-home HTTP round trips over real home-to-host Grubbery messages,
+not render times or a measurement of Ames alone.
+
+All 640 measured moves were accepted exactly once, without prediction corrections.
+The maximum reported host command queue was one in every trial. This closed-loop
+single-player driver waits for a result before its next move: the result shows
+no queue growth under that load, **not stability under arbitrary arrival rates**.
+The separate two-player test below exercises tie ordering.
+
+Host resolution occurred after its assigned boundary. Lateness p95/max was
+200/221 ms at 250 ms, 195/218 ms at 500 ms, 65/73 ms at 1,000 ms, and 53/224 ms at
+2,000 ms. Only 6, 9, 14 and 13 of the respective 60 commands resolved within 16 ms
+of their boundary. Client round trips within their nominal window numbered
+0/60, 0/60, 0/60 and 30/60. Neither measure establishes the proposed 95% timing
+target. Host event-clock `serviceMs=0` values are not evidence of zero CPU cost.
+
+![Command distributions and time series](latency.png)
+
+The cold-load condition launched one **1 MiB** pack through remote scry. It
+matched the local source and digest in **17,255 ms** (read-worker time 16,562 ms).
+Only **eight** of its 100 commands overlapped that transfer: their median was
+1,670 ms and maximum 5,957 ms. The other commands mostly measure the warm period;
+the whole-trial median hides the loading stall. The next trial delivered the
+same pack from the home cache in **640 ms** with no additional remote read and
+one additional cache hit; one command overlapped it (1,572 ms). These are one
+cold and one warm transfer, not loading percentiles. Namespace traces and
+before/after counters are included in each raw file.
+
+[Two simultaneous valid transfers](parallel-assets.json) from another pair
+returned exact 64 KiB and 256 KiB bodies in 3,592 and 6,135 ms. Both workers were
+observed active, two new remote reads were counted, both immutable namespace
+paths were traced, and active reads drained to zero. This separate correctness
+probe does not share the main trial's pair or loading conditions.
+
+![Loading observations](loading.png)
+
+All large packs contain the same small image plus deterministic incompressible
+PNG ancillary data. They stress byte transport, hashing and storage; they do not
+represent large-image decoding, animation or GPU costs. Earlier cold/warm bars
+above use different app versions and are explicitly individual observations.
+
+[Resource samples](resources.jsonl), taken about every 12 seconds over the matrix,
+show home `~bud` median/max CPU 70.46%/97.64% and destination `~nec`
+37.21%/87.53% (Docker 100% is approximately one core). Memory began/ended at
+156.7/159.6 MiB for `~bud` and 373.0/374.7 MiB for `~nec`; maxima were 167.9 and
+384.8 MiB. This short run does not establish leak-free lifetime behavior. Each
+ship had a two-core/four-GiB limit. The shared network namespace repeats interface
+counters in each container; those counters must not be summed as per-ship traffic.
+
+![Selected container resources](resources.png)
+
+Raw attempts, quantiles, overlap counts and timing counters are available in
+[summary.json](summary.json) and the eight named JSONL files. Quantiles use the
+sorted sample at `floor((n-1)*q)`; p99 from 60 or 100 samples is exploratory and
+cannot support a tail-latency guarantee.
+
+## Recommendation for the next experiment
+
+Keep **explicit action-response**, immediate pending feedback and one queued next
+intent for the first playtest. Use tiny visible assets and small interior packs;
+keep the two-read limit and optional prefetch cancellation. A larger scheduling
+window does not fix the observed action-path cost or cold-load stall.
+
+Next, instrument home routing, local snapshot reads, peer delivery and reply
+handling separately, and replicate the unexplained slow-home condition on fresh
+piers with home/host roles swapped. Then run the driver's 1,000-command conditions
+with repeated cold small-pack loads, followed by two/four visitors at a controlled
+arrival rate. Revisit explicit versus 1,000/2,000 ms windows only after that profile;
+move to a controlled real-ship pair and actual Android/iOS devices before choosing
+a production cadence. No reflex-combat conclusion follows from these local fakes.
 
 ## Implemented and verified
 
@@ -45,13 +138,19 @@ Eleven iterations shared a scheduling window; numeric ship tie order held in
 all eleven. This is a correctness smoke test, not an eight-player throughput or
 fairness qualification.
 
-[Headless Chromium over private HTTPS](browser-final.json) passed eight checks:
+[Headless Chromium over private HTTPS on final 0.4.7](browser-0.4.7.json) passed eight checks:
 real admission, movement, reload snapshot reconciliation, warm device cache,
 narrow layout, no JavaScript exceptions, same-origin requests, and initialization.
-The post-reload observation recorded shell initialization at 541 ms, first
-reconciled state at 1,047 ms, art at 1,054 ms, no observed long tasks and a maximum
+The post-reload observation recorded shell initialization at 476 ms, first
+reconciled state at 954 ms, art at 959 ms, no observed long tasks and a maximum
 feedback-frame delay of 1 ms. These are individual observations, not population
 percentiles or a physical-phone claim.
+
+The final 0.4.7 deployment also completed a separate [100-command sanity
+trial](final-ui-sanity.jsonl): p50 1,320 ms, p95 1,656 ms, p99 1,772 ms,
+maximum 1,799 ms, no failures/rejections/corrections and queue maximum one.
+It is not pooled into the eight-condition 0.4.6 comparison.
+
 
 [Actual destination stop/restart](runtime-restart.json) left a move unresolved
 with HTTP 202, `pending=true`, and `transportAck=false`. The selected pier was
@@ -125,8 +224,10 @@ ACK alone is never treated as successful installation/publication/gameplay.
 
 ## Access and remaining work
 
-Three dedicated private HTTPS endpoints were checked locally with authenticated
-ship UI/API access. Every preexisting proxy mapping was preserved. Access from
+The [final health check](final-health.json) confirms three running, healthy fakes,
+nine compiled game Hoon sources and 18 pure assertions on each, exact deployed
+client bytes, working authenticated HTTPS and login pages, explicit cadence, and
+no pending command or asset work. Every preexisting proxy mapping was preserved. Access from
 Sourceport's browser has **not yet been independently verified**; SSH to that
 laptop was unavailable. Deployment URLs, lifecycle configuration and login
 material are deliberately outside Git.

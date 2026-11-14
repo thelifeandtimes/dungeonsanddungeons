@@ -39,10 +39,10 @@ axes[0,0].set(xticks=list(xs),xticklabels=names,ylabel='Client round trip (ms)',
 for r in trials:
  raw=[json.loads(line) for line in (root/(r['name']+'.jsonl')).read_text().splitlines()];v=sorted(x['latencyMs'] for x in raw if x['kind']=='command')
  axes[0,1].plot(v,[(i+1)/len(v) for i in range(len(v))],label=f"{r['name']} (n={len(v)})")
+ if r['windowMs']==0:
+  commands=[x for x in raw if x['kind']=='command'];axes[1,0].plot([x['index'] for x in commands],[x['latencyMs'] for x in commands],alpha=.7,label=r['name'])
 axes[0,1].set(xlabel='Client round trip (ms)',ylabel='Cumulative fraction',title='Latency distributions');axes[0,1].legend(fontsize=8)
-for r in trials:
- if r['windowMs']==0:axes[1,0].plot([b['first'] for b in r['blocks']],[b['p95'] for b in r['blocks']],marker='.',label=r['name'])
-axes[1,0].set(xlabel='First command in each 100-command block',ylabel='Block p95 (ms)',title='Tail latency through sustained runs');axes[1,0].legend(fontsize=8)
+axes[1,0].set(xlabel='Command index',ylabel='Round trip (ms)',title='Latency during each explicit trial');axes[1,0].legend(fontsize=8)
 scheduled=[r for r in trials if r['windowMs']]
 axes[1,1].bar([str(r['windowMs']) for r in scheduled],[r['late']['p95'] for r in scheduled],color='#ae6228')
 axes[1,1].set(xlabel='Candidate window (ms)',ylabel='Host p95 lateness (ms)',title='Resolution after assigned boundary')
