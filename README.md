@@ -1,11 +1,13 @@
 # Dungeons & Dungeons
 
-A peer-to-peer dungeon game on Urbit. Every ship owns a world with a home,
-an exterior map, and dungeons. Players build, explore, fight, solve puzzles,
-and raid one another. Displayed possessions can be stolen; a protected vault
-keeps selected items safe.
+A peer-to-peer dungeon game on Urbit. Every ship owns a biome world with a
+buildable fortress, a keep interior and dungeons. Players leave home to gather
+foreign resources, build production hubs, fight, solve puzzles, trade from their
+backpacks and raid one another. Trading grants no protection: carried possessions
+can be lost on death. Displayed items can be stolen; only the core vault protects
+stored items. World owners can ban visitors and items from unwanted creators.
 
-**Status:** architecture and dependency research. No playable game or game
+**Status:** game-design baseline and dependency research. No playable game or game
 nexus exists yet. Requirements are recorded separately from proposed mechanics.
 
 - Android: Stuart (@thelifeandtimes)
@@ -14,7 +16,7 @@ nexus exists yet. Requirements are recorded separately from proposed mechanics.
 
 Read the [engine design](docs/game-engine.md), [architecture](docs/architecture.md),
 [Grubbery research](docs/grubbery-research.md), [network experiments](docs/network-experiments.md),
-and [contribution workflow](CONTRIBUTING.md).
+[visual design brief](docs/visual-design.md), and [contribution workflow](CONTRIBUTING.md).
 
 ## Local fakeships in tmux
 

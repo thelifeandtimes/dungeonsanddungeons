@@ -57,3 +57,18 @@ For a new mechanic, first add a portable input/result fixture, then the Hoon rul
 then the reference web interaction. Stuart and Dustin can implement the same
 fixture in their clients independently. Clients share contracts and assets;
 rendering technology remains their choice.
+
+## Design first, then independent feature branches
+
+Land the game-design baseline on `master` before starting the networking spike.
+The next planned branch is `feature/network-exploration`: two ships, admission,
+basic traversal into a foreign dungeon, remote-scry art and measured response.
+Visual mockups can proceed separately on `design/visual-mockups`, guided by the
+[visual design brief](docs/visual-design.md). These are planned branch names, not
+currently delivered features.
+
+Keep their shared contract small: semantic asset IDs, outdoor/interior map modes,
+keep-door/dungeon transitions, anchors and pending/confirmed UI states. Submit
+changes to that contract through `master` early, and merge the updated baseline
+into both branches. Final art replaces placeholder assets without redefining
+collision or turn timing. This workflow needs no backend completion to begin art.

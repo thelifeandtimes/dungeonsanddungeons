@@ -74,7 +74,7 @@ chosen pacing; reflex PvP must wait for evidence.
 Use versioned test packs of roughly 64 KiB, 256 KiB and 1 MiB (test inputs, not
 limits), on cold ship+device, warm ship/cold device, and warm device caches.
 Record time to world shell, first visible terrain, first actionable scene, full
-current-zone art and optional prefetch completion. Test exterior -> home ->
+current-zone art and optional prefetch completion. Test exterior -> fortress grounds -> keep ->
 dungeon priority changes, rapid zone switching and cancellation.
 
 Prove payload bytes use remote scry by tracing the namespace request and checking
@@ -110,11 +110,45 @@ visits; a successful first load does not establish stable operation.
   puzzle progress survive. Reestablish subscriptions and drain late callbacks.
 - Open chests twice and concurrently; one generated content set, one claim/item.
 
+- Refuse banned visitors and creator-banned cargo before entry. Include equipment,
+  nested containers, restacked lots and crafted descendants. Recheck stale
+  preflights against the current policy; refusal cannot delete departure cargo.
+- Apply a ban during a visit, trade and pending transfer. Previously committed
+  ownership stands; removed gear stops contributing bonuses; recovery never
+  duplicates, confiscates or restores already-lost items.
+- Reject a trade containing vault items, stale offers or invalid quantities. An
+  offer change clears both confirmations; two trades cannot reserve the same lot.
+- Order death immediately before/after trade commit, including lost receipts and
+  restart. Starting cargo and equipped gear must be lootable once, with no trade
+  immunity or restoration of the departure snapshot.
+- Consume multi-biome ingredients once, retain provenance and reject a locally
+  self-sufficient advanced recipe. Reload crafting/harvest jobs without double
+  issuance. An inbound gift alone does not satisfy a personal foreign expedition.
+- Walk across a fortress boundary without changing map coordinates or scale; use
+  its keep door to change to interior mode. Reconnect in both locations, and
+  preserve an exit when a structure is moved/removed during an active visit.
+
 ## First experiment deliverable
 
 A minimal game nexus, a two-ship driver, one tiny sprite atlas and a web control
-panel: send a move, receive its accepted revision, load the atlas through remote
-scry, disconnect, reconnect and repeat. Save reproducible measurements and a
-cadence decision before building the complete combat/content system. Plot latency
+panel: admit a visitor from ship A into ship B's world, walk through a dungeon
+entrance, explore a small room using authoritative collision, and return. Send
+moves, receive accepted revisions, load the atlas through remote scry, disconnect,
+reconnect and repeat. The same outdoor renderer covers fortress grounds; a keep
+entrance uses the same mode transition as the dungeon. Use placeholder art against
+the shared [visual design brief](visual-design.md), not a second asset contract.
+Full trading, resource progression and combat are later gates above, not
+prerequisites for measuring this first exploration loop. Save reproducible
+measurements and a cadence decision before building the complete combat/content system. Plot latency
 and loading distributions when data exists; no simulated numbers should be
 presented as measured performance.
+
+## Branch sequencing
+
+Merge the design baseline to `master` first. Start the networking/exploration
+experiment on `feature/network-exploration` from that merged baseline in a later
+step. Visual work can proceed on `design/visual-mockups` from the same baseline.
+Branch names are planned, not evidence those branches or deliverables exist.
+Merge contract changes through `master` in small PRs so art and the experiment
+continue to agree on IDs, map modes, anchors and loading states. This document
+specifies experiments; it does not claim they have been run.
