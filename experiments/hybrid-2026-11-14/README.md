@@ -107,7 +107,7 @@ final run supplements, rather than replaces, the 0.6.17 cadence comparison.
 **81 JS tests**, **65 actual Hoon assertions** (18 original, 10 hybrid replay,
 32 control, 5 hybrid migration), and **14 portable JS/Hoon fixture scenarios**
 passed. The richer local game's **25 browser checks** also passed with no runtime
-errors. Review build 0.6.19 includes input-budget splitting between complete frames:
+errors. App 0.6.19 includes input-budget splitting between complete frames:
 eight active actors can otherwise exceed 256 inputs before the 40-tick bound.
 A unit test and actual Hoon replay cover the full 256-input batch. This is not
 an eight-client transport-capacity measurement. Deterministic builds preserve the generated HTML and art manifests.
@@ -124,7 +124,22 @@ the successful test. No piers were reset or replaced.
 
 Compact correctness evidence is in [correctness.json](correctness.json). Private
 HTTPS login and authenticated application delivery are checked from the server.
-Physical Sourceport browser access remains a manual review step.
+Physical Sourceport browser access remains a manual review step. The earlier
+three-ship HTTPS checks passed before the final lifecycle interruption; current
+availability is recorded separately below.
+
+A final 0.6.19 health observation found one orphaned `%peek` completion in a
+home sender after timeout/reload, with no crash or owed framework work. Version
+0.6.20 applies the existing application's idle-completion drain to hybrid workers:
+late completions are logged without payloads and cannot be mistaken for a game
+outcome. This is application code, not a Grubbery patch. Compilation and all three source checks passed on 0.6.20. The repeated runtime
+probe passed four outage/pending-state checks, then the lifecycle manager marked
+the stop interrupted and refused both start and its documented recovery paths.
+This is an incomplete test, not a successful second restart. The destination
+remains stopped; the two other application interfaces remain available. Piers,
+private endpoint mappings and the exact pending checkpoint were preserved.
+Manual lifecycle recovery is required before the final queue-drain qualification
+and the requested three-running-ship handoff. The PR remains a draft.
 
 ## Asset boundary
 

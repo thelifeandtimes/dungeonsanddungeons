@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Hybrid checkpoint recovery across an actual selected destination restart.
 
-The private adapter owns lifecycle and takes exactly 'stop' or 'start'. No
+The private adapter owns lifecycle and takes exactly 'stop' or 'start'. It must
+wait for the operation's terminal success, raising on interruption; HTTP
+disappearance alone is not lifecycle completion. No
 runtime manager, pier identity, credentials or machine configuration live here.
 """
 import argparse,copy,json,pathlib,secrets,subprocess,sys,time

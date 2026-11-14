@@ -40,6 +40,8 @@
     },
     "selectedAtlasBuilder": "Pillow 13.0.0",
     "qualificationReport": "experiments/hybrid-2026-11-14/README.md",
-    "qualifiedAppVersion": "0.6.19"
+    "browserQualifiedAppVersion": "0.6.19",
+    "reviewAppVersion": "0.6.20",
+    "finalRuntimeQualification": "blocked by interrupted lifecycle-manager operation; see report"
   }
 }

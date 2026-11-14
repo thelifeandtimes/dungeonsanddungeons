@@ -62,6 +62,8 @@ only a typed poke inbox, not saved-state reads. The writer records transitions a
 outgoing work before acknowledging an incoming application packet. Peer resolution
 and sends happen in separate workers. A transport ACK cannot remove an outgoing
 packet; the receiver's application ACK does so after it saves the transition.
+Idle workers drain late completions from timed-out calls, separately from valid
+application receipts, so reconnects cannot accumulate those abandoned results.
 
 Home replicas contain only the admitted actor's committed public fields. Updates
 carry a base and resulting replica revision. A missing base requests a full
@@ -124,7 +126,8 @@ and real RTCDataChannels. Its local fake-network measurements cannot establish
 public Urbit, WAN, TURN or Sourceport-device performance.
 
 The restart adapter is a private Python file taking only `stop` or `start`; it must
-select exactly the disposable destination, preserve its pier, and restore it even
+select exactly the disposable destination, wait for terminal operation success
+(HTTP disappearance is insufficient), preserve its pier, and restore it even
 if a check fails. Inspect your lifecycle manager before writing that adapter.
 
 Do not change the installed/source snapshot while a latency trial is running.

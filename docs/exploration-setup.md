@@ -230,7 +230,7 @@ latency trial or independent Sourceport-device verification.
 
 ## Hybrid simulator experiment
 
-App 0.6.19 adds `/apps/dungeons/network` alongside the original action-response
+App 0.6.20 adds `/apps/dungeons/network` alongside the original action-response
 client. Follow the [hybrid guide](hybrid-exploration.md) for admission, simulator
 leases/handoff, fixture replay and actual WebRTC/Ames tests. It uses the same
 qualified framework/runtime/pill and existing asset transport. Republish the

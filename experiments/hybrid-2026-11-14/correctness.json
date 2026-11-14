@@ -50,36 +50,6 @@
       "passed": true
     }
   },
-  "hybrid-framework": {
-    "evidenceSha256": "f5c01affbab82ff49fada2f72daed35e4622f51bd0dbecadf8e6595f1b74ab63",
-    "result": {
-      "utc": "2026-11-14T20:31:36.162826+00:00",
-      "frameworkCommit": "ff2b66b58d1ed15f4aecbe7a065559028eb1fb7b",
-      "files": 1441,
-      "sourceTreeSha256": "02f651d30a80e4743b24e9d17925a360872d462b0b160535b59f56870ac5d291",
-      "definition": "sorted desk-relative path + NUL + bytes",
-      "ships": [
-        {
-          "ship": "zod",
-          "missing": [],
-          "mismatched": [],
-          "additions": []
-        },
-        {
-          "ship": "nec",
-          "missing": [],
-          "mismatched": [],
-          "additions": []
-        },
-        {
-          "ship": "bud",
-          "missing": [],
-          "mismatched": [],
-          "additions": []
-        }
-      ]
-    }
-  },
   "hybrid-original-smoke": {
     "evidenceSha256": "97d0d9b05514bbd1643fbce3d6de115ad100462e27dfd7607d4d5b056c60f6c2",
     "result": {
@@ -809,35 +779,6 @@
       ]
     }
   },
-  "hybrid-private-https": {
-    "evidenceSha256": "46e0417a0721ae7327c1c5a51c0a41d54e1ddaa099b8b593d8235c1109a102e5",
-    "result": {
-      "boundary": "server-local private tailnet HTTPS; not independent Sourceport device",
-      "ships": [
-        {
-          "ship": "zod",
-          "status": 200,
-          "bytes": 79203,
-          "matchesSource": true,
-          "anonymousLoginStatus": 200
-        },
-        {
-          "ship": "nec",
-          "status": 200,
-          "bytes": 79203,
-          "matchesSource": true,
-          "anonymousLoginStatus": 200
-        },
-        {
-          "ship": "bud",
-          "status": 200,
-          "bytes": 79203,
-          "matchesSource": true,
-          "anonymousLoginStatus": 200
-        }
-      ]
-    }
-  },
   "hybrid-fixtures-final": {
     "evidenceSha256": "80a29648a9b7e9909f25606eb65e23de617ff5d473ec65cf49d045a0b0eec0ca",
     "result": {
@@ -931,6 +872,212 @@
           "extraSourceFiles": []
         }
       ]
+    }
+  },
+  "hybrid-framework-final": {
+    "evidenceSha256": "2f72bed9f6be322d89c764d35909be392acb5e24027006ffa1e65a9261f0de82",
+    "result": {
+      "utc": "2026-11-14T20:56:54.550831+00:00",
+      "frameworkCommit": "ff2b66b58d1ed15f4aecbe7a065559028eb1fb7b",
+      "files": 1441,
+      "sourceTreeSha256": "02f651d30a80e4743b24e9d17925a360872d462b0b160535b59f56870ac5d291",
+      "definition": "sorted desk-relative path + NUL + bytes",
+      "ships": [
+        {
+          "ship": "zod",
+          "missing": [],
+          "mismatched": [],
+          "additions": []
+        },
+        {
+          "ship": "nec",
+          "missing": [],
+          "mismatched": [],
+          "additions": []
+        },
+        {
+          "ship": "bud",
+          "missing": [],
+          "mismatched": [],
+          "additions": []
+        }
+      ]
+    }
+  },
+  "hybrid-first-atlas-trace": {
+    "evidenceSha256": "6a8d786ef2213eee8a58f9ab260c2c37de10e1fc82d62d9119822efdcc654b12",
+    "result": {
+      "bud": {
+        "failures": 0,
+        "cancellations": 0,
+        "cached": 4,
+        "remoteReads": 7,
+        "cacheHits": 3,
+        "payloadTransport": "remote-scry-only",
+        "active": 0,
+        "maxActive": 1,
+        "hearthTrace": [
+          {
+            "status": "ready",
+            "key": "~nec-hearth",
+            "digest": "0xab6d.41fa.1a76.6743.73ad.5c3d.0af5.088d.ea0e.f5ca.16f3.3b60.31ed.79e8.08ec.6180",
+            "transport": "remote-scry",
+            "bytes": 10038,
+            "ship": "~nec",
+            "elapsedMs": 1318,
+            "path": "/g/x/1/grubbery//1/dungeons/assets/8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab"
+          }
+        ]
+      },
+      "zod": {
+        "failures": 0,
+        "cancellations": 0,
+        "cached": 4,
+        "remoteReads": 3,
+        "cacheHits": 3,
+        "payloadTransport": "remote-scry-only",
+        "active": 0,
+        "maxActive": 2,
+        "hearthTrace": [
+          {
+            "status": "ready",
+            "key": "~nec-hearth",
+            "digest": "0xab6d.41fa.1a76.6743.73ad.5c3d.0af5.088d.ea0e.f5ca.16f3.3b60.31ed.79e8.08ec.6180",
+            "transport": "remote-scry",
+            "bytes": 10038,
+            "ship": "~nec",
+            "elapsedMs": 1450,
+            "path": "/g/x/1/grubbery//1/dungeons/assets/8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab"
+          }
+        ]
+      }
+    }
+  },
+  "hybrid-final-https-health": {
+    "evidenceSha256": "5bb1aab129213914864d5d6df633c9c1c8e9fe92a973d24767e861e7d51accae",
+    "result": {
+      "boundary": "server-local private tailnet HTTPS; not an independent Sourceport device",
+      "appVersion": "0.6.19",
+      "ships": [
+        {
+          "ship": "zod",
+          "status": 200,
+          "matchesSource": true,
+          "anonymousLoginStatus": 200
+        },
+        {
+          "ship": "nec",
+          "status": 200,
+          "matchesSource": true,
+          "anonymousLoginStatus": 200
+        },
+        {
+          "ship": "bud",
+          "status": 200,
+          "matchesSource": true,
+          "anonymousLoginStatus": 200
+        }
+      ]
+    }
+  },
+  "pre-final-cleanup-fiber-health": {
+    "evidenceSha256": "b21307fc0181c4c82b3b3bfa6cf868cf029ac09391ff63b6fc512f57f85213f9",
+    "ships": [
+      {
+        "ship": "bud",
+        "version": "0.6.19",
+        "crashedFibers": 0,
+        "skippedEvents": 1
+      },
+      {
+        "ship": "nec",
+        "version": "0.6.19",
+        "crashedFibers": 0,
+        "skippedEvents": 0
+      },
+      {
+        "ship": "zod",
+        "version": "0.6.19",
+        "crashedFibers": 0,
+        "skippedEvents": 0
+      }
+    ]
+  },
+  "hybrid-source-0.6.20": {
+    "evidenceSha256": "b0d0bc68930f11bdb392d98c291b9b9a2bf953598c9a2f7d82510ea8ce6efa28",
+    "result": {
+      "version": "0.6.20",
+      "codeTreeSha256": "faa7ec44c0b68b69ef7bb2eb6e2e890d39c4e89ce8b4360769efd6562375f328",
+      "ships": [
+        {
+          "ship": "bud",
+          "checks": 29,
+          "passed": true,
+          "extraSourceFiles": []
+        },
+        {
+          "ship": "nec",
+          "checks": 29,
+          "passed": true,
+          "extraSourceFiles": []
+        },
+        {
+          "ship": "zod",
+          "checks": 29,
+          "passed": true,
+          "extraSourceFiles": []
+        }
+      ]
+    }
+  },
+  "incomplete-final-restart": {
+    "evidenceSha256": "858f8261689676e03b431c8fc5137e228730e0a21fd671f2e4786dc71c7116d4",
+    "result": {
+      "passed": false,
+      "checks": [
+        {
+          "name": "destination actually stopped",
+          "passed": true
+        },
+        {
+          "name": "home durably queues while destination is offline",
+          "passed": true
+        },
+        {
+          "name": "home nexus reload retains exact pending checkpoint",
+          "passed": true
+        },
+        {
+          "name": "transport absence cannot commit game state",
+          "passed": true
+        }
+      ],
+      "stage": "lifecycle manager refused start after an interrupted stop; recovery also refused"
+    }
+  },
+  "current-environment-blocker": {
+    "evidenceSha256": "6b688a10b17f8f00e6888d613f271d543e58c183ecc08fd5bc6315a52d5db4ad",
+    "result": {
+      "utc": "2026-11-14T21:08:28.899767+00:00",
+      "appVersion": "0.6.20",
+      "ships": [
+        {
+          "ship": "zod",
+          "httpStatus": 200,
+          "applicationAvailable": true
+        },
+        {
+          "ship": "nec",
+          "httpStatus": 502,
+          "applicationAvailable": false
+        },
+        {
+          "ship": "bud",
+          "httpStatus": 200,
+          "applicationAvailable": true
+        }
+      ],
+      "blocker": "Destination runtime stopped behind an interrupted project-member stop. Start refused as project_busy; documented recovery and exit observation refused as project_expanded. No raw runtime or ledger override attempted."
     }
   }
 }

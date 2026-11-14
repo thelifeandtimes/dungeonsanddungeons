@@ -139,8 +139,26 @@
   (pure:m ?=(~ err))
 ++  news
   =/  m  (fiber:fiber:nexus ,~)
-  ;<  *  bind:m  (take-news:io /hybrid)
-  (pure:m ~)
+  |-
+  ;<  ev=intake:fiber:nexus  bind:m
+    |=  input:fiber:nexus
+    :+  ~  q.state
+    ?+  in  [%skip ~]
+        ~  [%wait ~]
+        [~ %news * *]
+      ?.  =(/hybrid wire.u.in)  [%skip ~]
+      [%done u.in]
+        [~ %pack * *]  [%done u.in]
+        [~ %peek * *]  [%done u.in]
+        [~ %poke * *]
+      ?.  |(=([/ %timer-wake] p.sage.u.in) =([/ %sig] p.sage.u.in) =([/ %time] p.sage.u.in) =([/ %entropy] p.sage.u.in) =([/ %ship] p.sage.u.in))  [%skip ~]
+      [%done u.in]
+    ==
+  ?:  ?=(%news -.ev)  (pure:m ~)
+  :: Called only after IO completed or timed out. Late completions from an
+  :: abandoned await must not accumulate, or become a new game's outcome.
+  ~&  [%dungeons-hybrid-retired-intake -.ev]
+  $
 ++  sender
   =/  m  (fiber:fiber:nexus ,~)
   ;<  who=@p  bind:m  (get-state-as:io ,@p)

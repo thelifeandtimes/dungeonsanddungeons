@@ -91,8 +91,12 @@ worlds, actors, vaults and challenge answers never become a visitor snapshot.
 - [x] Three-ship correctness: 30 final browser checks; two 200-move cadence
   comparisons plus three-participant confirmation; actual runtime restart,
   expired-lease refusal and exactly-once recovery.
-- [x] Final documentation, review package and reproducible commands. All three
-  private HTTPS login and application routes passed server-local checks.
+- [x] Final documentation, review package and reproducible commands.
+- [ ] Final runtime handoff: a repeated 0.6.20 restart hit an interrupted
+  lifecycle-manager stop. The destination is stopped; the other two application
+  interfaces remain available. Supported start/recovery paths refused the
+  operation. Manual operator recovery is required; preserve all piers and
+  the exact pending checkpoint. Earlier three-ship HTTPS checks passed;
   Sourceport remains an independent device check.
 - PR publication and CI are tracked on [PR 2](https://github.com/thelifeandtimes/dungeonsanddungeons/pull/2);
   measured evidence is in [the qualification report](../experiments/hybrid-2026-11-14/README.md).
