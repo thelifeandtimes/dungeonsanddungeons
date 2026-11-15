@@ -55,7 +55,7 @@ summary{cursor:pointer;color:#dccb9f;font-size:14px;padding:8px 0;min-height:var
 /* ---------- Shell ---------- */
 .shell{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"world drawer rail";height:100%;width:100%}
 .world{grid-area:world;position:relative;overflow:hidden;min-width:0;background:#1a2526;isolation:isolate}
-.world-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;touch-action:none;outline:none;z-index:0}
+.world-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:auto;touch-action:none;outline:none;z-index:0}
 .world:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;box-shadow:inset 0 0 90px #0b121499;transition:box-shadow .25s}
 #game[data-mode=combat] .world:after{box-shadow:inset 0 0 0 2px #e2725f99,inset 0 0 90px #5a1d1688}
 #game[data-mode=build] .world:after{box-shadow:inset 0 0 0 3px #dfbd7ecc,inset 0 0 70px #0b1214aa}

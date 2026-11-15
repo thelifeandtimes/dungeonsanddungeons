@@ -1,6 +1,7 @@
 // A public, read-only projection for the Hearth renderer. No local save, inventory,
 // combat engine, or hidden world state participates in shared exploration.
 import {blocked} from './rules.mjs';
+import {scenery} from './scenery.mjs';
 
 export const CELL=3;
 export const ZONES={outdoor:{width:12,height:10,name:'Fortress grounds'},keep:{width:8,height:8,name:'The keep'},dungeon:{width:8,height:8,name:'The old dungeon'}};
@@ -27,8 +28,9 @@ export function makeView(){
   width:m.width*CELL,depth:m.height*CELL,shared:{...m,cell:CELL,tiles:Array.from({length:m.width*m.height},(_,i)=>{const x=i%m.width,y=Math.floor(i/m.width);return{gx:x,gy:y,...worldPoint(zone,x,y),blocked:blocked({zone,x,y})};})},
   objects:doors(zone).map(d=>({...d,...worldPoint(zone,d.x,d.y),gridX:d.x,gridY:d.y,kind:'door',walkable:true,rotation:0,size:[2,1]})),
  }]));
+ for(const [zone,map] of Object.entries(maps))map.shared.scenery=scenery(zone,map.shared.tiles,CELL,map.shared.width,map.shared.height);
  return{shared:true,now:0,revision:0,actors:{hero:{id:'hero',name:'Traveler',position:{map:'outdoor',...worldPoint('outdoor',1,1)},heading:4,appearance:{},hp:100,maxHp:100,alive:false}},
-  worlds:{shared:{id:'shared',biome:'prairie-river-valley',terrain:{},nodes:{}}},maps,items:{},caches:{},settings:{zoom:1,reducedMotion:false,showBoundaries:false},editor:null};
+  worlds:{shared:{id:'shared',biome:'mountain',terrain:{},nodes:{}}},maps,items:{},caches:{},settings:{zoom:1,overview:false,reducedMotion:false,showBoundaries:false},editor:null};
 }
 export function project(view,client,artRevision=0){
  const next={},old=view.actors,our=client.home?.our;
@@ -36,7 +38,7 @@ export function project(view,client,artRevision=0){
   if(!a.active)continue;const id=ship===our?'hero':ship,p=worldPoint(a.zone,a.x,a.y),prior=old[id];
   let heading=prior?.heading??4;
   if(prior?.position.map===a.zone){const dx=p.x-prior.position.x,dz=p.z-prior.position.z;if(dx||dz)heading=Math.abs(dx)>Math.abs(dz)?dx>0?2:6:dz>0?4:0;}
-  next[id]={id,name:ship,ship,position:{map:a.zone,...p},heading,appearance:{sharedArtRevision:artRevision},hp:a.hp,maxHp:100,alive:true};
+  next[id]={id,name:ship,ship,position:{map:a.zone,...p},motionIdentity:a.session,motionSequence:a.seq,motionEpoch:client.state.epoch,motionStep:CELL,heading,appearance:{sharedArtRevision:artRevision},hp:a.hp,maxHp:100,alive:true};
  }
  // The scene can render a lobby before admission and after a committed return.
  next.hero??={...old.hero,alive:false};view.actors=next;view.now=Date.now();view.revision=client.state?.tick||0;return view;

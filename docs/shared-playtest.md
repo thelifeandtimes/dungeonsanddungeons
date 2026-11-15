@@ -55,6 +55,26 @@ manifest; its service worker caches only static shell/renderer files. Multiplaye
 still needs the home and destination ships online. No live API, login or peer
 asset response is served from its offline cache.
 
+App `0.7.4` restores the original mountain courtyard's blended soil/stone
+material, environmental models, interior dressing and close camera framing.
+The 3D canvas uses antialiasing and up to 2× pixel density, capped at four million
+pixels. Character atlases retain their original pixel-art filtering and verified
+remote-scry delivery. Static shared-world shadows are reused between frames.
+
+Received adjacent steps animate along their actual grid path, including quick
+turns; the camera follows with frame-rate independent easing. Player labels use
+the same rendered positions. The short animation buffer is bounded to 320 ms;
+it never predicts a move or writes an interpolated position into simulation or
+saves. Room changes, changed simulator epochs, re-admission and skipped-step
+corrections snap to the received position. Reduced-motion preferences disable
+the interpolation and camera easing.
+
+Tap the small map, or press **M**, to switch between following your traveler and
+the whole room. **Session → Explore** can walk to either entrance; use the action
+button there to enter. The existing collision grid, saved coordinates, simulator
+and WebRTC protocol are unchanged. The [visual qualification](../experiments/visuals-2026-11-15/README.md)
+separates local rendering checks from the installed-ship verification.
+
 ## Transfer or recover the simulator
 
 Under **☰ → Host handoff**:

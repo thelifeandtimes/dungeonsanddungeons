@@ -1,0 +1,1066 @@
+{
+  "utc": "2026-11-15T18:02:23.557006+00:00",
+  "version": "0.7.4",
+  "installedSource": {
+    "utc": "2026-11-15T18:01:23.761862+00:00",
+    "version": "0.7.4",
+    "codeTreeSha256": "19a104dab5060c34b240cb05e229648f43810cc220bceeffa79b65cdbe15949d",
+    "ships": [
+      {
+        "ship": "zod",
+        "checks": [
+          {
+            "file": "bill.json",
+            "status": 200,
+            "exactBytes": false,
+            "jsonEquivalent": true,
+            "passed": true,
+            "expectedSha256": "7f70ea83f0c727a85c833c54f75d656e793d3818bfe352f631c4df1c3e43b672",
+            "actualSha256": "cc86a8c79d0827f0569bd8f244c9dcb73f20e3e7e71db708d9bb1d17a4622e56"
+          },
+          {
+            "file": "lib/dungeons-assets.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "91bb20e52ba13d940c2d02fedfb1f469ae9a235a7d01cbbc91b74b557e316c9c",
+            "actualSha256": "91bb20e52ba13d940c2d02fedfb1f469ae9a235a7d01cbbc91b74b557e316c9c"
+          },
+          {
+            "file": "lib/dungeons-groups.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "7ff12a549fc525b1519f227c1fa73a03128a6a7da860e2d6347823c2f47c18fe",
+            "actualSha256": "7ff12a549fc525b1519f227c1fa73a03128a6a7da860e2d6347823c2f47c18fe"
+          },
+          {
+            "file": "lib/dungeons-http-cache.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "854a540293a45f795f0736ffe3eb63f7703d0ac265361f4d703682eeb3c23d0a",
+            "actualSha256": "854a540293a45f795f0736ffe3eb63f7703d0ac265361f4d703682eeb3c23d0a"
+          },
+          {
+            "file": "lib/dungeons-io.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "49e0ed2934d94a0edaedd8ec389ffc9cb9492959955109a18e9a8879f89ec117",
+            "actualSha256": "49e0ed2934d94a0edaedd8ec389ffc9cb9492959955109a18e9a8879f89ec117"
+          },
+          {
+            "file": "lib/dungeons-live-control.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "8ade31b8748a5a16089aae9c00e6df5e940c15fa64a953d423cf5f8cf8e231cd",
+            "actualSha256": "8ade31b8748a5a16089aae9c00e6df5e940c15fa64a953d423cf5f8cf8e231cd"
+          },
+          {
+            "file": "lib/dungeons-live-rules.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "8bc2d332450615ab84206f9f787698aecc4070ea464babd0cc4c565181494847",
+            "actualSha256": "8bc2d332450615ab84206f9f787698aecc4070ea464babd0cc4c565181494847"
+          },
+          {
+            "file": "lib/dungeons-live.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "bae5b2bb305f5c1ed8fea6f085e3b3fd67b575195279911bb0aea592a85eb22d",
+            "actualSha256": "bae5b2bb305f5c1ed8fea6f085e3b3fd67b575195279911bb0aea592a85eb22d"
+          },
+          {
+            "file": "lib/dungeons-manifest.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "b28c4cacd7118552fb00c401981042c47154318f4e78865fd9efe148e15de752",
+            "actualSha256": "b28c4cacd7118552fb00c401981042c47154318f4e78865fd9efe148e15de752"
+          },
+          {
+            "file": "lib/dungeons-packs.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "87ce688f2111aca530f5771eff92c0e7d27e1f108f9b772dfc2849ee8c832761",
+            "actualSha256": "87ce688f2111aca530f5771eff92c0e7d27e1f108f9b772dfc2849ee8c832761"
+          },
+          {
+            "file": "lib/dungeons-permissions.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "83017bb013266a15c1ed05c2fb7946ae44978832261266c31c47df956dc6f69b",
+            "actualSha256": "83017bb013266a15c1ed05c2fb7946ae44978832261266c31c47df956dc6f69b"
+          },
+          {
+            "file": "lib/dungeons-rules.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "6af348a756d4f7249a49c0871eeee7c42217ae73340a89ffb61d33cfc48cd233",
+            "actualSha256": "6af348a756d4f7249a49c0871eeee7c42217ae73340a89ffb61d33cfc48cd233"
+          },
+          {
+            "file": "lib/dungeons-tests.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "dcf1191a3069d86a6c015843e06758bc1293b9057a15c3ddc9ddd14ad78021e6",
+            "actualSha256": "dcf1191a3069d86a6c015843e06758bc1293b9057a15c3ddc9ddd14ad78021e6"
+          },
+          {
+            "file": "lib/dungeons-web.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "03e3fd9b84937212f7b5b915b77f11c7dfb1c0580e71313639829b352db4eefe",
+            "actualSha256": "03e3fd9b84937212f7b5b915b77f11c7dfb1c0580e71313639829b352db4eefe"
+          },
+          {
+            "file": "mar/clay/base/helm/pass.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "d90f713fdd5df8b4cac4ff4934fcc3aab5f736fa6ff6faf711173a45c5b3985c",
+            "actualSha256": "d90f713fdd5df8b4cac4ff4934fcc3aab5f736fa6ff6faf711173a45c5b3985c"
+          },
+          {
+            "file": "nex/dungeons/app.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "f086812610a83ba6c897fe33f18cf485bba5dc58e6478adbb96715d805c64bd7",
+            "actualSha256": "f086812610a83ba6c897fe33f18cf485bba5dc58e6478adbb96715d805c64bd7"
+          },
+          {
+            "file": "nex/dungeons/app.js",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "df89c8dc5c70ec77605510c3397a77f8e5cfe54248e1809626787f2789605866",
+            "actualSha256": "df89c8dc5c70ec77605510c3397a77f8e5cfe54248e1809626787f2789605866"
+          },
+          {
+            "file": "nex/dungeons/core.mjs",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "163dc736204c9b63a495138e641bf222d6448ab8138ce116f835088e8d7e11e4",
+            "actualSha256": "163dc736204c9b63a495138e641bf222d6448ab8138ce116f835088e8d7e11e4"
+          },
+          {
+            "file": "nex/dungeons/groups.json",
+            "status": 200,
+            "exactBytes": false,
+            "jsonEquivalent": true,
+            "passed": true,
+            "expectedSha256": "a1de4817c980c609007a9b6b24393d40b540a247cf9c791070309431b2cfa69f",
+            "actualSha256": "39ad92826d47e635500ecc9d8031268b2c4683a871aaabd5f11d9e4ef8e7dd2c"
+          },
+          {
+            "file": "nex/dungeons/index.html",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "32a98f2cbdaffa6b9df74deae0ac173aab6e1df58dd12609e0340b41e94cf207",
+            "actualSha256": "32a98f2cbdaffa6b9df74deae0ac173aab6e1df58dd12609e0340b41e94cf207"
+          },
+          {
+            "file": "nex/dungeons/network.html",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "3eef6303741267a449cf208416dbfc7c33cb71695623cbee407f0b23d9c6bfb5",
+            "actualSha256": "3eef6303741267a449cf208416dbfc7c33cb71695623cbee407f0b23d9c6bfb5"
+          },
+          {
+            "file": "nex/dungeons/play-sw.js",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "36d3cdc2a60a08cc230a09a8fda3ee5c8ce951d5233e113744ba2924e75ac088",
+            "actualSha256": "36d3cdc2a60a08cc230a09a8fda3ee5c8ce951d5233e113744ba2924e75ac088"
+          },
+          {
+            "file": "nex/dungeons/play.html",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "bb956defac00d14d0117b807f41c57cc183aa3432ad56a085aaae4d4c57a3a1a",
+            "actualSha256": "bb956defac00d14d0117b807f41c57cc183aa3432ad56a085aaae4d4c57a3a1a"
+          },
+          {
+            "file": "nex/dungeons/play.webmanifest",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "4e8e88821aba4a67488393658861e617530a9ac5ceba80e583d5e539de2d16fe",
+            "actualSha256": "4e8e88821aba4a67488393658861e617530a9ac5ceba80e583d5e539de2d16fe"
+          },
+          {
+            "file": "nex/dungeons/weir.json",
+            "status": 200,
+            "exactBytes": false,
+            "jsonEquivalent": true,
+            "passed": true,
+            "expectedSha256": "06ba6bfd0fb8eaa7039108029a2466304c179c36f78d52e2a07a8e4f71ec2a5d",
+            "actualSha256": "691c833eb57927cabe36a97625d6a5d5093e29b0bf5741b26beefd662a4c1b30"
+          },
+          {
+            "file": "version.json",
+            "status": 200,
+            "exactBytes": false,
+            "jsonEquivalent": true,
+            "passed": true,
+            "expectedSha256": "2a677caeef95eb9849e6c4dcd8f3c38ec0696381f21608485f84d0f96fc448d9",
+            "actualSha256": "0de6184dd26c5dc8d760e0dd8d91fd209a25f185d179acc3270c84be29f365ab"
+          },
+          {
+            "file": "served/app.js",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "df89c8dc5c70ec77605510c3397a77f8e5cfe54248e1809626787f2789605866",
+            "actualSha256": "df89c8dc5c70ec77605510c3397a77f8e5cfe54248e1809626787f2789605866"
+          },
+          {
+            "file": "served/core.mjs",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "163dc736204c9b63a495138e641bf222d6448ab8138ce116f835088e8d7e11e4",
+            "actualSha256": "163dc736204c9b63a495138e641bf222d6448ab8138ce116f835088e8d7e11e4"
+          },
+          {
+            "file": "served/index.html",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "32a98f2cbdaffa6b9df74deae0ac173aab6e1df58dd12609e0340b41e94cf207",
+            "actualSha256": "32a98f2cbdaffa6b9df74deae0ac173aab6e1df58dd12609e0340b41e94cf207"
+          },
+          {
+            "file": "served/network.html",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "3eef6303741267a449cf208416dbfc7c33cb71695623cbee407f0b23d9c6bfb5",
+            "actualSha256": "3eef6303741267a449cf208416dbfc7c33cb71695623cbee407f0b23d9c6bfb5"
+          },
+          {
+            "file": "served/play.html",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "bb956defac00d14d0117b807f41c57cc183aa3432ad56a085aaae4d4c57a3a1a",
+            "actualSha256": "bb956defac00d14d0117b807f41c57cc183aa3432ad56a085aaae4d4c57a3a1a"
+          },
+          {
+            "file": "served/play.webmanifest",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "4e8e88821aba4a67488393658861e617530a9ac5ceba80e583d5e539de2d16fe",
+            "actualSha256": "4e8e88821aba4a67488393658861e617530a9ac5ceba80e583d5e539de2d16fe"
+          },
+          {
+            "file": "served/play-sw.js",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "36d3cdc2a60a08cc230a09a8fda3ee5c8ce951d5233e113744ba2924e75ac088",
+            "actualSha256": "36d3cdc2a60a08cc230a09a8fda3ee5c8ce951d5233e113744ba2924e75ac088"
+          },
+          {
+            "file": "installed/groups.json",
+            "status": 200,
+            "exactBytes": false,
+            "jsonEquivalent": true,
+            "passed": true,
+            "expectedSha256": "a1de4817c980c609007a9b6b24393d40b540a247cf9c791070309431b2cfa69f",
+            "actualSha256": "39ad92826d47e635500ecc9d8031268b2c4683a871aaabd5f11d9e4ef8e7dd2c"
+          },
+          {
+            "file": "installed/weir.json",
+            "status": 200,
+            "exactBytes": false,
+            "jsonEquivalent": true,
+            "passed": true,
+            "expectedSha256": "06ba6bfd0fb8eaa7039108029a2466304c179c36f78d52e2a07a8e4f71ec2a5d",
+            "actualSha256": "691c833eb57927cabe36a97625d6a5d5093e29b0bf5741b26beefd662a4c1b30"
+          }
+        ],
+        "extraSourceFiles": [],
+        "passed": true
+      },
+      {
+        "ship": "nec",
+        "checks": [
+          {
+            "file": "bill.json",
+            "status": 200,
+            "exactBytes": false,
+            "jsonEquivalent": true,
+            "passed": true,
+            "expectedSha256": "7f70ea83f0c727a85c833c54f75d656e793d3818bfe352f631c4df1c3e43b672",
+            "actualSha256": "cc86a8c79d0827f0569bd8f244c9dcb73f20e3e7e71db708d9bb1d17a4622e56"
+          },
+          {
+            "file": "lib/dungeons-assets.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "91bb20e52ba13d940c2d02fedfb1f469ae9a235a7d01cbbc91b74b557e316c9c",
+            "actualSha256": "91bb20e52ba13d940c2d02fedfb1f469ae9a235a7d01cbbc91b74b557e316c9c"
+          },
+          {
+            "file": "lib/dungeons-groups.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "7ff12a549fc525b1519f227c1fa73a03128a6a7da860e2d6347823c2f47c18fe",
+            "actualSha256": "7ff12a549fc525b1519f227c1fa73a03128a6a7da860e2d6347823c2f47c18fe"
+          },
+          {
+            "file": "lib/dungeons-http-cache.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "854a540293a45f795f0736ffe3eb63f7703d0ac265361f4d703682eeb3c23d0a",
+            "actualSha256": "854a540293a45f795f0736ffe3eb63f7703d0ac265361f4d703682eeb3c23d0a"
+          },
+          {
+            "file": "lib/dungeons-io.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "49e0ed2934d94a0edaedd8ec389ffc9cb9492959955109a18e9a8879f89ec117",
+            "actualSha256": "49e0ed2934d94a0edaedd8ec389ffc9cb9492959955109a18e9a8879f89ec117"
+          },
+          {
+            "file": "lib/dungeons-live-control.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "8ade31b8748a5a16089aae9c00e6df5e940c15fa64a953d423cf5f8cf8e231cd",
+            "actualSha256": "8ade31b8748a5a16089aae9c00e6df5e940c15fa64a953d423cf5f8cf8e231cd"
+          },
+          {
+            "file": "lib/dungeons-live-rules.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "8bc2d332450615ab84206f9f787698aecc4070ea464babd0cc4c565181494847",
+            "actualSha256": "8bc2d332450615ab84206f9f787698aecc4070ea464babd0cc4c565181494847"
+          },
+          {
+            "file": "lib/dungeons-live.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "bae5b2bb305f5c1ed8fea6f085e3b3fd67b575195279911bb0aea592a85eb22d",
+            "actualSha256": "bae5b2bb305f5c1ed8fea6f085e3b3fd67b575195279911bb0aea592a85eb22d"
+          },
+          {
+            "file": "lib/dungeons-manifest.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "b28c4cacd7118552fb00c401981042c47154318f4e78865fd9efe148e15de752",
+            "actualSha256": "b28c4cacd7118552fb00c401981042c47154318f4e78865fd9efe148e15de752"
+          },
+          {
+            "file": "lib/dungeons-packs.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "87ce688f2111aca530f5771eff92c0e7d27e1f108f9b772dfc2849ee8c832761",
+            "actualSha256": "87ce688f2111aca530f5771eff92c0e7d27e1f108f9b772dfc2849ee8c832761"
+          },
+          {
+            "file": "lib/dungeons-permissions.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "83017bb013266a15c1ed05c2fb7946ae44978832261266c31c47df956dc6f69b",
+            "actualSha256": "83017bb013266a15c1ed05c2fb7946ae44978832261266c31c47df956dc6f69b"
+          },
+          {
+            "file": "lib/dungeons-rules.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "6af348a756d4f7249a49c0871eeee7c42217ae73340a89ffb61d33cfc48cd233",
+            "actualSha256": "6af348a756d4f7249a49c0871eeee7c42217ae73340a89ffb61d33cfc48cd233"
+          },
+          {
+            "file": "lib/dungeons-tests.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "dcf1191a3069d86a6c015843e06758bc1293b9057a15c3ddc9ddd14ad78021e6",
+            "actualSha256": "dcf1191a3069d86a6c015843e06758bc1293b9057a15c3ddc9ddd14ad78021e6"
+          },
+          {
+            "file": "lib/dungeons-web.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "03e3fd9b84937212f7b5b915b77f11c7dfb1c0580e71313639829b352db4eefe",
+            "actualSha256": "03e3fd9b84937212f7b5b915b77f11c7dfb1c0580e71313639829b352db4eefe"
+          },
+          {
+            "file": "mar/clay/base/helm/pass.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "d90f713fdd5df8b4cac4ff4934fcc3aab5f736fa6ff6faf711173a45c5b3985c",
+            "actualSha256": "d90f713fdd5df8b4cac4ff4934fcc3aab5f736fa6ff6faf711173a45c5b3985c"
+          },
+          {
+            "file": "nex/dungeons/app.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "f086812610a83ba6c897fe33f18cf485bba5dc58e6478adbb96715d805c64bd7",
+            "actualSha256": "f086812610a83ba6c897fe33f18cf485bba5dc58e6478adbb96715d805c64bd7"
+          },
+          {
+            "file": "nex/dungeons/app.js",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "df89c8dc5c70ec77605510c3397a77f8e5cfe54248e1809626787f2789605866",
+            "actualSha256": "df89c8dc5c70ec77605510c3397a77f8e5cfe54248e1809626787f2789605866"
+          },
+          {
+            "file": "nex/dungeons/core.mjs",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "163dc736204c9b63a495138e641bf222d6448ab8138ce116f835088e8d7e11e4",
+            "actualSha256": "163dc736204c9b63a495138e641bf222d6448ab8138ce116f835088e8d7e11e4"
+          },
+          {
+            "file": "nex/dungeons/groups.json",
+            "status": 200,
+            "exactBytes": false,
+            "jsonEquivalent": true,
+            "passed": true,
+            "expectedSha256": "a1de4817c980c609007a9b6b24393d40b540a247cf9c791070309431b2cfa69f",
+            "actualSha256": "39ad92826d47e635500ecc9d8031268b2c4683a871aaabd5f11d9e4ef8e7dd2c"
+          },
+          {
+            "file": "nex/dungeons/index.html",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "32a98f2cbdaffa6b9df74deae0ac173aab6e1df58dd12609e0340b41e94cf207",
+            "actualSha256": "32a98f2cbdaffa6b9df74deae0ac173aab6e1df58dd12609e0340b41e94cf207"
+          },
+          {
+            "file": "nex/dungeons/network.html",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "3eef6303741267a449cf208416dbfc7c33cb71695623cbee407f0b23d9c6bfb5",
+            "actualSha256": "3eef6303741267a449cf208416dbfc7c33cb71695623cbee407f0b23d9c6bfb5"
+          },
+          {
+            "file": "nex/dungeons/play-sw.js",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "36d3cdc2a60a08cc230a09a8fda3ee5c8ce951d5233e113744ba2924e75ac088",
+            "actualSha256": "36d3cdc2a60a08cc230a09a8fda3ee5c8ce951d5233e113744ba2924e75ac088"
+          },
+          {
+            "file": "nex/dungeons/play.html",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "bb956defac00d14d0117b807f41c57cc183aa3432ad56a085aaae4d4c57a3a1a",
+            "actualSha256": "bb956defac00d14d0117b807f41c57cc183aa3432ad56a085aaae4d4c57a3a1a"
+          },
+          {
+            "file": "nex/dungeons/play.webmanifest",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "4e8e88821aba4a67488393658861e617530a9ac5ceba80e583d5e539de2d16fe",
+            "actualSha256": "4e8e88821aba4a67488393658861e617530a9ac5ceba80e583d5e539de2d16fe"
+          },
+          {
+            "file": "nex/dungeons/weir.json",
+            "status": 200,
+            "exactBytes": false,
+            "jsonEquivalent": true,
+            "passed": true,
+            "expectedSha256": "06ba6bfd0fb8eaa7039108029a2466304c179c36f78d52e2a07a8e4f71ec2a5d",
+            "actualSha256": "691c833eb57927cabe36a97625d6a5d5093e29b0bf5741b26beefd662a4c1b30"
+          },
+          {
+            "file": "version.json",
+            "status": 200,
+            "exactBytes": false,
+            "jsonEquivalent": true,
+            "passed": true,
+            "expectedSha256": "2a677caeef95eb9849e6c4dcd8f3c38ec0696381f21608485f84d0f96fc448d9",
+            "actualSha256": "0de6184dd26c5dc8d760e0dd8d91fd209a25f185d179acc3270c84be29f365ab"
+          },
+          {
+            "file": "served/app.js",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "df89c8dc5c70ec77605510c3397a77f8e5cfe54248e1809626787f2789605866",
+            "actualSha256": "df89c8dc5c70ec77605510c3397a77f8e5cfe54248e1809626787f2789605866"
+          },
+          {
+            "file": "served/core.mjs",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "163dc736204c9b63a495138e641bf222d6448ab8138ce116f835088e8d7e11e4",
+            "actualSha256": "163dc736204c9b63a495138e641bf222d6448ab8138ce116f835088e8d7e11e4"
+          },
+          {
+            "file": "served/index.html",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "32a98f2cbdaffa6b9df74deae0ac173aab6e1df58dd12609e0340b41e94cf207",
+            "actualSha256": "32a98f2cbdaffa6b9df74deae0ac173aab6e1df58dd12609e0340b41e94cf207"
+          },
+          {
+            "file": "served/network.html",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "3eef6303741267a449cf208416dbfc7c33cb71695623cbee407f0b23d9c6bfb5",
+            "actualSha256": "3eef6303741267a449cf208416dbfc7c33cb71695623cbee407f0b23d9c6bfb5"
+          },
+          {
+            "file": "served/play.html",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "bb956defac00d14d0117b807f41c57cc183aa3432ad56a085aaae4d4c57a3a1a",
+            "actualSha256": "bb956defac00d14d0117b807f41c57cc183aa3432ad56a085aaae4d4c57a3a1a"
+          },
+          {
+            "file": "served/play.webmanifest",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "4e8e88821aba4a67488393658861e617530a9ac5ceba80e583d5e539de2d16fe",
+            "actualSha256": "4e8e88821aba4a67488393658861e617530a9ac5ceba80e583d5e539de2d16fe"
+          },
+          {
+            "file": "served/play-sw.js",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "36d3cdc2a60a08cc230a09a8fda3ee5c8ce951d5233e113744ba2924e75ac088",
+            "actualSha256": "36d3cdc2a60a08cc230a09a8fda3ee5c8ce951d5233e113744ba2924e75ac088"
+          },
+          {
+            "file": "installed/groups.json",
+            "status": 200,
+            "exactBytes": false,
+            "jsonEquivalent": true,
+            "passed": true,
+            "expectedSha256": "a1de4817c980c609007a9b6b24393d40b540a247cf9c791070309431b2cfa69f",
+            "actualSha256": "39ad92826d47e635500ecc9d8031268b2c4683a871aaabd5f11d9e4ef8e7dd2c"
+          },
+          {
+            "file": "installed/weir.json",
+            "status": 200,
+            "exactBytes": false,
+            "jsonEquivalent": true,
+            "passed": true,
+            "expectedSha256": "06ba6bfd0fb8eaa7039108029a2466304c179c36f78d52e2a07a8e4f71ec2a5d",
+            "actualSha256": "691c833eb57927cabe36a97625d6a5d5093e29b0bf5741b26beefd662a4c1b30"
+          }
+        ],
+        "extraSourceFiles": [],
+        "passed": true
+      },
+      {
+        "ship": "bud",
+        "checks": [
+          {
+            "file": "bill.json",
+            "status": 200,
+            "exactBytes": false,
+            "jsonEquivalent": true,
+            "passed": true,
+            "expectedSha256": "7f70ea83f0c727a85c833c54f75d656e793d3818bfe352f631c4df1c3e43b672",
+            "actualSha256": "cc86a8c79d0827f0569bd8f244c9dcb73f20e3e7e71db708d9bb1d17a4622e56"
+          },
+          {
+            "file": "lib/dungeons-assets.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "91bb20e52ba13d940c2d02fedfb1f469ae9a235a7d01cbbc91b74b557e316c9c",
+            "actualSha256": "91bb20e52ba13d940c2d02fedfb1f469ae9a235a7d01cbbc91b74b557e316c9c"
+          },
+          {
+            "file": "lib/dungeons-groups.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "7ff12a549fc525b1519f227c1fa73a03128a6a7da860e2d6347823c2f47c18fe",
+            "actualSha256": "7ff12a549fc525b1519f227c1fa73a03128a6a7da860e2d6347823c2f47c18fe"
+          },
+          {
+            "file": "lib/dungeons-http-cache.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "854a540293a45f795f0736ffe3eb63f7703d0ac265361f4d703682eeb3c23d0a",
+            "actualSha256": "854a540293a45f795f0736ffe3eb63f7703d0ac265361f4d703682eeb3c23d0a"
+          },
+          {
+            "file": "lib/dungeons-io.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "49e0ed2934d94a0edaedd8ec389ffc9cb9492959955109a18e9a8879f89ec117",
+            "actualSha256": "49e0ed2934d94a0edaedd8ec389ffc9cb9492959955109a18e9a8879f89ec117"
+          },
+          {
+            "file": "lib/dungeons-live-control.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "8ade31b8748a5a16089aae9c00e6df5e940c15fa64a953d423cf5f8cf8e231cd",
+            "actualSha256": "8ade31b8748a5a16089aae9c00e6df5e940c15fa64a953d423cf5f8cf8e231cd"
+          },
+          {
+            "file": "lib/dungeons-live-rules.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "8bc2d332450615ab84206f9f787698aecc4070ea464babd0cc4c565181494847",
+            "actualSha256": "8bc2d332450615ab84206f9f787698aecc4070ea464babd0cc4c565181494847"
+          },
+          {
+            "file": "lib/dungeons-live.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "bae5b2bb305f5c1ed8fea6f085e3b3fd67b575195279911bb0aea592a85eb22d",
+            "actualSha256": "bae5b2bb305f5c1ed8fea6f085e3b3fd67b575195279911bb0aea592a85eb22d"
+          },
+          {
+            "file": "lib/dungeons-manifest.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "b28c4cacd7118552fb00c401981042c47154318f4e78865fd9efe148e15de752",
+            "actualSha256": "b28c4cacd7118552fb00c401981042c47154318f4e78865fd9efe148e15de752"
+          },
+          {
+            "file": "lib/dungeons-packs.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "87ce688f2111aca530f5771eff92c0e7d27e1f108f9b772dfc2849ee8c832761",
+            "actualSha256": "87ce688f2111aca530f5771eff92c0e7d27e1f108f9b772dfc2849ee8c832761"
+          },
+          {
+            "file": "lib/dungeons-permissions.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "83017bb013266a15c1ed05c2fb7946ae44978832261266c31c47df956dc6f69b",
+            "actualSha256": "83017bb013266a15c1ed05c2fb7946ae44978832261266c31c47df956dc6f69b"
+          },
+          {
+            "file": "lib/dungeons-rules.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "6af348a756d4f7249a49c0871eeee7c42217ae73340a89ffb61d33cfc48cd233",
+            "actualSha256": "6af348a756d4f7249a49c0871eeee7c42217ae73340a89ffb61d33cfc48cd233"
+          },
+          {
+            "file": "lib/dungeons-tests.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "dcf1191a3069d86a6c015843e06758bc1293b9057a15c3ddc9ddd14ad78021e6",
+            "actualSha256": "dcf1191a3069d86a6c015843e06758bc1293b9057a15c3ddc9ddd14ad78021e6"
+          },
+          {
+            "file": "lib/dungeons-web.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "03e3fd9b84937212f7b5b915b77f11c7dfb1c0580e71313639829b352db4eefe",
+            "actualSha256": "03e3fd9b84937212f7b5b915b77f11c7dfb1c0580e71313639829b352db4eefe"
+          },
+          {
+            "file": "mar/clay/base/helm/pass.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "d90f713fdd5df8b4cac4ff4934fcc3aab5f736fa6ff6faf711173a45c5b3985c",
+            "actualSha256": "d90f713fdd5df8b4cac4ff4934fcc3aab5f736fa6ff6faf711173a45c5b3985c"
+          },
+          {
+            "file": "nex/dungeons/app.hoon",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "f086812610a83ba6c897fe33f18cf485bba5dc58e6478adbb96715d805c64bd7",
+            "actualSha256": "f086812610a83ba6c897fe33f18cf485bba5dc58e6478adbb96715d805c64bd7"
+          },
+          {
+            "file": "nex/dungeons/app.js",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "df89c8dc5c70ec77605510c3397a77f8e5cfe54248e1809626787f2789605866",
+            "actualSha256": "df89c8dc5c70ec77605510c3397a77f8e5cfe54248e1809626787f2789605866"
+          },
+          {
+            "file": "nex/dungeons/core.mjs",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "163dc736204c9b63a495138e641bf222d6448ab8138ce116f835088e8d7e11e4",
+            "actualSha256": "163dc736204c9b63a495138e641bf222d6448ab8138ce116f835088e8d7e11e4"
+          },
+          {
+            "file": "nex/dungeons/groups.json",
+            "status": 200,
+            "exactBytes": false,
+            "jsonEquivalent": true,
+            "passed": true,
+            "expectedSha256": "a1de4817c980c609007a9b6b24393d40b540a247cf9c791070309431b2cfa69f",
+            "actualSha256": "39ad92826d47e635500ecc9d8031268b2c4683a871aaabd5f11d9e4ef8e7dd2c"
+          },
+          {
+            "file": "nex/dungeons/index.html",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "32a98f2cbdaffa6b9df74deae0ac173aab6e1df58dd12609e0340b41e94cf207",
+            "actualSha256": "32a98f2cbdaffa6b9df74deae0ac173aab6e1df58dd12609e0340b41e94cf207"
+          },
+          {
+            "file": "nex/dungeons/network.html",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "3eef6303741267a449cf208416dbfc7c33cb71695623cbee407f0b23d9c6bfb5",
+            "actualSha256": "3eef6303741267a449cf208416dbfc7c33cb71695623cbee407f0b23d9c6bfb5"
+          },
+          {
+            "file": "nex/dungeons/play-sw.js",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "36d3cdc2a60a08cc230a09a8fda3ee5c8ce951d5233e113744ba2924e75ac088",
+            "actualSha256": "36d3cdc2a60a08cc230a09a8fda3ee5c8ce951d5233e113744ba2924e75ac088"
+          },
+          {
+            "file": "nex/dungeons/play.html",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "bb956defac00d14d0117b807f41c57cc183aa3432ad56a085aaae4d4c57a3a1a",
+            "actualSha256": "bb956defac00d14d0117b807f41c57cc183aa3432ad56a085aaae4d4c57a3a1a"
+          },
+          {
+            "file": "nex/dungeons/play.webmanifest",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "4e8e88821aba4a67488393658861e617530a9ac5ceba80e583d5e539de2d16fe",
+            "actualSha256": "4e8e88821aba4a67488393658861e617530a9ac5ceba80e583d5e539de2d16fe"
+          },
+          {
+            "file": "nex/dungeons/weir.json",
+            "status": 200,
+            "exactBytes": false,
+            "jsonEquivalent": true,
+            "passed": true,
+            "expectedSha256": "06ba6bfd0fb8eaa7039108029a2466304c179c36f78d52e2a07a8e4f71ec2a5d",
+            "actualSha256": "691c833eb57927cabe36a97625d6a5d5093e29b0bf5741b26beefd662a4c1b30"
+          },
+          {
+            "file": "version.json",
+            "status": 200,
+            "exactBytes": false,
+            "jsonEquivalent": true,
+            "passed": true,
+            "expectedSha256": "2a677caeef95eb9849e6c4dcd8f3c38ec0696381f21608485f84d0f96fc448d9",
+            "actualSha256": "0de6184dd26c5dc8d760e0dd8d91fd209a25f185d179acc3270c84be29f365ab"
+          },
+          {
+            "file": "served/app.js",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "df89c8dc5c70ec77605510c3397a77f8e5cfe54248e1809626787f2789605866",
+            "actualSha256": "df89c8dc5c70ec77605510c3397a77f8e5cfe54248e1809626787f2789605866"
+          },
+          {
+            "file": "served/core.mjs",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "163dc736204c9b63a495138e641bf222d6448ab8138ce116f835088e8d7e11e4",
+            "actualSha256": "163dc736204c9b63a495138e641bf222d6448ab8138ce116f835088e8d7e11e4"
+          },
+          {
+            "file": "served/index.html",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "32a98f2cbdaffa6b9df74deae0ac173aab6e1df58dd12609e0340b41e94cf207",
+            "actualSha256": "32a98f2cbdaffa6b9df74deae0ac173aab6e1df58dd12609e0340b41e94cf207"
+          },
+          {
+            "file": "served/network.html",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "3eef6303741267a449cf208416dbfc7c33cb71695623cbee407f0b23d9c6bfb5",
+            "actualSha256": "3eef6303741267a449cf208416dbfc7c33cb71695623cbee407f0b23d9c6bfb5"
+          },
+          {
+            "file": "served/play.html",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "bb956defac00d14d0117b807f41c57cc183aa3432ad56a085aaae4d4c57a3a1a",
+            "actualSha256": "bb956defac00d14d0117b807f41c57cc183aa3432ad56a085aaae4d4c57a3a1a"
+          },
+          {
+            "file": "served/play.webmanifest",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "4e8e88821aba4a67488393658861e617530a9ac5ceba80e583d5e539de2d16fe",
+            "actualSha256": "4e8e88821aba4a67488393658861e617530a9ac5ceba80e583d5e539de2d16fe"
+          },
+          {
+            "file": "served/play-sw.js",
+            "status": 200,
+            "exactBytes": true,
+            "jsonEquivalent": false,
+            "passed": true,
+            "expectedSha256": "36d3cdc2a60a08cc230a09a8fda3ee5c8ce951d5233e113744ba2924e75ac088",
+            "actualSha256": "36d3cdc2a60a08cc230a09a8fda3ee5c8ce951d5233e113744ba2924e75ac088"
+          },
+          {
+            "file": "installed/groups.json",
+            "status": 200,
+            "exactBytes": false,
+            "jsonEquivalent": true,
+            "passed": true,
+            "expectedSha256": "a1de4817c980c609007a9b6b24393d40b540a247cf9c791070309431b2cfa69f",
+            "actualSha256": "39ad92826d47e635500ecc9d8031268b2c4683a871aaabd5f11d9e4ef8e7dd2c"
+          },
+          {
+            "file": "installed/weir.json",
+            "status": 200,
+            "exactBytes": false,
+            "jsonEquivalent": true,
+            "passed": true,
+            "expectedSha256": "06ba6bfd0fb8eaa7039108029a2466304c179c36f78d52e2a07a8e4f71ec2a5d",
+            "actualSha256": "691c833eb57927cabe36a97625d6a5d5093e29b0bf5741b26beefd662a4c1b30"
+          }
+        ],
+        "extraSourceFiles": [],
+        "passed": true
+      }
+    ]
+  },
+  "preservation": {
+    "zod": {
+      "savedPositionPreserved": true,
+      "homeRevisionPreserved": true,
+      "frameworkSourceUnmounted": true
+    },
+    "nec": {
+      "savedPositionPreserved": true,
+      "homeRevisionPreserved": true,
+      "frameworkSourceUnmounted": true
+    },
+    "world": {
+      "savedPlayersPreserved": true,
+      "sameHost": true,
+      "sameEpoch": true,
+      "checkpointsAdvance": true
+    },
+    "bud": {
+      "savedPositionPreserved": true,
+      "homeRevisionPreserved": true,
+      "frameworkSourceUnmounted": true
+    }
+  },
+  "dedicatedSimulator": {
+    "utc": "2026-11-15T18:02:21.686Z",
+    "running": true,
+    "hosting": true,
+    "paused": null,
+    "holder": "~bud",
+    "epoch": 17,
+    "savedTick": 1086,
+    "routing": {
+      "numericCandidates": 16,
+      "tailnetCandidates": 4
+    }
+  },
+  "storage": {
+    "timestamp": 1794765737.6421318,
+    "allocated_bytes": 6355675648,
+    "budget_bytes": 40000000000,
+    "stop_bytes": 32000000000,
+    "latched": false,
+    "reasons": []
+  },
+  "frameworkImportsClosed": true,
+  "originalArtBytesRetained": true,
+  "browser": {
+    "boundary": "Local renderer and generated shared HUD with explicit synthetic state; no scripted play in the active user world. Native preview uses SwiftShader.",
+    "viewportChecks": [
+      [
+        1280,
+        800
+      ],
+      [
+        844,
+        390
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "portraitBuffer": [
+      780,
+      1688
+    ],
+    "landscapeBuffer": [
+      1688,
+      780
+    ],
+    "antialias": true,
+    "roomSwitches": 12,
+    "settledGeometryRange": [
+      22,
+      23
+    ],
+    "textures": 8,
+    "renderErrors": [],
+    "sharedHud": {
+      "labels": 3,
+      "maxLabelErrorCssPx": 1.592627185686979e-05,
+      "authoritativeStateUnchangedWhileAnimating": true,
+      "intermediatePositionsObserved": true,
+      "overviewAndFollow": true,
+      "portraitOverflow": false,
+      "closeTargetPx": 44,
+      "roomChangeAndReducedMotion": true
+    }
+  }
+}
