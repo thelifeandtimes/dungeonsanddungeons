@@ -23,7 +23,7 @@ export class NetworkClient {
    const previous=this.state?.players[home.our],next=world.players[home.our];
    if(previous&&next&&previous.seq>next.seq){this.metrics.corrections++;this.metrics.rollbacks.push({fromEpoch:this.state.epoch,toEpoch:world.epoch,fromTick:this.state.tick,toTick:world.tick,inputs:previous.seq-next.seq});}
    if(this.pending){this.pending.resolve({accepted:false,reason:'epoch-reconciled',reconcile:true});this.pending=null;this.metrics.corrections++;}
-   this.state=clone(world);this.simulator=null;this.confirmations.clear();this.lastCheckpoint=world.tick;
+   this.state=clone(world);this.simulator=null;this.transferring=false;this.confirmations.clear();this.lastCheckpoint=world.tick;
   }
   if(isHost){
    const acquired=this.handoffReadyEpoch===world.epoch-1||this.ownedEpoch===world.epoch;
@@ -49,14 +49,36 @@ export class NetworkClient {
  async recoverExisting(epoch){this.claiming=true;try{const result=await this.gateway.request('recover',{epoch});if(!result.ok)throw Error(result.reason);this.ownedEpoch=result.room.world.epoch;this.observe(this.gateway.state);return result;}finally{this.claiming=false;}}
 
  async sync(){const result=await this.gateway.request('sync');if(!result.ok)throw Error(result.reason);return result;}
- async reconnect(){
-  await this.sync();
-  if(this.home.room.lease?.holder===this.home.our)return this.recoverExisting(this.home.room.world.epoch);
-  await this.links.connect();this.links.send(this.home.room.lease?.holder,{type:'snapshot'});
+ async reconnect({force=false}={}){
+  if(this.reconnecting)return this.reconnecting;
+  this.reconnecting=this.restoreConnection(force);
+  try{return await this.reconnecting;}finally{this.reconnecting=null;this.notify();}
+ }
+ async restoreConnection(force,retryClaim=true){
+  const synced=await this.sync();
+  const room=this.home.room,own=room?.world.players[this.home.our];
+  if(!own?.active)return synced;
+  // Refresh through the world ship before deciding that a lease has expired.
+  // A user reconnecting/moving can resume locally if the hosting browser slept.
+  if(!room.lease||room.lease.expires<=Date.now()){
+   try{return await this.claim();}
+   catch(error){if(retryClaim&&error.message==='lease-active')return this.restoreConnection(force,false);throw error;}
+  }
+  if(room.lease.holder===this.home.our){
+   this.awaitingSnapshot=false;
+   // Returning to a healthy host tab must not discard provisional movement,
+   // bump the epoch or tear down every participant's RTC connection.
+   if(this.simulator&&this.ownedEpoch===room.world.epoch&&this.simulator.paused!=='lease-expired')return synced;
+   return this.recoverExisting(room.world.epoch);
+  }
+  this.awaitingSnapshot=true;
+  await this.links.connect({force});this.links.send(room.lease.holder,{type:'snapshot'});
+  return synced;
  }
  peerChanged(peer){
   if(peer.ready)this.lastError=null;
   if(peer.ready&&this.simulator)this.links.send(peer.who,this.snapshot([]));
+  if(peer.ready&&!this.simulator&&peer.who===this.home?.room?.lease?.holder){this.awaitingSnapshot=true;this.links.send(peer.who,{type:'snapshot'});}
   if(!peer.ready&&this.pending&&!this.simulator){this.pending.resolve({accepted:false,reason:'connection-lost',reconcile:true});this.pending=null;}
   this.notify();
  }
@@ -77,6 +99,7 @@ export class NetworkClient {
   if(who!==this.home.room.lease?.holder)return;
   if(message.type==='state'){
    if(!Number.isInteger(message.tick)||message.tick<this.state.tick)return;
+   this.awaitingSnapshot=false;
    // This is live simulator state, visibly distinct from the Hoon checkpoint.
    this.state={version:1,map:1,epoch:message.epoch,tick:message.tick,players:message.players};this.committedTick=message.committedTick;
    for(const result of message.receipts||[])this.receipt(result);
@@ -94,8 +117,13 @@ export class NetworkClient {
   if(this.metrics.live.length>10000)this.metrics.live.shift();pending.resolve(result);this.notify();
  }
  send(op,dir=''){
-  if(this.pending)return Promise.resolve({accepted:false,reason:'input-pending'});
   const a=this.state?.players[this.home?.our];if(!a?.active)return Promise.resolve({accepted:false,reason:'not-admitted'});
+  if(!this.home.room?.lease||this.home.room.lease.expires<=Date.now()){
+   this.resumeExpiredLease();
+   return Promise.resolve({accepted:false,reason:'reconnecting',reconcile:true});
+  }
+  if(this.pending)return Promise.resolve({accepted:false,reason:'input-pending'});
+  if(!this.simulator&&this.awaitingSnapshot)return Promise.resolve({accepted:false,reason:'reconnecting',reconcile:true});
   if(this.transferring)return Promise.resolve({accepted:false,reason:'handoff-in-progress'});
   const input={ship:this.home.our,session:this.home.session,seq:a.seq+1,op,dir};
   return new Promise(resolve=>{
@@ -104,8 +132,15 @@ export class NetworkClient {
    else if(!this.links.send(this.home.room.lease?.holder,{type:'input',...input})){this.receipt({ship:input.ship,seq:input.seq,accepted:false,reason:'simulator-disconnected'});}
   });
  }
+ resumeExpiredLease(){
+  if(this.pending){this.pending.resolve({accepted:false,reason:'reconnecting',reconcile:true});this.pending=null;}
+  if(!this.reconnecting)this.reconnect().catch(error=>this.fail(error));
+ }
  tick(){
   if(this.stopped)return;
+  // An input awaiting a sleeping host must not leave the controls locked
+  // forever. Reconcile it before attempting another input or claiming a lease.
+  if(this.pending&&this.home.room.lease?.expires<=Date.now())this.resumeExpiredLease();
   for(const[event,confirmation]of this.confirmations)if(performance.now()-confirmation.started>3000){this.metrics.failures.push({reason:'participant-ack-timeout',event,participants:[...confirmation.waiting]});this.confirmations.delete(event);}
   if(!this.simulator){
    if(this.pending&&performance.now()-this.pending.retriedAt>1000){this.pending.retriedAt=performance.now();this.links.send(this.home.room.lease?.holder,{type:'input',...this.pending.input});}

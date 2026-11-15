@@ -1,0 +1,65 @@
+{
+  "boundary": "Native browser WebRTC with isolated in-memory signaling; no live ship session accessed",
+  "checks": [
+    {
+      "name": "real authenticated data channel established",
+      "passed": true
+    },
+    {
+      "name": "native send 1",
+      "passed": true
+    },
+    {
+      "name": "authenticated delivery 1",
+      "passed": true
+    },
+    {
+      "name": "closed channel replaced without a page reload",
+      "passed": true
+    },
+    {
+      "name": "native send 2",
+      "passed": true
+    },
+    {
+      "name": "authenticated delivery 2",
+      "passed": true
+    },
+    {
+      "name": "unanswered native offer replaced after bounded deadline",
+      "passed": true
+    },
+    {
+      "name": "native send 3",
+      "passed": true
+    },
+    {
+      "name": "authenticated delivery 3",
+      "passed": true
+    },
+    {
+      "name": "explicit reconnect replaces an otherwise healthy link",
+      "passed": true
+    },
+    {
+      "name": "native send 4",
+      "passed": true
+    },
+    {
+      "name": "authenticated delivery 4",
+      "passed": true
+    },
+    {
+      "name": "only expected forced-disconnect notifications",
+      "passed": true
+    }
+  ],
+  "errors": [
+    "Data channel error for ~zod",
+    "Data channel error for ~zod"
+  ],
+  "done": true,
+  "peerStateAfterChannelClose": "connected",
+  "phase": "finished",
+  "passed": true
+}

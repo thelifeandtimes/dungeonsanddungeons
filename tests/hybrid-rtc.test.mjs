@@ -3,7 +3,10 @@ import assert from 'node:assert/strict';
 import {PeerLinks} from '../clients/network/rtc.mjs';
 const session='a'.repeat(32),remote='b'.repeat(32);
 class Connection {
- constructor(){this.connectionState='new';}
+ constructor(){this.connectionState='new';this.iceGatheringState='complete';}
+ createDataChannel(){return{readyState:'connecting',bufferedAmount:0,send(){},close(){this.readyState='closed';}};}
+ async createOffer(){return{type:'offer',sdp:'test-offer'};}
+ async setLocalDescription(description){this.localDescription=description;}
  close(){this.connectionState='closed';this.onconnectionstatechange?.();}
 }
 function setup(){
@@ -19,6 +22,22 @@ function setup(){
 }
 test('RTC sender identity comes from authenticated peer, not message fields',()=>{
  const t=setup();t.hello();t.send({type:'input',ship:'~nec',seq:1});assert.equal(t.messages[0].who,'~bud');t.links.close();
+});
+test('a closed data channel reconnects even while its peer connection says connected',async()=>{
+ const t=setup();t.hello();t.peer.pc.connectionState='connected';t.channel.readyState='closed';t.channel.onclose();
+ t.links.holder='~bud';t.links.room={lease:{holder:'~bud'},world:{players:{'~bud':{session:remote}}}};
+ t.links.gateway.request=async()=>({ok:true});
+ await t.links.connect();assert.notEqual(t.links.peers.get('~bud'),t.peer);assert.equal(t.peer.retired,true);t.links.close();
+});
+test('a stalled negotiation is replaced after its bounded connection deadline',async()=>{
+ const t=setup();t.peer.pc.connectionState='connecting';t.peer.started=performance.now()-60000;
+ t.links.holder='~bud';t.links.room={lease:{holder:'~bud'},world:{players:{'~bud':{session:remote}}}};
+ t.links.gateway.request=async()=>({ok:true});
+ await t.links.connect();assert.notEqual(t.links.peers.get('~bud'),t.peer);t.links.close();
+});
+test('a healthy authenticated connection is retained on ordinary reconnection checks',async()=>{
+ const t=setup();t.hello();t.peer.pc.connectionState='connected';t.links.holder='~bud';t.links.room={lease:{holder:'~bud'}};
+ await t.links.connect();assert.equal(t.links.peers.get('~bud'),t.peer);t.links.close();
 });
 test('RTC refuses input before hello and rejects incorrect session binding',()=>{
  const t=setup();t.send({type:'input'});assert.equal(t.messages.length,0);assert.match(t.errors[0],/before identity/);t.links.close();

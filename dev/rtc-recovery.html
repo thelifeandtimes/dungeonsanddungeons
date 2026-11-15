@@ -1,0 +1,45 @@
+<!doctype html><meta charset="utf-8"><title>RTC recovery regression</title>
+<script type="module">
+// Real browser data channels, isolated in-memory signaling. No ship login,
+// application endpoint or persisted game state is accessed by this fixture.
+import {PeerLinks} from '/clients/network/rtc.mjs';
+const report=window.rtcRecovery={checks:[],errors:[],done:false};
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const check=(name,ok)=>{if(!ok)throw Error(name);report.checks.push({name,passed:true});};
+async function until(fn){const end=performance.now()+20000;while(!fn()){if(performance.now()>end)throw Error('Connection deadline');await wait(50);}}
+const sessions={'~zod':'a'.repeat(32),'~nec':'b'.repeat(32)},gateways={},links={},received=[];
+const room={world:{epoch:1,players:Object.fromEntries(Object.entries(sessions).map(([ship,session])=>[ship,{session,active:true}]))},lease:{holder:'~nec',expires:Date.now()+180000}};
+let dropOffers=false;
+for(const our of Object.keys(sessions)){
+ const listeners=new Set(),g=gateways[our]={state:{our,host:'~nec',session:sessions[our],room,signals:[]},
+  subscribe(fn){listeners.add(fn);return()=>listeners.delete(fn);},
+  emit(){for(const fn of listeners)fn(structuredClone(this.state));},
+  async request(kind,data){
+   if(kind!=='signal')throw Error('Unexpected control request');
+   if(!(dropOffers&&data.type==='offer')){
+    const dest=gateways[data.to];dest.state.signals.push({...data,from:our,session:sessions[our]});dest.emit();
+   }
+   return{ok:true,room:structuredClone(room)};
+  },
+  async consume(signals){const keys=signals.map(s=>s.connection+s.type);this.state.signals=this.state.signals.filter(s=>!keys.includes(s.connection+s.type));this.emit();}
+ };
+ links[our]=new PeerLinks(g,{onMessage:(from,message)=>received.push({from,message}),onError:error=>report.errors.push(error.message)});
+}
+const z=links['~zod'],n=links['~nec'];
+const connected=()=>z.connected().includes('~nec')&&n.connected().includes('~zod');
+async function deliver(seq){check('native send '+seq,z.send('~nec',{type:'input',seq}));await until(()=>received.some(r=>r.from==='~zod'&&r.message.seq===seq));check('authenticated delivery '+seq,true);}
+try{
+ gateways['~nec'].emit();gateways['~zod'].emit();await z.connect();await until(connected);check('real authenticated data channel established',true);await deliver(1);
+ const first=z.peers.get('~nec');first.channel.close();await until(()=>first.channel.readyState==='closed');
+ report.peerStateAfterChannelClose=first.pc.connectionState;
+ await z.connect();await until(connected);check('closed channel replaced without a page reload',z.peers.get('~nec')!==first);await deliver(2);
+ z.closePeers();dropOffers=true;await z.connect();const stalled=z.peers.get('~nec');
+ report.phase='waiting for the 30-second unanswered-offer deadline';await wait(31000);dropOffers=false;
+ await z.connect();await until(connected);check('unanswered native offer replaced after bounded deadline',z.peers.get('~nec')!==stalled);await deliver(3);
+ const current=z.peers.get('~nec');await z.connect({force:true});await until(connected);check('explicit reconnect replaces an otherwise healthy link',z.peers.get('~nec')!==current);await deliver(4);
+ // The remote end can report its transport being torn down by our deliberate
+ // fault injection. Negotiation, identity and delivery failures are not allowed.
+ check('only expected forced-disconnect notifications',report.errors.every(e=>e==='Data channel error for ~zod'));report.passed=true;
+}catch(error){report.passed=false;report.error=error.stack;}
+finally{z.close();n.close();report.done=true;report.phase='finished';}
+</script>

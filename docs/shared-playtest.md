@@ -16,6 +16,16 @@ for current validation and storage safeguards. Use the fresh private login codes
 
 ## Join and explore
 
+For the current phone playtest, **~bud is reserved as a dedicated simulator** on
+the project machine. Use **~zod and ~nec** as the phone players, both in ~nec's
+world. Keep the ~bud phone tab closed: opening another client for the reserved
+ship can fence its dedicated simulator. The phone may suspend its background
+tabs; simulation now continues in the dedicated browser. This does not make
+background phone tabs render or accept input while suspended.
+
+The ordinary three-browser procedure below applies when the dedicated host is
+stopped and each browser is kept active on its own device or desktop window.
+
 Use the existing private HTTPS origins for **~bud, ~zod and ~nec**. On each one,
 log in to that home ship and open `/apps/dungeons/play?world=~nec`. The private
 operator run sheet retains the machine-specific URLs and authentication setup
@@ -32,7 +42,9 @@ outside Git. No new ships, public identities or general networking are needed.
 4. The status card distinguishes live movement, saved world state and the saved
    home replica. Wait for **Saved to your ship** before testing a reload.
 5. **☰ → Reconnect** reconciles the current session. If no browser is hosting
-   after its lease expires, an admitted player can press **Host simulation**.
+   after its lease expires, reconnecting or attempting a move resumes from the
+   saved world and claims the available simulator lease. **Host simulation**
+   remains available for an explicit claim. Keep the hosting browser open.
 6. Use **Return home** to leave the shared encounter. The durable home receipt
    follows the live outcome. The rich local game and its save remain separate.
 
@@ -58,6 +70,15 @@ steps. Recovery resumes from the destination checkpoint and fences the old epoch
 Transfer before leaving if other travelers should continue without waiting for
 an expired lease.
 
+App `0.7.3` repairs closed data channels even when WebRTC still reports its peer
+connection as connected, and retries unanswered offers after 30 seconds. Returning
+to a healthy hosting tab preserves its epoch and provisional movement. Reconnect
+can rebuild a participant's link explicitly; if the host's lease expired, the
+request first syncs with the world ship before claiming the available lease.
+An unacknowledged movement is released when the lease expires, so it cannot leave
+the input controls locked indefinitely. Unsaved movement can still roll back on
+recovery; only the saved checkpoint is authoritative.
+
 ## Implementation boundary
 
 - `clients/network/shared.mjs` supplies the shared shell, session controls,
@@ -81,6 +102,28 @@ action-response experiment. `clients/game/index.html` remains portable local pla
 and exposes the same shared view with `?network` on an authenticated home origin.
 
 ## Rebuild and reproduce
+
+The optional `dev/stable-host.mjs` runner supervises a headless ~bud browser in
+~nec's world. Its private service checks the exact disposable project bindings
+and stops for review if the storage guard trips or becomes stale. It uses bounded
+browser caches/resources and a single overwritten status file. The installed
+script lives outside the checkout. It never starts or restarts Urbit containers.
+Only this dedicated browser disables mDNS ICE masking so authenticated peers
+can receive numeric VPN/LAN candidates. Its isolated profile grants synthetic
+microphone permission to allow VPN interface enumeration; Chromium uses fake
+devices, and the simulator never calls `getUserMedia` or sends media tracks.
+Startup requires a numeric tailnet candidate. No public STUN or TURN service is
+added, and the user's normal browser permissions are unchanged.
+
+```sh
+PLAYWRIGHT_MODULE="$DND_PLAYWRIGHT_MODULE" TMPDIR=/tmp/dnd-simulator \
+  node dev/stable-host.mjs "$DND_HTTPS_CONFIG" "$DND_STORAGE_CONFIG" \
+  /absolute/private/state/simulator-status.json
+```
+
+Run one copy. Stop the private service before using ~bud as an ordinary player.
+After stopping the simulator, another admitted player can claim the expired
+lease; saved world state remains on ~nec.
 
 Keep private configuration and raw browser reports outside the repository. The
 three existing isolated fakes are selected explicitly by the saved configuration.

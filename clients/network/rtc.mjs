@@ -23,10 +23,17 @@ export class PeerLinks {
    this.signalWork=this.signalWork.then(async()=>{try{await this.receiveSignal(signal);}catch(e){if(signal.epoch!==this.epoch||this.closed)this.diagnostics.obsoleteSignals++;else this.onError(e);}finally{await this.gateway.consume([signal]);}}).catch(this.onError);
   }
  }
- async connect(){
+ async connect({force=false}={}){
   if(!this.room?.lease)throw Error('No simulator lease');
   if(this.our===this.holder)return;
-  const existing=this.peers.get(this.holder);if(existing&& !['closed','failed','disconnected'].includes(existing.pc.connectionState))return;
+  const existing=this.peers.get(this.holder);
+  if(existing&&!force&&!existing.retired){
+   const transportAlive=!['closed','failed','disconnected'].includes(existing.pc.connectionState);
+   const channelAlive=!['closed','closing'].includes(existing.channel?.readyState);
+   // A connected RTCPeerConnection can outlive its data channel. Conversely,
+   // an unanswered offer can remain "new"/"connecting" indefinitely.
+   if(transportAlive&&channelAlive&&(existing.ready||performance.now()-existing.started<30000))return;
+  }
   if(existing){this.retire(existing);this.peers.delete(this.holder);}
   const session=this.room.world.players[this.holder]?.session;if(!session)throw Error('Simulator not admitted');
   const peer=this.create(this.holder,session,sessionId());this.attach(peer,peer.pc.createDataChannel('dungeons-live-v1',{ordered:true}));
@@ -79,7 +86,7 @@ export class PeerLinks {
  }
  raw(peer,value){if(peer.channel?.readyState!=='open')return false;if(peer.channel.bufferedAmount>LIMITS.bufferedBytes)return false;peer.channel.send(JSON.stringify(value));return true;}
  send(who,value){const peer=this.peers.get(who);return !!peer?.ready&&this.raw(peer,{...value,epoch:this.epoch});}
- connected(){return [...this.peers.values()].filter(p=>p.ready).map(p=>p.who);}
+ connected(){return [...this.peers.values()].filter(p=>p.ready&&p.channel?.readyState==='open'&&!p.retired).map(p=>p.who);}
  retire(peer){if(!peer||peer.retired)return;peer.retired=true;peer.ready=false;this.diagnostics.retiredConnections++;peer.pc.close();}
  closePeers(){for(const peer of this.peers.values())this.retire(peer);this.peers.clear();}
  close(){this.closed=true;this.unsubscribe();this.closePeers();}

@@ -33,3 +33,40 @@ test('checkpoint rejection pauses then fences provisional state through recovery
  assert.equal(old.paused,'checkpoint-rejected');assert.equal(g.requests[2].kind,'recover');g.emit(home(2));g.requests[2].resolve({ok:true,room:g.state.room});await committing;
  assert.equal(client.state.epoch,2);assert.equal(client.state.players['~bud'].x,1);assert.equal(client.metrics.corrections,1);assert.equal(client.flushing,false);client.close();
 });
+
+test('reconnecting a healthy host preserves its simulator and provisional input',async()=>{
+ const g=gateway(),client=new NetworkClient({gateway:g});g.emit(home(0,false));const claimed=client.claim();g.emit(home(1));g.requests[0].resolve({ok:true,room:g.state.room});await claimed;
+ const original=client.simulator;original.enqueue({ship:'~bud',session,seq:1,op:'move',dir:'east'});original.tick();
+ const resumed=client.reconnect();assert.equal(g.requests[1].kind,'sync');g.requests[1].resolve({ok:true,room:g.state.room});await settle();
+ assert.equal(g.requests.length,2,'visibility recovery must not fence a healthy host');await resumed;
+ assert.equal(client.simulator,original);assert.equal(client.simulator.live.players['~bud'].x,2);client.close();
+});
+
+test('reconnect claims an expired lease rather than dialing a dead simulator',async()=>{
+ const g=gateway(),client=new NetworkClient({gateway:g});client.links.connect=async()=>assert.fail('must claim an expired lease before dialing');
+ const h=home(1);h.room.lease.holder='~nec';h.room.lease.expires=Date.now()-1000;g.emit(h);
+ const resumed=client.reconnect();g.requests[0].resolve({ok:true,room:g.state.room});await settle();
+ assert.equal(g.requests[1]?.kind,'claim');g.emit(home(2));g.requests[1].resolve({ok:true,room:g.state.room});await resumed;
+ assert.equal(client.simulator.live.epoch,2);client.close();
+});
+
+test('unanswered movement unlocks and resumes after the simulator lease expires',async()=>{
+ const g=gateway(),client=new NetworkClient({gateway:g});client.links.connect=async()=>{};
+ const h=home(1);h.room.lease.holder='~nec';g.emit(h);client.links.send=()=>true;
+ const movement=client.send('move','east');assert.ok(client.pending);
+ h.room.lease.expires=Date.now()-1;g.emit(h);client.tick();
+ assert.equal((await movement).reason,'reconnecting');assert.equal(client.pending,null);
+ assert.equal(g.requests[0].kind,'sync');g.requests[0].resolve({ok:true,room:g.state.room});await settle();
+ assert.equal(g.requests[1].kind,'claim');g.emit(home(2));g.requests[1].resolve({ok:true,room:g.state.room});await client.reconnecting;
+ assert.equal(client.simulator.live.epoch,2);client.close();
+});
+
+test('reconnected participant waits for a live snapshot before allocating another input',async()=>{
+ const g=gateway(),client=new NetworkClient({gateway:g});client.links.connect=async()=>{};client.links.send=()=>true;
+ const h=home(1);h.room.lease.holder='~nec';g.emit(h);
+ const restored=client.reconnect();g.requests[0].resolve({ok:true,room:g.state.room});await restored;
+ assert.equal((await client.send('move','east')).reason,'reconnecting');assert.equal(client.pending,null);
+ client.receive('~nec',{type:'state',epoch:1,tick:1,committedTick:1,players:{'~bud':{...actor(session),seq:1,x:2}},receipts:[],event:1});
+ const movement=client.send('move','east');assert.equal(client.pending.input.seq,2);
+ client.receipt({ship:'~bud',seq:2,accepted:true});assert.equal((await movement).accepted,true);client.close();
+});

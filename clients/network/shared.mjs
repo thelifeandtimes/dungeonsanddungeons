@@ -41,7 +41,7 @@ export async function startShared(root,environment){
  const action=fn=>async()=>{try{return await fn();}catch(error){notice(error.message);return null;}};
  async function send(op,dir=''){
   const result=await client.send(op,dir);
-  if(!result.accepted){if(result.reason!=='input-pending')notice(result.reason==='collision'?'There is no path through that spot.':result.reason);}
+  if(!result.accepted){if(result.reason!=='input-pending')notice(({collision:'There is no path through that spot.',reconnecting:'The host paused. Resuming from the saved world…','simulator-disconnected':'Reconnecting to the host… Use Session → Reconnect if this continues.'})[result.reason]||result.reason);}
   else notice(op==='return'?'Returning home; waiting for the saved receipt…':'');
   return result;
  }
@@ -76,7 +76,8 @@ export async function startShared(root,environment){
   el('lobby').hidden=active||!h;el('map-name').textContent=ZONES[a?.zone||'outdoor'].name;el('world-name').textContent=h?.host?"World of "+h.host:'Shared exploration';
   const committed=client.simulator?.committed.tick??client.committedTick??h?.room?.world?.tick??0,tick=client.state?.tick??0;
   const saved=active&&h?.replica?.value?.seq>=a.seq,connected=!!client.simulator||client.links.connected().includes(h?.room?.lease?.holder);
-  const paused=client.simulator?.paused||(!connected&&active?'Connecting to host':'');
+  const expired=active&&(!h?.room?.lease||h.room.lease.expires<=Date.now());
+  const paused=client.reconnecting||(!client.simulator&&client.awaitingSnapshot)?'Reconnecting to the saved world…':expired?'Host paused · move or reconnect to resume':client.simulator?.paused||(!connected&&active?'Connecting to host':'');
   el('connection').dataset.state=paused?'paused':saved?'saved':'live';
   el('connection').textContent=!h?'Connecting to your ship…':!active?'Choose a shared world':paused?paused==='handoff'?'Paused · ready for handoff':paused:`${client.simulator?'Hosting':'Connected'} · ${saved?'Saved to your ship':tick<=committed?'Saved to world · syncing home':'Saving movement…'}`;
   const d=selectedDoor()||nearbyDoor();el('context-action').disabled=!active||!d;el('context-verb').textContent=d?(d.op==='exit'?'Exit':'Enter'):'Explore';el('context-target').textContent=d?.name||'Walk to a door';
@@ -95,7 +96,7 @@ export async function startShared(root,environment){
  client.subscribe(update);
  el('session-menu').onclick=()=>openPanel(!drawer);el('close-panel').onclick=()=>openPanel(false);el('open-join').onclick=()=>{openPanel(true);el('world-host').focus();};el('controls').onclick=()=>{openPanel(true);el('controls-detail').open=true;};
  el('join-form').onsubmit=event=>{event.preventDefault();if(busy)return;action(async()=>{busy=true;cancel();update();try{const result=await client.join(el('world-host').value.trim());if(!result.ok)throw Error(result.reason);if(!client.simulator&&(!client.home.room.lease||client.home.room.lease.expires<=Date.now())){const claimed=await client.claim();if(!claimed.ok)throw Error(claimed.reason);}notice('');openPanel(false);}finally{busy=false;update();}})();};
- el('claim').onclick=action(async()=>{const result=await client.claim();if(!result.ok)throw Error(result.reason);notice('You are hosting the shared simulation.');});el('sync').onclick=action(async()=>{cancel();await client.reconnect();notice('Reconnected to the saved session.');});
+ el('claim').onclick=action(async()=>{const result=await client.claim();if(!result.ok)throw Error(result.reason);notice('You are hosting the shared simulation.');});el('sync').onclick=action(async()=>{cancel();await client.reconnect({force:true});notice('Saved session restored; connecting to the host.');});
  for(const op of['enter','exit','return'])el(op).onclick=action(async()=>{cancel();return send(op);});
  for(const b of root.querySelectorAll('[data-dir]'))b.onclick=action(async()=>{cancel();return send('move',b.dataset.dir);});
  el('context-action').onclick=action(interact);
