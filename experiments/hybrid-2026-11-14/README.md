@@ -135,11 +135,27 @@ late completions are logged without payloads and cannot be mistaken for a game
 outcome. This is application code, not a Grubbery patch. Compilation and all three source checks passed on 0.6.20. The repeated runtime
 probe passed four outage/pending-state checks, then the lifecycle manager marked
 the stop interrupted and refused both start and its documented recovery paths.
-This is an incomplete test, not a successful second restart. The destination
-remains stopped; the two other application interfaces remain available. Piers,
-private endpoint mappings and the exact pending checkpoint were preserved.
-Manual lifecycle recovery is required before the final queue-drain qualification
-and the requested three-running-ship handoff. The PR remains a draft.
+This remains an incomplete test, not a successful second automated restart.
+Piers, private endpoint mappings and the exact pending checkpoint were preserved.
+
+On 2026-11-15 UTC, owner-authorized operator reconciliation of the interrupted
+manager records allowed its normal start operation to restore the same pier.
+All three 0.6.20 login/application endpoints now return HTTP 200. The retained
+checkpoint eventually received `not-simulator` because its lease had expired;
+the home cleared its pending request without falsely committing that move.
+A fresh durable cross-ship smoke passed all 11 checks, including collision,
+deduplication, forged-health refusal, home replication and committed return.
+All three source verifications passed; final observation found no pending hybrid
+requests, crashed/skipped fibers or owed framework work. Other project containers
+were unchanged. This validates recovery after operator intervention, not a fix
+for the [external lifecycle defect](https://github.com/thelifeandtimes/omabit/issues/16).
+No further stop/start stress test was run against that unresolved defect.
+
+The first post-recovery smoke stopped after six passing checks because its fixture
+assumed the player was at the entry tile. The saved player was correctly one tile
+east. The driver now checks the adjacent north/west boundary at the current
+position and compares the complete committed actor and replica; no state reset
+was used to make the test pass. Both attempts remain in the correctness evidence.
 
 ## Asset boundary
 

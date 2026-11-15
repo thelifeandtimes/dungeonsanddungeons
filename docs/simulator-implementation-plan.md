@@ -92,12 +92,14 @@ worlds, actors, vaults and challenge answers never become a visitor snapshot.
   comparisons plus three-participant confirmation; actual runtime restart,
   expired-lease refusal and exactly-once recovery.
 - [x] Final documentation, review package and reproducible commands.
-- [ ] Final runtime handoff: a repeated 0.6.20 restart hit an interrupted
-  lifecycle-manager stop. The destination is stopped; the other two application
-  interfaces remain available. Supported start/recovery paths refused the
-  operation. Manual operator recovery is required; preserve all piers and
-  the exact pending checkpoint. Earlier three-ship HTTPS checks passed;
-  Sourceport remains an independent device check.
+- [x] Final runtime handoff: after the repeated 0.6.20 restart hit an interrupted
+  lifecycle-manager stop, owner-authorized operator reconciliation and normal
+  managed startup restored the same destination pier. The original failed trial
+  remains recorded. The retained checkpoint received an expired-lease refusal;
+  a fresh 11-check cross-ship smoke passed. All three 0.6.20 applications and
+  login pages now respond over the existing HTTPS mappings, with no pending
+  hybrid requests, crashed/skipped fibers or owed framework work. Sourceport
+  remains an independent device check; the lifecycle-manager defect remains open.
 - PR publication and CI are tracked on [PR 2](https://github.com/thelifeandtimes/dungeonsanddungeons/pull/2);
   measured evidence is in [the qualification report](../experiments/hybrid-2026-11-14/README.md).
 

@@ -44,15 +44,17 @@ try:
     batch=dict(version=1,map=1,epoch=epoch,baseTick=world['tick'],endTick=world['tick']+1,inputs=[],claim=forged)
     rejected,_=command('checkpoint',epoch=epoch,batch=batch);check('forged health rejected by pure replay',not rejected['ok'] and rejected['reason']=='claim-mismatch')
     check('rejected checkpoint did not advance durable tick',rejected['room']['world']['tick']==world['tick'])
-    # Walking into the western boundary consumes the command but not position.
-    assert actor['x']==1 and actor['y']==1,'This repeatable smoke begins at the entry tile'
+    # A resumed expedition may already have moved along the entry boundary.
+    # Use its current position; never reset persistent state to fit the fixture.
+    direction='west' if actor['x']==1 else 'north' if actor['y']==1 else None
+    assert direction,'This smoke requires an actor adjacent to the north or west boundary'
     claim=copy.deepcopy(world['players']);claim[our]['seq']+=1
-    entry=dict(tick=world['tick']+1,ship=our,session=actor['session'],seq=claim[our]['seq'],op='move',dir='west')
+    entry=dict(tick=world['tick']+1,ship=our,session=actor['session'],seq=claim[our]['seq'],op='move',dir=direction)
     batch.update(inputs=[entry],claim=claim)
-    committed,request=command('checkpoint',epoch=epoch,batch=batch);check('collision replay preserves position',committed['ok'] and committed['room']['world']['players'][our]['x']==1)
+    committed,request=command('checkpoint',epoch=epoch,batch=batch);check('collision replay preserves position',committed['ok'] and committed['room']['world']['players'][our]==claim[our])
     duplicate=s.json('/apps/dungeons/hybrid/action',request);check('checkpoint HTTP duplicate not reapplied',duplicate['queued'])
     replica=until(lambda: state()['replica'] if state()['replica']['value'] and state()['replica']['value']['seq']==claim[our]['seq'] else None)
-    check('committed incremental home replica applied',replica['value']['hp']==100 and replica['value']['x']==1)
+    check('committed incremental home replica applied',replica['value']==claim[our])
     # Finish the admitted expedition without deleting persistent state.
     world=committed['room']['world'];claim=copy.deepcopy(world['players']);claim[our].update(active=False,x=1,y=1,zone='outdoor',seq=claim[our]['seq']+1)
     entry.update(tick=world['tick']+1,seq=claim[our]['seq'],op='return',dir='')

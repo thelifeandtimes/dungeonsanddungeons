@@ -1055,7 +1055,7 @@
       "stage": "lifecycle manager refused start after an interrupted stop; recovery also refused"
     }
   },
-  "current-environment-blocker": {
+  "historical-environment-blocker": {
     "evidenceSha256": "6b688a10b17f8f00e6888d613f271d543e58c183ecc08fd5bc6315a52d5db4ad",
     "result": {
       "utc": "2026-11-14T21:08:28.899767+00:00",
@@ -1078,6 +1078,182 @@
         }
       ],
       "blocker": "Destination runtime stopped behind an interrupted project-member stop. Start refused as project_busy; documented recovery and exit observation refused as project_expanded. No raw runtime or ledger override attempted."
+    }
+  },
+  "post-recovery-smoke-fixture-failure": {
+    "evidenceSha256": "0671f933efb47d017d51fe1e1609660d1f90b6d00ca316f08c8b7c325abf8486",
+    "result": {
+      "boundary": "browser HTTP -> home Grubbery -> Ames -> destination -> home application receipt",
+      "home": "bud",
+      "host": "nec",
+      "checks": [
+        {
+          "name": "authenticated foreign admission",
+          "passed": true
+        },
+        {
+          "name": "exact completed HTTP retry deduplicated",
+          "passed": true
+        },
+        {
+          "name": "altered completed identity rejected",
+          "passed": true
+        },
+        {
+          "name": "absent-owner simulator lease granted",
+          "passed": true
+        },
+        {
+          "name": "forged health rejected by pure replay",
+          "passed": true
+        },
+        {
+          "name": "rejected checkpoint did not advance durable tick",
+          "passed": true
+        }
+      ],
+      "timings": [
+        {
+          "kind": "join",
+          "ms": 1347.3414429463446
+        },
+        {
+          "kind": "claim",
+          "ms": 2667.698050965555
+        },
+        {
+          "kind": "checkpoint",
+          "ms": 1408.18303800188
+        }
+      ],
+      "passed": false,
+      "error": "This repeatable smoke begins at the entry tile"
+    }
+  },
+  "post-recovery-durable-smoke": {
+    "evidenceSha256": "419ba53ef9314d06974b2a9a9aee3ebf0b2746e7c9e2687e9a35e7c30c539728",
+    "result": {
+      "boundary": "browser HTTP -> home Grubbery -> Ames -> destination -> home application receipt",
+      "home": "bud",
+      "host": "nec",
+      "checks": [
+        {
+          "name": "authenticated foreign admission",
+          "passed": true
+        },
+        {
+          "name": "exact completed HTTP retry deduplicated",
+          "passed": true
+        },
+        {
+          "name": "altered completed identity rejected",
+          "passed": true
+        },
+        {
+          "name": "absent-owner simulator lease granted",
+          "passed": true
+        },
+        {
+          "name": "forged health rejected by pure replay",
+          "passed": true
+        },
+        {
+          "name": "rejected checkpoint did not advance durable tick",
+          "passed": true
+        },
+        {
+          "name": "collision replay preserves position",
+          "passed": true
+        },
+        {
+          "name": "checkpoint HTTP duplicate not reapplied",
+          "passed": true
+        },
+        {
+          "name": "committed incremental home replica applied",
+          "passed": true
+        },
+        {
+          "name": "return committed",
+          "passed": true
+        },
+        {
+          "name": "home receives committed return",
+          "passed": true
+        }
+      ],
+      "timings": [
+        {
+          "kind": "join",
+          "ms": 1655.9206900419667
+        },
+        {
+          "kind": "claim",
+          "ms": 2673.724328982644
+        },
+        {
+          "kind": "checkpoint",
+          "ms": 1505.3116759518161
+        },
+        {
+          "kind": "checkpoint",
+          "ms": 1322.8665810311213
+        },
+        {
+          "kind": "checkpoint",
+          "ms": 1644.746576086618
+        }
+      ],
+      "passed": true
+    }
+  },
+  "post-recovery-https-and-fiber-health": {
+    "evidenceSha256": "e0a426aa01b9ad471b183f702e934379536a6f1a4186e9b1575f8d438bf7bcc1",
+    "result": {
+      "utc": "2026-11-15T00:51:53.518788+00:00",
+      "boundary": "server-local private tailnet HTTPS; Sourceport device not verified",
+      "ships": [
+        {
+          "ship": "zod",
+          "loginHttp": 200,
+          "applicationHttp": 200,
+          "matchesNetworkSource": true,
+          "appVersion": "0.6.20",
+          "pending": false,
+          "crashedFibers": 0,
+          "skippedEvents": 0,
+          "frameworkOwed": 0,
+          "frameworkTakes": 0
+        },
+        {
+          "ship": "nec",
+          "loginHttp": 200,
+          "applicationHttp": 200,
+          "matchesNetworkSource": true,
+          "appVersion": "0.6.20",
+          "pending": false,
+          "crashedFibers": 0,
+          "skippedEvents": 0,
+          "frameworkOwed": 0,
+          "frameworkTakes": 0
+        },
+        {
+          "ship": "bud",
+          "loginHttp": 200,
+          "applicationHttp": 200,
+          "matchesNetworkSource": true,
+          "appVersion": "0.6.20",
+          "pending": false,
+          "crashedFibers": 0,
+          "skippedEvents": 0,
+          "frameworkOwed": 0,
+          "frameworkTakes": 0
+        }
+      ],
+      "otherProjectContainersUnchanged": true,
+      "runtimeStart": "succeeded through normal lifecycle manager after explicit operator reconciliation",
+      "outagePendingOutcome": "not-simulator; expired lease refused before fresh-lease smoke",
+      "passed": true
     }
   }
 }

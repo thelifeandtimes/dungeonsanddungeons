@@ -42,6 +42,6 @@
     "qualificationReport": "experiments/hybrid-2026-11-14/README.md",
     "browserQualifiedAppVersion": "0.6.19",
     "reviewAppVersion": "0.6.20",
-    "finalRuntimeQualification": "blocked by interrupted lifecycle-manager operation; see report"
+    "finalRuntimeQualification": "0.6.20 recovered after owner-authorized lifecycle reconciliation; cross-ship smoke and final queues passed; automated restart defect remains external; see report"
   }
 }
