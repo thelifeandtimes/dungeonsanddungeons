@@ -16,6 +16,6 @@ jobs:
       - run: python3 -m py_compile dev/*.py
       - run: python3 dev/build.py
       - run: npm run build:game
-      - run: git diff --exit-code -- assets/manifest.json assets/tiny.png code/ clients/game/index.html clients/game/assets/build.json
+      - run: git diff --exit-code -- assets/manifest.json assets/tiny.png code/ clients/game/index.html clients/game/assets/build.json clients/game/sw.js clients/game/manifest.webmanifest
       # Hoon and actual Urbit transport need the pinned disposable network.
       # dev/check.py and dev/smoke.py are required before review; not mocked here.

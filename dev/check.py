@@ -5,6 +5,16 @@ from ship import selected
 from deploy import find_instance
 
 
+def check_served_clients(s, code):
+    """A healthy instance may still be pinned to an older immutable desk version."""
+    for name in ('index.html','app.js','core.mjs','network.html','play.html','play-sw.js','play.webmanifest'):
+        path=code/'nex/dungeons'/name
+        if not path.exists():continue
+        status,actual=s.request('/apps/dungeons/'+('' if name=='index.html' else name))
+        if status!=200 or actual!=path.read_bytes():
+            raise RuntimeError(f'Served {name} does not match this build. Increment code/version.json before deploying changed app source; a healthy old desk is not a completed deployment.')
+
+
 def check(s, code, wait=120):
     deadline = time.monotonic() + wait
     while True:
@@ -43,6 +53,7 @@ def check(s, code, wait=120):
         assert s.json('/apps/dungeons/hybrid-test') == 10, 'hybrid replay assertions did not finish'
         assert s.json('/apps/dungeons/hybrid-control-test') == 32, 'hybrid control assertions did not finish'
         assert s.json('/apps/dungeons/hybrid-state-test') == 5, 'hybrid migration assertions did not finish'
+    check_served_clients(s, code)
     return inst
 
 if __name__ == '__main__':

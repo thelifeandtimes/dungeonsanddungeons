@@ -5,7 +5,8 @@ import {existsSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {dirname} from 'node:path';
 import assert from 'node:assert/strict';
-const [configPath,output,countArg='40',cadenceArg='20']=process.argv.slice(2);
+const [configPath,output,countArg='40',cadenceArg='20',clientMode='lab']=process.argv.slice(2);
+if(!['lab','shared'].includes(clientMode))throw Error('Client mode must be lab or shared');
 if(!configPath||!output)throw Error('Usage: PLAYWRIGHT_MODULE=... node dev/hybrid-browser.mjs PRIVATE_CONFIG OUTPUT.json [SAMPLES] [CHECKPOINT_TICKS]');
 if(existsSync(output))throw Error('Refusing to overwrite evidence');
 if(!Number.isInteger(+countArg)||+countArg<40||+countArg%2||![20,40].includes(+cadenceArg))throw Error('Use an even sample count >=40 and checkpoint interval 20 or 40 ticks');
@@ -25,7 +26,7 @@ for f in sorted(code.rglob('*')):
  if f.is_file():h.update(str(f.relative_to(code)).encode()+b'\\0'+f.read_bytes())
 print(json.dumps(dict(appVersion=version,sourceSha256=h.hexdigest())))`,configPath],{encoding:'utf8'}));
 
-const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--disable-dev-shm-usage']});
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--disable-dev-shm-usage','--enable-unsafe-swiftshader']});
 const check=(name,value)=>{assert(value,name);checks.push({name,passed:true});console.log('PASS',name);};
 const evaluate=(ship,fn,arg)=>pages[ship].evaluate(fn,arg);
 async function open(ship){
@@ -34,8 +35,8 @@ async function open(ship){
 jar=http.cookiejar.MozillaCookieJar(sys.argv[1]);jar.load(ignore_discard=True,ignore_expires=True)
 print(json.dumps([{'name':c.name,'value':c.value,'url':sys.argv[2],'httpOnly':True} for c in jar]))`,settings.cookies,settings.url],{encoding:'utf8'}));
  await context.addCookies(cookies);const page=await context.newPage();pages[ship]=page;requests[ship]=[];
- page.on('pageerror',e=>errors.push({ship,message:e.message}));page.on('console',m=>{if(m.type()==='error')errors.push({ship,message:m.text()});});page.on('request',req=>{const u=new URL(req.url());if(['http:','https:'].includes(u.protocol))requests[ship].push({path:u.pathname,foreign:u.origin!==new URL(settings.url).origin});});
- await page.goto(settings.url+'/apps/dungeons/network');try{await page.waitForFunction(()=>window.dungeonsNetwork?.ready,{},{timeout:20000});}catch(error){console.log('Page initialization:',await page.locator('body').innerText());throw error;}await page.evaluate(ticks=>{window.dungeonsNetwork.client.checkpointTicks=ticks;},Number(cadenceArg));return page;
+ page.on('pageerror',e=>errors.push({ship,message:e.message}));page.on('console',m=>{if(m.type()==='error')errors.push({ship,message:m.text()});});page.on('request',req=>{const u=new URL(req.url());if(['http:','https:'].includes(u.protocol))requests[ship].push({path:u.pathname,foreign:u.origin!==new URL(settings.url).origin,rendererModule:u.href.startsWith('https://cdn.jsdelivr.net/npm/three@0.180.0/')});});
+ await page.goto(settings.url+'/apps/dungeons/'+(clientMode==='shared'?'play':'network'));try{await page.waitForFunction(()=>window.dungeonsNetwork?.ready,{},{timeout:60000});}catch(error){console.log('Page initialization:',await page.locator('body').innerText());throw error;}await page.evaluate(ticks=>{window.dungeonsNetwork.client.checkpointTicks=ticks;},Number(cadenceArg));return page;
 }
 const call=(ship,method,arg)=>evaluate(ship,async({method,arg})=>window.dungeonsNetwork.client[method](arg),{method,arg});
 const until=(ship,fn,timeout=60000)=>pages[ship].waitForFunction(fn,{},{timeout});
@@ -135,7 +136,11 @@ assert status in (200,303)
  await until('zod',()=>window.dungeonsNetwork.art.cache.has('~nec/hearth'));
  check('selected character atlas acquired from home asset endpoint',true);
  report.final={};for(const ship of ['bud','zod','nec'])report.final[ship]=await evaluate(ship,async()=>({home:window.dungeonsNetwork.client.home,state:window.dungeonsNetwork.client.state,metrics:window.dungeonsNetwork.client.metrics,rtc:await window.dungeonsNetwork.client.links.stats(),rtcDiagnostics:window.dungeonsNetwork.client.links.diagnostics,assets:{cache:[...window.dungeonsNetwork.art.cache.keys()],errors:window.dungeonsNetwork.art.errors,high:window.dungeonsNetwork.art.queue.high}}));
- check('no browser HTTP requests to another ship',Object.values(requests).every(list=>list.every(r=>!r.foreign)));
+ check('no browser HTTP requests to another ship',Object.values(requests).every(list=>list.every(r=>!r.foreign||(clientMode==='shared'&&r.rendererModule))));
+ if(clientMode==='shared')for(const ship of ['bud','zod','nec']){
+  check(ship+' uses the Hearth 3D renderer',await evaluate(ship,()=>window.dungeonsShared?.renderStats?.mode==='3D'));
+  check(ship+' renderer contains only public shared actors',await evaluate(ship,()=>{const s=window.dungeonsShared.view;return s.shared&&Object.keys(s.items).length===0&&Object.values(s.actors).every(a=>!a.alive||a.ship);}));
+ }
  check('no browser runtime errors',errors.length===0);report.passed=true;
 }catch(error){report.passed=false;report.error=error.stack;for(const ship of Object.keys(pages)){try{report['failure-'+ship]=await view(ship);}catch{}}throw error;}
 finally{

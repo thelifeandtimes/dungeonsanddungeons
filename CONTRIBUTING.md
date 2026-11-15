@@ -18,7 +18,7 @@ Source layout:
 - `tests/`: rule, lifecycle, protocol and two-ship tests
 - `clients/web/`: minimal Urbit exploration reference client
 - `clients/game/`: local gameplay prototype and selected art
-- `clients/network/`: compact shared exploration client and browser simulator
+- `clients/network/`: shared Hearth UI, compact diagnostic client and browser simulator
 - `clients/android/`: Stuart's client
 - `clients/ios/`: Dustin's client
 - `protocol/`: versioned schemas, examples and conformance fixtures

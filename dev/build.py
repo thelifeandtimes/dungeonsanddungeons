@@ -12,3 +12,4 @@ for name in ['weir','groups']:
 (ROOT/'code/lib/dungeons-manifest.hoon').write_text(":: Generated metadata, no sprite bytes.\n(need (de:json:html '"+json.dumps(manifest,separators=(',',':'))+"'))\n")
 
 runpy.run_path(str(ROOT/'dev/build-network.py'))
+runpy.run_path(str(ROOT/'dev/build-shared.py'))

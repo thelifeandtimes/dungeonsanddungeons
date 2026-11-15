@@ -860,12 +860,15 @@ class NetworkArt {
  }
  focus(publisher){this.publisher=publisher;this.queue.cancelExcept(new Set([publisher+'/hearth',publisher+'/tiny']));return this.load(publisher,'hearth',0);}
  prefetch(publisher){return this.load(publisher,'tiny',5);}
- draw(ctx,actor,{x,y,size=96,time=0,heading=4,moving=false}={}){
-  const entry=this.cache.get(this.publisher+'/hearth');if(!entry)return false;
-  const clip=moving?'walk':'stand',meta=entry.spec.clips[clip];
-  // Reuse the selected client's direction/frame/anchor contract and drawing code.
+ sheet(clip='stand'){
+  const entry=this.cache.get(this.publisher+'/hearth');if(!entry)return null;
+  clip=clip==='walk'?'walk':'stand';const meta=entry.spec.clips[clip];
   if(!entry[clip]){const canvas=document.createElement('canvas');canvas.width=entry.spec.width;canvas.height=384;canvas.getContext('2d').drawImage(entry.image,0,meta.y,canvas.width,384,0,0,canvas.width,384);entry[clip]={image:canvas,cell:48,anchor:entry.spec.anchor,heightPx:entry.spec.heightPx,...meta};}
-  this.drawSprite(ctx,entry[clip],clip,heading,time,{x:x-size/2,y:y-size*42/48,size});return true;
+  return entry[clip];
+ }
+ draw(ctx,actor,{x,y,size=96,time=0,heading=4,moving=false}={}){
+  const clip=moving?'walk':'stand',sheet=this.sheet(clip);if(!sheet)return false;
+  this.drawSprite(ctx,sheet,clip,heading,time,{x:x-size/2,y:y-size*42/48,size});return true;
  }
  close(){this.queue.cancelExcept(new Set());for(const v of this.cache.values())v.image.close();this.cache.clear();}
 }

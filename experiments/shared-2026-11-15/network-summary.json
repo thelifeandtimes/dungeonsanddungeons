@@ -1,0 +1,258 @@
+{
+  "quantiles": "nearest-rank; no timeouts silently excluded",
+  "trials": [
+    {
+      "evidenceSha256": "72f4dfe9bf747f8be8b1212fac76e539fe2e689c6d46c0ea92c937958f59a8ee",
+      "source": {
+        "appVersion": "0.7.1",
+        "sourceSha256": "48bfa697db18b8d6a10f93c73f34fce024f3f053ef7c6368088d74222eceedd2"
+      },
+      "startedUtc": "2026-11-15T05:15:01.698Z",
+      "finishedUtc": "2026-11-15T05:17:44.110Z",
+      "boundary": "three same-host fakes, Chromium browser contexts, actual Ames control/checkpoints and RTCDataChannels for live movement",
+      "passed": true,
+      "samples": 40,
+      "checkpointTicks": 20,
+      "checks": [
+        {
+          "name": "owner browser absent",
+          "passed": true
+        },
+        {
+          "name": "bud admitted to foreign world",
+          "passed": true
+        },
+        {
+          "name": "zod admitted to foreign world",
+          "passed": true
+        },
+        {
+          "name": "visitor receives simulator lease",
+          "passed": true
+        },
+        {
+          "name": "authenticated live data channel established",
+          "passed": true
+        },
+        {
+          "name": "live collision refused",
+          "passed": true
+        },
+        {
+          "name": "live movement preserves expected position",
+          "passed": true
+        },
+        {
+          "name": "Ames checkpoints and home replication progressed during live movement",
+          "passed": true
+        },
+        {
+          "name": "fortress grounds retain outdoor mode",
+          "passed": true
+        },
+        {
+          "name": "dungeon door changes to shared interior mode",
+          "passed": true
+        },
+        {
+          "name": "interior exploration returns to the same outdoor world",
+          "passed": true
+        },
+        {
+          "name": "returning owner admitted without stealing lease",
+          "passed": true
+        },
+        {
+          "name": "owner initially joins as participant",
+          "passed": true
+        },
+        {
+          "name": "all three participants confirm live movement",
+          "passed": true
+        },
+        {
+          "name": "successor validates final committed checkpoint",
+          "passed": true
+        },
+        {
+          "name": "destination commits simulator handoff",
+          "passed": true
+        },
+        {
+          "name": "new epoch fences previous simulator",
+          "passed": true
+        },
+        {
+          "name": "live movement resumes after handoff",
+          "passed": true
+        },
+        {
+          "name": "forged checkpoint rejected without mutating durable health",
+          "passed": true
+        },
+        {
+          "name": "checkpoint rejection reconciles every participant through a new epoch",
+          "passed": true
+        },
+        {
+          "name": "provisional input accepted before forced simulator loss",
+          "passed": true
+        },
+        {
+          "name": "simulator reload fences old epoch",
+          "passed": true
+        },
+        {
+          "name": "participant reconnects after simulator reload",
+          "passed": true
+        },
+        {
+          "name": "crash recovers committed state and discards provisional suffix",
+          "passed": true
+        },
+        {
+          "name": "accepted provisional rollback is counted",
+          "passed": true
+        },
+        {
+          "name": "participant browser reload resumes persisted admission",
+          "passed": true
+        },
+        {
+          "name": "destination nexus reload resumes durable queues and checkpoint commits",
+          "passed": true
+        },
+        {
+          "name": "selected character atlas acquired from home asset endpoint",
+          "passed": true
+        },
+        {
+          "name": "no browser HTTP requests to another ship",
+          "passed": true
+        },
+        {
+          "name": "bud uses the Hearth 3D renderer",
+          "passed": true
+        },
+        {
+          "name": "bud renderer contains only public shared actors",
+          "passed": true
+        },
+        {
+          "name": "zod uses the Hearth 3D renderer",
+          "passed": true
+        },
+        {
+          "name": "zod renderer contains only public shared actors",
+          "passed": true
+        },
+        {
+          "name": "nec uses the Hearth 3D renderer",
+          "passed": true
+        },
+        {
+          "name": "nec renderer contains only public shared actors",
+          "passed": true
+        },
+        {
+          "name": "no browser runtime errors",
+          "passed": true
+        }
+      ],
+      "browserErrorCount": 0,
+      "liveOutcomeMs": {
+        "n": 40,
+        "min": 65,
+        "p50": 134.1,
+        "p95": 144.6,
+        "p99": 178.9,
+        "max": 178.9
+      },
+      "liveRejections": 0,
+      "twoParticipantConfirmationMs": {
+        "n": 40,
+        "min": 99.1,
+        "p50": 167.3,
+        "p95": 180.8,
+        "p99": 211.5,
+        "max": 211.5
+      },
+      "checkpointReceiptMs": {
+        "n": 4,
+        "min": 1994.7,
+        "p50": 2171.5,
+        "p95": 2601.9,
+        "p99": 2601.9,
+        "max": 2601.9
+      },
+      "unsavedTickHigh": 26,
+      "movementFailures": {},
+      "rtc": [
+        {
+          "ship": "~bud",
+          "state": "connected",
+          "setupMs": 9919.599999904633,
+          "buffered": 0,
+          "localCandidate": "host",
+          "remoteCandidate": "host"
+        }
+      ],
+      "threeParticipantConfirmationMs": {
+        "n": 20,
+        "min": 149.7,
+        "p50": 198.8,
+        "p95": 249.2,
+        "p99": 251.7,
+        "max": 251.7
+      },
+      "waitAfterTrialForFinalHomeReplicaMs": 2450.64,
+      "finalInputToHomeReplicaObservedMs": 2681.1,
+      "recoveryRollbacks": [
+        {
+          "fromEpoch": 29,
+          "toEpoch": 30,
+          "fromTick": 963,
+          "toTick": 962,
+          "inputs": 1
+        },
+        {
+          "fromEpoch": 30,
+          "toEpoch": 31,
+          "fromTick": 964,
+          "toTick": 963,
+          "inputs": 1
+        }
+      ],
+      "fullJourneyDiagnostics": {
+        "bud": {
+          "failures": {
+            "data-channel-error": 3
+          },
+          "rtc": {
+            "retiredConnections": 4,
+            "obsoleteSignals": 0
+          },
+          "queueHigh": 26
+        },
+        "zod": {
+          "failures": {},
+          "rtc": {
+            "retiredConnections": 0,
+            "obsoleteSignals": 0
+          },
+          "queueHigh": 0
+        },
+        "nec": {
+          "failures": {
+            "data-channel-error": 1
+          },
+          "rtc": {
+            "retiredConnections": 1,
+            "obsoleteSignals": 0
+          },
+          "queueHigh": 1
+        }
+      }
+    }
+  ]
+}

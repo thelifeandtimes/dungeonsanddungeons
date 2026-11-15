@@ -7,17 +7,20 @@ backpacks and raid one another. Trading grants no protection: carried possession
 can be lost on death. Displayed items can be stolen; only the core vault protects
 stored items. World owners can ban visitors and items from unwanted creators.
 
-**Status:** an experimental hybrid exploration client and Grubbery nexus, alongside
-the richer local gameplay prototype. Open [The Hearth](clients/game/index.html)
-for local play; its [guide](clients/game/README.md) explains that prototype. On an
-authenticated home ship, `/apps/dungeons/network` (or Hearth's `?network` mode)
-opens the compact shared exploration scene using the selected character art.
-The rich local world's combat, vaults and puzzles are not multiplayer yet.
+**Status:** The Hearth's art, 3D renderer and mobile interface now support shared
+exploration through the hybrid WebRTC/Ames implementation. Open
+`/apps/dungeons/play?world=~nec` on each authenticated home ship for the
+[three-ship playtest](docs/shared-playtest.md). Movement, keep/dungeon travel,
+saved positions, reconnect and simulator handoff use real peer traffic.
+Combat, inventory, building, crafting, trading and puzzles remain local-only.
+Open [The Hearth](clients/game/index.html) for the complete local prototype;
+its [guide](clients/game/README.md) explains that mode.
 
 The [hybrid guide](docs/hybrid-exploration.md) covers visitor-hosted WebRTC
 simulation, destination-validated checkpoints, Ames home replicas, simulator
 handoff/recovery and remote-scry art. The original action-response client remains
-at `/apps/dungeons/`. Both run on the qualified disposable fake network; the
+at `/apps/dungeons/`, and the compact network diagnostics client remains at
+`/apps/dungeons/network`. These use the existing disposable fake network; the
 complete game remains in architecture discussion.
 
 For the next cross-device trial, use the [comet setup and playtest walkthrough](docs/comet-playtest.md).

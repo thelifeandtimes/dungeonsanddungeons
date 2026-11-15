@@ -1,0 +1,368 @@
+{
+  "appVersion": "0.7.2",
+  "boundary": "Three existing same-host Urbit fakes, authenticated private HTTPS, real Ames and WebRTC; mobile input is Chromium emulation.",
+  "ui": {
+    "startedUtc": "2026-11-15T05:23:34.147Z",
+    "finishedUtc": "2026-11-15T05:25:30.165Z",
+    "passed": true,
+    "checks": [
+      {
+        "name": "visitor joins and hosts through the session UI while owner browser is absent",
+        "passed": true
+      },
+      {
+        "name": "all three ship logins join one world through the polished client",
+        "passed": true
+      },
+      {
+        "name": "all three scenes render in 3D with verified character art",
+        "passed": true
+      },
+      {
+        "name": "tap-to-walk reaches its target and both peers see the actual live movement",
+        "passed": true
+      },
+      {
+        "name": "movement reaches the home ship as a saved replica",
+        "passed": true
+      },
+      {
+        "name": "keyboard collision is visibly rejected without moving the actor",
+        "passed": true
+      },
+      {
+        "name": "keep and dungeon entry/exit work through the world and contextual action button",
+        "passed": true
+      },
+      {
+        "name": "participant reload resumes its saved position and real peer connection",
+        "passed": true
+      },
+      {
+        "name": "landscape phone touch stick sends accepted multiplayer movement",
+        "passed": true
+      },
+      {
+        "name": "landscape drawer retains a usable world and touch targets without horizontal overflow",
+        "passed": true
+      },
+      {
+        "name": "portrait session sheet remains usable",
+        "passed": true
+      },
+      {
+        "name": "UI handoff saves, fences the old host, and resumes movement under the world owner",
+        "passed": true
+      },
+      {
+        "name": "all three players return through the UI and receive durable home receipts",
+        "passed": true
+      },
+      {
+        "name": "no browser runtime errors",
+        "passed": true
+      }
+    ],
+    "errors": []
+  },
+  "sourceVerification": {
+    "codeTreeSha256": "5b62635b188715a76ca5a8a55591bd048ccb38bae5d4197d24082521c7872304",
+    "ships": [
+      {
+        "ship": "bud",
+        "passed": true,
+        "comparisons": 35
+      },
+      {
+        "ship": "nec",
+        "passed": true,
+        "comparisons": 35
+      },
+      {
+        "ship": "zod",
+        "passed": true,
+        "comparisons": 35
+      }
+    ]
+  },
+  "localVerification": {
+    "javascriptTests": 96,
+    "pythonTests": 5,
+    "localGameplayBrowserChecks": 20,
+    "localUxBrowserChecks": 12,
+    "hoonReplayFixtures": 14,
+    "hoonAssertionsPerShip": 65
+  },
+  "runtimeRestart": {
+    "passed": true,
+    "boundary": "actual runtime stop/start with a durable checkpoint outstanding over Ames",
+    "checks": [
+      {
+        "name": "destination actually stopped",
+        "passed": true
+      },
+      {
+        "name": "home durably queues while destination is offline",
+        "passed": true
+      },
+      {
+        "name": "home nexus reload retains exact pending checkpoint",
+        "passed": true
+      },
+      {
+        "name": "transport absence cannot commit game state",
+        "passed": true
+      },
+      {
+        "name": "expired lease fences the delayed checkpoint",
+        "passed": true
+      },
+      {
+        "name": "checkpoint accepted with a valid recovered lease",
+        "passed": true
+      },
+      {
+        "name": "checkpoint applied exactly once",
+        "passed": true
+      },
+      {
+        "name": "completed checkpoint retry deduplicates",
+        "passed": true
+      },
+      {
+        "name": "home replica catches up after runtime recovery",
+        "passed": true
+      },
+      {
+        "name": "destination snapshot matches recovered checkpoint",
+        "passed": true
+      }
+    ],
+    "outageCheckpointReason": "not-simulator"
+  },
+  "referenceProtocolSmoke": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "pure Hoon rules on home and host",
+        "passed": true
+      },
+      {
+        "name": "state migration: fresh, legacy pending, reload",
+        "passed": true
+      },
+      {
+        "name": "unauthenticated state forbidden",
+        "passed": true
+      },
+      {
+        "name": "actual foreign private read and write veto",
+        "passed": true
+      },
+      {
+        "name": "host rejects wall without changing revision",
+        "passed": true
+      },
+      {
+        "name": "rejected command deduplicates",
+        "passed": true
+      },
+      {
+        "name": "same id altered payload rejected",
+        "passed": true
+      },
+      {
+        "name": "host accepts cardinal movement",
+        "passed": true
+      },
+      {
+        "name": "accepted command deduplicates",
+        "passed": true
+      },
+      {
+        "name": "stale revision corrects snapshot",
+        "passed": true
+      },
+      {
+        "name": "invalid direction rejected",
+        "passed": true
+      },
+      {
+        "name": "invalid HTTP envelope rejected",
+        "passed": true
+      },
+      {
+        "name": "fortress boundary keeps outdoor coordinates",
+        "passed": true
+      },
+      {
+        "name": "keep door changes to interior scale",
+        "passed": true
+      },
+      {
+        "name": "dungeon entrance changes mode",
+        "passed": true
+      },
+      {
+        "name": "reload accepted",
+        "passed": true
+      },
+      {
+        "name": "reload accepted",
+        "passed": true
+      },
+      {
+        "name": "reload and fresh snapshot preserve session",
+        "passed": true
+      },
+      {
+        "name": "duplicate after both reloads applies once",
+        "passed": true
+      },
+      {
+        "name": "pending intent survives browser disconnect and home reload",
+        "passed": true
+      },
+      {
+        "name": "retry after lost response is deduplicated",
+        "passed": true
+      },
+      {
+        "name": "dungeon exit restores outdoor door",
+        "passed": true
+      },
+      {
+        "name": "return closes admission",
+        "passed": true
+      },
+      {
+        "name": "remote sprite tiny",
+        "passed": true
+      },
+      {
+        "name": "remote sprite 64k",
+        "passed": true
+      },
+      {
+        "name": "remote sprite 256k",
+        "passed": true
+      },
+      {
+        "name": "remote sprite 1m",
+        "passed": true
+      },
+      {
+        "name": "warm ship cache avoids new remote read",
+        "passed": true
+      },
+      {
+        "name": "reject wrong-mark",
+        "passed": true
+      },
+      {
+        "name": "reject malformed",
+        "passed": true
+      },
+      {
+        "name": "reject wrong-digest",
+        "passed": true
+      },
+      {
+        "name": "reject oversized",
+        "passed": true
+      },
+      {
+        "name": "reject extra-bytes",
+        "passed": true
+      },
+      {
+        "name": "missing revision cancellation",
+        "passed": true
+      },
+      {
+        "name": "asset failures drain bounded work",
+        "passed": true
+      },
+      {
+        "name": "movement independent of art",
+        "passed": true
+      }
+    ]
+  },
+  "finalDurableControlSmoke": {
+    "passed": true,
+    "boundary": "browser HTTP -> home Grubbery -> Ames -> destination -> home application receipt",
+    "checks": [
+      {
+        "name": "authenticated foreign admission",
+        "passed": true
+      },
+      {
+        "name": "exact completed HTTP retry deduplicated",
+        "passed": true
+      },
+      {
+        "name": "altered completed identity rejected",
+        "passed": true
+      },
+      {
+        "name": "absent-owner simulator lease granted",
+        "passed": true
+      },
+      {
+        "name": "forged health rejected by pure replay",
+        "passed": true
+      },
+      {
+        "name": "rejected checkpoint did not advance durable tick",
+        "passed": true
+      },
+      {
+        "name": "collision replay preserves position",
+        "passed": true
+      },
+      {
+        "name": "checkpoint HTTP duplicate not reapplied",
+        "passed": true
+      },
+      {
+        "name": "committed incremental home replica applied",
+        "passed": true
+      },
+      {
+        "name": "return committed",
+        "passed": true
+      },
+      {
+        "name": "home receives committed return",
+        "passed": true
+      }
+    ]
+  },
+  "finalHealth": {
+    "utc": "2026-11-15T05:31:20.237766+00:00",
+    "ships": [
+      {
+        "ship": "bud",
+        "ready": true,
+        "pending": false,
+        "active": false,
+        "outboxDepth": 0
+      },
+      {
+        "ship": "zod",
+        "ready": true,
+        "pending": false,
+        "active": false,
+        "outboxDepth": 0
+      },
+      {
+        "ship": "nec",
+        "ready": true,
+        "pending": false,
+        "active": false,
+        "outboxDepth": 0
+      }
+    ]
+  }
+}

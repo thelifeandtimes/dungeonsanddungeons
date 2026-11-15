@@ -45,6 +45,7 @@ def verify(name):
     for rel,data in files:compare(rel,'/grubbery/api/peek'+desk+'/code/'+rel,data)
     clients=['app.js','core.mjs','index.html']
     if (code/'nex/dungeons/network.html').exists():clients.append('network.html')
+    if (code/'nex/dungeons/play.html').exists():clients.extend(['play.html','play.webmanifest','play-sw.js'])
     for file in clients:
         compare('served/'+file,'/apps/dungeons/'+('' if file=='index.html' else file),
                 (code/'nex/dungeons'/file).read_bytes())

@@ -1,0 +1,118 @@
+# Shared Hearth: three-ship playtest
+
+This integration combines the selected KayKit/CozyRic art and mobile frontend
+with the qualified hybrid exploration transport. It includes the uncommitted
+frontend refinements captured from `feature/client-ux` at base `43d6c3e` and
+networking from `feature/network-exploration` at `8330e14`.
+
+The accepted first milestone is three real participants, movement, room travel,
+saved positions, reconnect and simulator handoff. Combat, inventory, crafting,
+building, puzzles and trading remain in the separate local gameplay prototype.
+This does not turn proposed architecture documents into final decisions.
+
+## Join and explore
+
+Use the existing private HTTPS origins for **~bud, ~zod and ~nec**. On each one,
+log in to that home ship and open `/apps/dungeons/play?world=~nec`. The private
+operator run sheet retains the machine-specific URLs and authentication setup
+outside Git. No new ships, public identities or general networking are needed.
+
+1. On ~bud, choose **Choose a world**, enter **~nec**, and press **Enter world**.
+   The first admitted browser claims the simulator when the lease is available.
+2. Open the same app on ~zod and ~nec, also selecting **~nec** as the world.
+   Each player uses their own ship origin. One active browser session per ship.
+3. Walk with WASD/arrows, the left touch stick, or a click/tap on the ground.
+   Select a door and press the round action button, or tap the door again to
+   walk over and enter. E / Space uses a selected or adjacent door. The keep and
+   dungeon both have an exit at their entry point.
+4. The status card distinguishes live movement, saved world state and the saved
+   home replica. Wait for **Saved to your ship** before testing a reload.
+5. **☰ → Reconnect** reconciles the current session. If no browser is hosting
+   after its lease expires, an admitted player can press **Host simulation**.
+6. Use **Return home** to leave the shared encounter. The durable home receipt
+   follows the live outcome. The rich local game and its save remain separate.
+
+On a phone, the world fills the screen, the movement stick and action button sit
+under opposite thumbs, and the session drawer docks alongside it in landscape.
+Portrait uses the existing bottom-sheet layout. The app has an installable
+manifest; its service worker caches only static shell/renderer files. Multiplayer
+still needs the home and destination ships online. No live API, login or peer
+asset response is served from its offline cache.
+
+## Transfer or recover the simulator
+
+Under **☰ → Host handoff**:
+
+1. The current host presses **Pause and save** and waits for the saved-tick notice.
+2. An already admitted successor presses **Ready to take over**.
+3. The current host selects that ship and presses **Transfer simulator**.
+4. The successor begins hosting at a new epoch; participants reconnect and move.
+
+The world owner's browser need not be present. Their Urbit remains the durable
+authority. Closing or reloading the simulator may discard explicitly unsaved
+steps. Recovery resumes from the destination checkpoint and fences the old epoch.
+Transfer before leaving if other travelers should continue without waiting for
+an expired lease.
+
+## Implementation boundary
+
+- `clients/network/shared.mjs` supplies the shared shell, session controls,
+  keyboard/touch movement, click-to-walk and room interactions.
+- `clients/network/presentation.mjs` projects public actors and the exact
+  protocol collision grid into the existing Hearth renderer. The projection
+  contains no local inventory, save, private vault or puzzle answers.
+- `clients/game/renderer.mjs` renders that bounded map with the selected models;
+  shared mode never invokes the large local world's terrain provider or rules.
+- `NetworkClient` remains the only shared command/state adapter. There is no
+  locally simulated movement presented as authoritative multiplayer.
+- `NetworkArt` verifies immutable character bytes obtained through the home
+  ship's remote-scry path. Environment art is packaged with the app. Browser HTTP
+  goes to the home ship and pinned Three.js renderer modules, never a peer's
+  file server.
+
+The movement/control protocol, Hoon replay rules, checkpoint format and persisted
+state schema are unchanged. App `0.7.2` adds `/play`, its static worker and manifest.
+`/network` remains the diagnostic client; `/apps/dungeons/` remains the original
+action-response experiment. `clients/game/index.html` remains portable local play
+and exposes the same shared view with `?network` on an authenticated home origin.
+
+## Rebuild and reproduce
+
+Keep private configuration and raw browser reports outside the repository. The
+three existing isolated fakes are selected explicitly by the saved configuration.
+Do not run concurrent browser batteries against the same three sessions.
+Increment `code/version.json` whenever deployed app files change: Grubbery pins
+the installed desk to an immutable version. The deployer's final checks now
+verify the served client bytes as well as successful Hoon compilation.
+
+```sh
+python3 dev/build.py
+python3 clients/game/build.py
+npm test
+python3 -m unittest discover -s tests -p 'test_*.py'
+
+for ship in bud nec zod; do
+  python3 dev/deploy.py --config "$DND_NETWORK_CONFIG" --ship "$ship" --approve
+done
+python3 dev/verify-app.py --config "$DND_NETWORK_CONFIG" --code code \
+  --ships bud nec zod --output "$DND_RESULTS/source.json"
+python3 dev/hybrid-fixtures.py --config "$DND_NETWORK_CONFIG" --ship bud \
+  --output "$DND_RESULTS/hoon-fixtures.json"
+PLAYWRIGHT_MODULE="$DND_PLAYWRIGHT_MODULE" node dev/hybrid-browser.mjs \
+  "$DND_HTTPS_CONFIG" "$DND_RESULTS/hybrid-private.json" 40 20 shared
+PLAYWRIGHT_MODULE="$DND_PLAYWRIGHT_MODULE" node dev/shared-browser.mjs \
+  "$DND_HTTPS_CONFIG" "$DND_RESULTS/shared-ui"
+```
+
+The hybrid battery tests real Ames admission, checkpoints and home replication;
+real RTCDataChannels; owner absence/return; handoff; a forged checkpoint; lost
+provisional input; participant and simulator reload; and nexus reload. The UI
+battery uses real joins, ground taps, keyboard and emulated phone touch, both
+rooms, saved-position reload, handoff controls and durable returns. Its fixture
+positioning also submits real movement commands; it never patches live state.
+
+These are three ships on one isolated host, using private HTTPS and Chromium.
+They establish neither public-network performance nor physical iOS/Android
+compatibility. Keep the existing local frontend browser batteries for the richer
+gameplay prototype; multiplayer acceptance covers only the agreed exploration
+milestone.

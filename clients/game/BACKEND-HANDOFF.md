@@ -1,12 +1,14 @@
 # Backend handoff after the complete local client
 
 This client and its selected assets were integrated from feature/client-ux at
-43d6c3e. It coexists with clients/web/ and the protocol-1 Hoon exploration nexus;
+43d6c3e, followed by the preserved mobile UX/action-wheel/PWA work.
+It coexists with clients/web/ and the protocol-1 Hoon exploration nexus;
 its local adapter is not connected to those ships. Prototype balance and local
 save schema are not a production wire protocol. The separate
-[hybrid exploration mode](../../docs/hybrid-exploration.md) now uses selected art
-and the sprite contract with an actual Grubbery/WebRTC adapter. Its compact
-movement scene does not expose this local prototype's inventory or hidden state.
+[shared Hearth mode](../../docs/shared-playtest.md) now uses the same renderer,
+environment models and phone interface with an actual Grubbery/WebRTC adapter.
+Its public projection renders only the protocol's movement grid and actors;
+it does not expose this local prototype's inventory or hidden state.
 
 ## What the client already supplies
 
@@ -81,8 +83,9 @@ as the starting point. Preserve local mode for deterministic regression tests.
 Implement and measure one boundary at a time: live movement, bounded checkpoints,
 home replication, then simulator handoff/recovery. Test correctness before latency;
 report live acceptance, durable commit and home application separately. See the
-[next experiment plan](../../docs/performance-experiments.md). None of these network
-or simulator-leasing mechanisms are implemented by this integration.
+[next experiment plan](../../docs/performance-experiments.md). These network and
+simulator-leasing mechanisms now exist in the exploration adapter; the local
+gameplay engine still needs the additional authority and ownership work above.
 
 Client-only rendering measurements are separate: the browser battery exercises
 24 distant positions, checks bounded GPU resources, and verifies responsive

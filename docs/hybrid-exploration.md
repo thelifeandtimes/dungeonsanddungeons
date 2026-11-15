@@ -7,6 +7,10 @@ Combat, transferable cargo, progression, crafting and puzzles remain local-only.
 
 ## Running the client
 
+The integrated art/mobile client is now at `/apps/dungeons/play` on the same
+authenticated home origin. See the [shared Hearth playtest](shared-playtest.md).
+It uses this same protocol and runtime; `/network` retains the compact lab UI.
+
 Install the application with the existing [qualified runtime/pill/framework setup](exploration-setup.md).
 The live client is at `/apps/dungeons/network` on each player's home ship. The
 original action-response client remains at `/apps/dungeons/`. The portable Hearth

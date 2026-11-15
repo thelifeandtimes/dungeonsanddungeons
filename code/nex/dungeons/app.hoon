@@ -8,6 +8,9 @@
 /<  permissions  /lib/dungeons-permissions.hoon
 /<  groups  /lib/dungeons-groups.hoon
 /<  network-ui  network.html
+/<  play-ui  play.html
+/<  play-worker  play-sw.js
+/<  play-manifest  play.webmanifest
 /<  ui  index.html
 /<  js  app.js
 /<  core  core.mjs
@@ -24,6 +27,9 @@
       [%over %& [/ %'link.json'] [[/ %json] (pairs:enjs:format ~[['name' s+'dungeons'] ['share' a+~[s+'/public']]])]]
       [%over %& [/ %'protocol.json'] [[/ %json] (pairs:enjs:format ~[['protocol' n+'1'] ['hybrid' n+'1'] ['inbox' s+'state.noun']])]]
       [%over %& [/ %'network.html'] [[/ %mime] network-ui]]
+      [%over %& [/ %'play.html'] [[/ %mime] play-ui]]
+      [%over %& [/ %'play-sw.js'] [[/ %mime] play-worker]]
+      [%over %& [/ %'play.webmanifest'] [[/ %mime] play-manifest]]
       [%over %& [/ %'index.html'] [[/ %mime] ui]]
       [%over %& [/ %'app.js'] [[/ %mime] js]]
       [%over %& [/ %'core.mjs'] [[/ %mime] core]]
@@ -701,6 +707,8 @@
   =/  suffix=path  (slag 2 site)
   ?:  |(=(/network suffix) =(~[%'network.html'] suffix))
     (serve-static:web:nw id ~[%'network.html'])
+  ?:  =(/play suffix)
+    (serve-static:web:nw id ~[%'play.html'])
   ?:  ?=([%hybrid *] suffix)
     (serve:hybrid id our req t.suffix)
   ?:  =(/hybrid-control-test suffix)
