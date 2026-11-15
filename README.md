@@ -16,6 +16,13 @@ Combat, inventory, building, crafting, trading and puzzles remain local-only.
 Open [The Hearth](clients/game/index.html) for the complete local prototype;
 its [guide](clients/game/README.md) explains that mode.
 
+The [v0.0.1-rc1 judge downloads](https://github.com/thelifeandtimes/dungeonsanddungeons/releases/tag/v0.0.1-rc1)
+bundle a native Urbit runtime, a clean `%dungeons` boot pill, and a launcher that
+opens an authenticated solo game with persistent local saves. Linux x86-64,
+Apple Silicon and Intel Mac packages are provided; native macOS execution is
+not yet verified. See the [launcher instructions](release/judge/README.txt).
+Build the downloads with `npm run package -- --pill /path/to/dungeons.pill`.
+
 The [hybrid guide](docs/hybrid-exploration.md) covers visitor-hosted WebRTC
 simulation, destination-validated checkpoints, Ames home replicas, simulator
 handoff/recovery and remote-scry art. The original action-response client remains
