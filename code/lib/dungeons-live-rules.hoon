@@ -1,17 +1,33 @@
 :: Pure hybrid exploration replay. No IO, clock, artwork or client state trust.
-/<  rules  /lib/dungeons-rules.hoon
+/<  rules  /lib/dungeons-fine-rules.hoon
 /<  web  /lib/dungeons-web.hoon
 |%
 +$  actor
   [session=@t active=? pos=position:rules seq=@ud hp=@ud last=(unit [op=@t dir=@t reason=@t])]
-+$  world  [version=%1 map=%1 epoch=@ud tick=@ud players=(map @p actor)]
++$  world  [version=@ud map=@ud epoch=@ud tick=@ud players=(map @p actor)]
 +$  input  [tick=@ud ship=@p session=@t seq=@ud op=@t dir=@t]
 +$  batch  [version=@ud map=@ud epoch=@ud base=@ud end=@ud inputs=(list input) claim=json]
 +$  verdict  [reason=@t next=world]
 ++  fresh
   |=  session=@t
   ^-  actor
-  [session %.y ['outdoor' 1 1] 0 100 ~]
+  [session %.y ['outdoor' 4 4] 0 100 ~]
+++  occupied
+  |=  [players=(map @p actor) except=@p pos=position:rules]
+  ^-  ?
+  %+  lien  ~(tap by players)
+  |=  [who=@p a=actor]
+  &(!=(who except) active.a =(pos pos.a))
+++  spawn
+  |=  [players=(map @p actor) who=@p session=@t]
+  ^-  actor
+  =/  a=actor  (fresh session)
+  =/  cells=(list [@ud @ud])  ~[[4 4] [5 4] [4 5] [3 4] [4 3] [5 5] [3 5] [5 3] [3 3]]
+  |-
+  ?>  ?=(^ cells)
+  =/  pos=position:rules  ['outdoor' i.cells]
+  ?:  |((blocked:rules pos) (occupied players who pos))  $(cells t.cells)
+  a(pos pos)
 ++  field
   |=  [j=json key=@t]
   ^-  json
@@ -50,8 +66,8 @@
   |=  w=world
   ^-  json
   %-  pairs:enjs:format
-  :~  ['version' n+'1']
-      ['map' n+'1']
+  :~  ['version' n+'2']
+      ['map' n+'2']
       ['epoch' (numb:enjs:format epoch.w)]
       ['tick' (numb:enjs:format tick.w)]
       ['players' (claim-json w)]
@@ -61,7 +77,7 @@
   ^-  (unit world)
   %-  mole
   |.
-  ?>  &(=(1 (number j 'version')) =(1 (number j 'map')))
+  ?>  &(=(2 (number j 'version')) =(2 (number j 'map')))
   =/  players=json  (field j 'players')
   ?>  ?=([%o *] players)
   ?>  (lte ~(wyt by p.players) 8)
@@ -76,7 +92,7 @@
       [(jget:web value 'session') p.active [(jget:web value 'zone') (number value 'x') (number value 'y')] (number value 'seq') (number value 'hp') ~]
     ?>  &((session-ok session.a) =(100 hp.a) (lth seq.a 2.147.483.648))
     [u.who a]
-  [%1 %1 (number j 'epoch') (number j 'tick') (malt entries)]
+  [%2 %2 (number j 'epoch') (number j 'tick') (malt entries)]
 ++  decode-input
   |=  j=json
   ^-  input
@@ -119,12 +135,13 @@
     (transition:rules old-session [1 seq.cmd 0 op.cmd dir.cmd])
   :: Admission is exclusively a nexus control operation, never a live input.
   =?  moved  =('admit' op.cmd)  ['unknown-intent' old-session]
+  =?  moved  &(=('accepted' reason.moved) active.next.moved (occupied players.w ship.cmd pos.next.moved))  ['occupied' old-session]
   =.  a  a(active active.next.moved, pos pos.next.moved, seq seq.cmd, last `[op.cmd dir.cmd reason.moved])
   ['accepted' w(players (~(put by players.w) ship.cmd a))]
 ++  replay
   |=  [w=world b=batch]
   ^-  verdict
-  ?.  &(=(1 version.b) =(1 map.b))  ['version-mismatch' w]
+  ?.  ?&(=(2 version.b) =(2 map.b) =(2 version.w) =(2 map.w))  ['version-mismatch' w]
   ?.  =(epoch.b epoch.w)  ['stale-epoch' w]
   ?.  ?&  =(base.b tick.w)
           (gth end.b base.b)
@@ -155,16 +172,17 @@
   =/  sid=@t  'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
   ?>  (session-ok sid)
   ?>  !(session-ok 'bad')
-  =/  w=world  [%1 %1 1 0 (~(put by *(map @p actor)) ~bud (fresh sid))]
+  =/  seed=actor  (fresh sid)
+  =/  w=world  [%2 %2 1 0 (~(put by *(map @p actor)) ~bud seed(pos ['outdoor' 2 4]))]
   =/  i=input  [1 ~bud sid 1 'move' 'west']
   =/  r=verdict  (apply-input w i)
   =/  a=actor  (need (~(get by players.next.r) ~bud))
   ?>  ?=(^ last.a)
-  ?>  &(=(1 seq.a) =('collision' reason.u.last.a) =(['outdoor' 1 1] pos.a))
+  ?>  &(=(1 seq.a) =('collision' reason.u.last.a) =(['outdoor' 2 4] pos.a))
   ?>  =(next.r next:(apply-input next.r i))
   ?>  =('id-conflict' reason:(apply-input next.r i(dir 'east')))
   ?>  =('sequence-gap' reason:(apply-input w i(seq 2)))
-  =/  b=batch  [1 1 1 0 1 ~[i] (claim-json next.r)]
+  =/  b=batch  [2 2 1 0 1 ~[i] (claim-json next.r)]
   ?>  =('accepted' reason:(replay w b))
   ?>  =('stale-epoch' reason:(replay w b(epoch 2)))
   ?>  =('claim-mismatch' reason:(replay w b(claim ~)))

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {route} from '../clients/network/presentation.mjs';
 // Real browser + three real project ships. No mocked RTC or Urbit transport.
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
@@ -41,6 +42,11 @@ print(json.dumps([{'name':c.name,'value':c.value,'url':sys.argv[2],'httpOnly':Tr
 const call=(ship,method,arg)=>evaluate(ship,async({method,arg})=>window.dungeonsNetwork.client[method](arg),{method,arg});
 const until=(ship,fn,timeout=60000)=>pages[ship].waitForFunction(fn,{},{timeout});
 const view=ship=>evaluate(ship,()=>({home:window.dungeonsNetwork.client.home,state:window.dungeonsNetwork.client.state,hosting:!!window.dungeonsNetwork.client.simulator,connected:window.dungeonsNetwork.client.links.connected(),error:window.dungeonsNetwork.client.lastError,metrics:window.dungeonsNetwork.client.metrics}));
+async function walk(ship,x,y){
+ const v=await view(ship),path=route(v.state.players['~'+ship],{x,y},Object.entries(v.state.players).filter(([who])=>who!=='~'+ship).map(([,a])=>a));
+ assert.ok(path,'fixture destination must have a path');
+ for(const dir of path)assert((await evaluate(ship,d=>window.dungeonsNetwork.client.send('move',d),dir)).accepted,'fixture walk rejected');
+}
 try{
  // Establish the intended visitor host before opening a participant whose
  // saved admission may legitimately resume a previous simulator lease.
@@ -59,7 +65,8 @@ try{
  await until('zod',()=>window.dungeonsNetwork.client.links.connected().includes('~bud'));
  await until('bud',()=>window.dungeonsNetwork.client.links.connected().includes('~zod'));
  check('authenticated live data channel established',true);
- while((await view('zod')).state.players['~zod'].x>1)await evaluate('zod',()=>window.dungeonsNetwork.client.send('move','west'));
+ if((await view('zod')).state.players['~zod'].zone!=='outdoor'){await walk('zod',4,4);assert((await evaluate('zod',()=>window.dungeonsNetwork.client.send('exit'))).accepted);}
+ await walk('zod',2,4);
  const start=(await view('zod')).state.players['~zod'];
  const collision=await evaluate('zod',()=>window.dungeonsNetwork.client.send('move','west'));check('live collision refused',!collision.accepted&&collision.reason==='collision');
  for(let i=0;i<Number(countArg);i++){
@@ -75,13 +82,13 @@ try{
  check('Ames checkpoints and home replication progressed during live movement',true);
  report.visitorHosting=await evaluate('bud',async()=>({metrics:window.dungeonsNetwork.client.metrics,rtc:await window.dungeonsNetwork.client.links.stats()}));
  report.visitor=await evaluate('zod',async()=>({metrics:window.dungeonsNetwork.client.metrics,rtc:await window.dungeonsNetwork.client.links.stats()}));
- for(const dir of [...Array(7).fill('east'),...Array(2).fill('south')])assert((await evaluate('zod',d=>window.dungeonsNetwork.client.send('move',d),dir)).accepted);
+ await walk('zod',25,10);
  check('fortress grounds retain outdoor mode',(await view('zod')).state.players['~zod'].zone==='outdoor');
  assert((await evaluate('zod',()=>window.dungeonsNetwork.client.send('enter'))).accepted);
  check('dungeon door changes to shared interior mode',(await view('zod')).state.players['~zod'].zone==='dungeon');
- for(const dir of ['east','west'])assert((await evaluate('zod',d=>window.dungeonsNetwork.client.send('move',d),dir)).accepted);
+ for(const dir of ['south','north'])assert((await evaluate('zod',d=>window.dungeonsNetwork.client.send('move',d),dir)).accepted);
  assert((await evaluate('zod',()=>window.dungeonsNetwork.client.send('exit'))).accepted);
- for(const dir of [...Array(2).fill('north'),...Array(7).fill('west')])assert((await evaluate('zod',d=>window.dungeonsNetwork.client.send('move',d),dir)).accepted);
+ await walk('zod',2,4);
  check('interior exploration returns to the same outdoor world',(await view('zod')).state.players['~zod'].zone==='outdoor');
  await open('nec');const owner=await call('nec','join','~nec');check('returning owner admitted without stealing lease',owner.ok);
  await until('nec',()=>window.dungeonsNetwork.client.links.connected().includes('~bud'));
@@ -95,11 +102,11 @@ try{
  await until('nec',()=>!!window.dungeonsNetwork.client.simulator);
  await until('zod',()=>window.dungeonsNetwork.client.links.connected().includes('~nec'));
  check('new epoch fences previous simulator',(await view('nec')).state.epoch===beforeEpoch+1&&!(await view('bud')).hosting);
- const direction=(await view('zod')).state.players['~zod'].x===1?'east':'west';const post=await evaluate('zod',dir=>window.dungeonsNetwork.client.send('move',dir),direction);check('live movement resumes after handoff',post.accepted);
+ const direction=(await view('zod')).state.players['~zod'].x===2?'east':'west';const post=await evaluate('zod',dir=>window.dungeonsNetwork.client.send('move',dir),direction);check('live movement resumes after handoff',post.accepted);
  await call('nec','prepareHandoff');
  const beforeRefusal=(await view('nec')).state;
  await evaluate('nec',()=>{const c=window.dungeonsNetwork.client,s=c.simulator,original=s.batch.bind(s);s.batch=()=>{const b=original();if(b)b.claim['~zod'].hp=101;return b;};s.paused=null;c.transferring=false;});
- const invalidDirection=beforeRefusal.players['~zod'].x===1?'east':'west';
+ const invalidDirection=beforeRefusal.players['~zod'].x===2?'east':'west';
  assert((await evaluate('zod',d=>window.dungeonsNetwork.client.send('move',d),invalidDirection)).accepted);
  await pages.nec.waitForFunction(epoch=>window.dungeonsNetwork.client.state.epoch>epoch&&!!window.dungeonsNetwork.client.simulator,beforeRefusal.epoch,{timeout:60000});
  await until('zod',()=>window.dungeonsNetwork.client.links.connected().includes('~nec'));
@@ -111,7 +118,7 @@ try{
  // Deliberately allow one live input while persistence is paused, then lose the
  // simulator. Its provisional suffix must be rolled back, never called durable.
  await evaluate('nec',()=>{window.dungeonsNetwork.client.simulator.paused=null;});
- const unsavedDirection=committedBeforeCrash.players['~zod'].x===1?'east':'west';
+ const unsavedDirection=committedBeforeCrash.players['~zod'].x===2?'east':'west';
  const unsaved=await evaluate('zod',dir=>window.dungeonsNetwork.client.send('move',dir),unsavedDirection);
  check('provisional input accepted before forced simulator loss',unsaved.accepted);
  const epochBeforeReload=committedBeforeCrash.epoch;

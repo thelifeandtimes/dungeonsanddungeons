@@ -7,6 +7,14 @@ function gateway(){
 }
 function home(epoch,leased=true){return{our:'~bud',host:'~nec',session,signals:[],replica:{revision:1,value:actor(session)},room:{world:{...initial(),epoch,players:{'~bud':actor(session)}},lease:leased?{holder:'~bud',session,epoch,expires:Date.now()+30000}:null}};}
 const settle=()=>new Promise(r=>setTimeout(r,0));
+test('idle participant refreshes the cached lease without tearing down its healthy RTC channel',async()=>{
+ const g=gateway(),c=new NetworkClient({gateway:g});c.links.connect=async()=>{};let probes=0;c.links.heartbeat=()=>probes++;
+ const h=home(1);h.room.lease.holder='~nec';h.room.lease.expires=Date.now()+8000;g.emit(h);
+ c.maintainConnection(10000);c.maintainConnection(11000);
+ assert.equal(g.requests.length,1);assert.equal(g.requests[0].kind,'sync');assert.equal(c.awaitingSnapshot,undefined);
+ h.room.lease.expires=Date.now()+28000;g.emit(h);g.requests[0].resolve({ok:true,room:h.room});await settle();
+ c.maintainConnection(16000);assert.equal(g.requests.length,1);assert.equal(probes,3);assert.equal(c.state.epoch,1);c.close();
+});
 test('browser reload recovers through a new committed epoch before simulation starts',async()=>{
  const g=gateway(),client=new NetworkClient({gateway:g});g.emit(home(1));assert.equal(g.requests[0].kind,'recover');assert.equal(client.simulator,null);
  g.emit(home(2));assert.equal(client.simulator,null,'broadcast alone cannot finish our control request');g.requests[0].resolve({ok:true,room:g.state.room});await settle();assert.equal(client.simulator.live.epoch,2);
@@ -31,7 +39,7 @@ test('checkpoint rejection pauses then fences provisional state through recovery
  client.simulator.enqueue({ship:'~bud',session,seq:1,op:'move',dir:'east'});client.simulator.tick();client.state=client.simulator.live;const old=client.simulator;
  const committing=client.checkpoint();g.requests[1].resolve({ok:false,reason:'claim-mismatch',room:g.state.room});await settle();
  assert.equal(old.paused,'checkpoint-rejected');assert.equal(g.requests[2].kind,'recover');g.emit(home(2));g.requests[2].resolve({ok:true,room:g.state.room});await committing;
- assert.equal(client.state.epoch,2);assert.equal(client.state.players['~bud'].x,1);assert.equal(client.metrics.corrections,1);assert.equal(client.flushing,false);client.close();
+ assert.equal(client.state.epoch,2);assert.equal(client.state.players['~bud'].x,4);assert.equal(client.metrics.corrections,1);assert.equal(client.flushing,false);client.close();
 });
 
 test('reconnecting a healthy host preserves its simulator and provisional input',async()=>{
@@ -39,7 +47,7 @@ test('reconnecting a healthy host preserves its simulator and provisional input'
  const original=client.simulator;original.enqueue({ship:'~bud',session,seq:1,op:'move',dir:'east'});original.tick();
  const resumed=client.reconnect();assert.equal(g.requests[1].kind,'sync');g.requests[1].resolve({ok:true,room:g.state.room});await settle();
  assert.equal(g.requests.length,2,'visibility recovery must not fence a healthy host');await resumed;
- assert.equal(client.simulator,original);assert.equal(client.simulator.live.players['~bud'].x,2);client.close();
+ assert.equal(client.simulator,original);assert.equal(client.simulator.live.players['~bud'].x,5);client.close();
 });
 
 test('reconnect claims an expired lease rather than dialing a dead simulator',async()=>{
@@ -66,7 +74,16 @@ test('reconnected participant waits for a live snapshot before allocating anothe
  const h=home(1);h.room.lease.holder='~nec';g.emit(h);
  const restored=client.reconnect();g.requests[0].resolve({ok:true,room:g.state.room});await restored;
  assert.equal((await client.send('move','east')).reason,'reconnecting');assert.equal(client.pending,null);
- client.receive('~nec',{type:'state',epoch:1,tick:1,committedTick:1,players:{'~bud':{...actor(session),seq:1,x:2}},receipts:[],event:1});
+ client.receive('~nec',{type:'state',version:2,map:2,epoch:1,tick:1,committedTick:1,players:{'~bud':{...actor(session),seq:1,x:2}},receipts:[],event:1});
  const movement=client.send('move','east');assert.equal(client.pending.input.seq,2);
  client.receipt({ship:'~bud',seq:2,accepted:true});assert.equal((await movement).accepted,true);client.close();
+});
+
+test('late admission into a provisional cell reconciles before exposing overlapping actors',async()=>{
+ const g=gateway(),c=new NetworkClient({gateway:g});g.emit(home(0,false));const acquired=c.claim();g.emit(home(1));g.requests[0].resolve({ok:true,room:g.state.room});await acquired;
+ c.simulator.enqueue({ship:'~bud',session,seq:1,op:'move',dir:'east'});c.simulator.tick();c.state=c.simulator.live;
+ const h=home(1);h.room.world.players['~zod']={...actor('b'.repeat(32)),x:5};g.emit(h);
+ assert.equal(c.simulator.paused,'admission-reconcile');assert.equal(g.requests[1].kind,'recover');assert.equal(c.state.players['~zod'],undefined);
+ const next=structuredClone(h);next.room.world.epoch=2;g.emit(next);g.requests[1].resolve({ok:true,room:next.room});await settle();
+ assert.equal(c.state.players['~bud'].x,4);assert.equal(c.state.players['~zod'].x,5);c.close();
 });

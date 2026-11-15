@@ -1,0 +1,64 @@
+{
+  "startedUtc": "2026-11-15T18:46:12.976Z",
+  "finishedUtc": "2026-11-15T18:47:45.176Z",
+  "boundary": "Three existing disposable ships on one machine, private HTTPS, real Ames and WebRTC; no phone suspension or performance claim.",
+  "passed": true,
+  "checks": [
+    {
+      "name": "zod connects to reserved bud with map/protocol 2",
+      "passed": true
+    },
+    {
+      "name": "nec connects to reserved bud with map/protocol 2",
+      "passed": true
+    },
+    {
+      "name": "both idle clients retain their authenticated RTC channels across lease renewals",
+      "passed": true
+    },
+    {
+      "name": "one live input advances exactly one fine-grid cell",
+      "passed": true
+    },
+    {
+      "name": "test movement restores original location",
+      "passed": true
+    },
+    {
+      "name": "fine-grid movement checkpoints to Urbit and returns to the home replica",
+      "passed": true
+    },
+    {
+      "name": "a closed native data channel reconnects automatically without movement or reload",
+      "passed": true
+    },
+    {
+      "name": "obsolete client commands are rejected before creating durable work",
+      "passed": true
+    },
+    {
+      "name": "saved player position retained after reconnect",
+      "passed": true
+    },
+    {
+      "name": "no browser runtime errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "idleSeconds": 70,
+  "participants": {
+    "zod": {
+      "epoch": 20,
+      "map": 2,
+      "controlRequestsDuringIdle": 4,
+      "failures": []
+    },
+    "nec": {
+      "epoch": 20,
+      "map": 2,
+      "controlRequestsDuringIdle": 4,
+      "failures": []
+    }
+  }
+}

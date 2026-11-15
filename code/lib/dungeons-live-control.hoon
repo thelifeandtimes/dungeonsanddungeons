@@ -19,11 +19,13 @@
 +$  packet  [id=@ud body=body]
 +$  old-state
   [version=%1 world=world:sim lease=(unit old-lease) receipts=(map @p receipt) ready=(map @p [session=@t epoch=@ud tick=@ud]) replicas=(map @p replica) outbox=(map @p (list packet)) serial=@ud seen=(map @p @ud) home=home]
-+$  state
++$  previous-state
   [version=%2 world=world:sim lease=(unit lease) receipts=(map @p receipt) ready=(map @p [session=@t epoch=@ud tick=@ud]) replicas=(map @p replica) outbox=(map @p (list packet)) serial=@ud seen=(map @p @ud) home=home]
++$  state
+  [version=%3 world=world:sim lease=(unit lease) receipts=(map @p receipt) ready=(map @p [session=@t epoch=@ud tick=@ud]) replicas=(map @p replica) outbox=(map @p (list packet)) serial=@ud seen=(map @p @ud) home=home]
 ++  initial
   ^-  state
-  [%2 [%1 %1 0 0 ~] ~ ~ ~ ~ ~ 0 ~ [~zod '' 0 ~ ~ ~ [0 ~] ~ 0]]
+  [%3 [%2 %2 0 0 ~] ~ ~ ~ ~ ~ 0 ~ [~zod '' 0 ~ ~ ~ [0 ~] ~ 0]]
 ++  enqueue
   |=  [s=state who=@p message=body]
   ^-  state
@@ -108,17 +110,17 @@
   ^-  [reason=@t next=state]
   =/  session=@t  (jget:web j 'session')
   =/  kind=@t  (jget:web j 'kind')
-  ?.  &(=(1 (number:sim j 'version')) (session-ok:sim session))  ['invalid-envelope' s]
+  ?.  &(=(2 (number:sim j 'version')) (session-ok:sim session))  ['invalid-envelope' s]
   ?:  =('join' kind)
     =/  prior=(unit actor:sim)  (~(get by players.world.s) who)
     ?^  prior
       ?:  &(active.u.prior !=(session session.u.prior))  ['session-active' s]
       ?:  &(active.u.prior =(session session.u.prior))  ['accepted' s]
       ?:  ?&(?=(^ lease.s) =(who holder.u.lease.s) (lth now expires.u.lease.s))  ['lease-active' s]
-      =.  s  s(world world.s(players (~(put by players.world.s) who (fresh:sim session))))
+      =.  s  s(world world.s(players (~(put by players.world.s) who (spawn:sim players.world.s who session))))
       ['accepted' (broadcast (replicate s))]
     ?:  (gte ~(wyt by players.world.s) 8)  ['world-full' s]
-    =.  s  s(world world.s(players (~(put by players.world.s) who (fresh:sim session))))
+    =.  s  s(world world.s(players (~(put by players.world.s) who (spawn:sim players.world.s who session))))
     ['accepted' (broadcast (replicate s))]
   ?.  (admitted s who session)  ['not-admitted' s]
   ?:  =('sync' kind)  ['accepted' s]
@@ -239,6 +241,7 @@
 ++  submit
   |=  [s=state host=@p j=json]
   ^-  [reason=@t next=state]
+  ?.  =(2 (number:sim j 'version'))  ['client-update-required' s]
   =/  session=@t  (jget:web j 'session')
   =/  number=@ud  (number:sim j 'request')
   ?.  &((session-ok:sim session) (gth number 0) (lth number 2.147.483.648))  ['invalid-envelope' s]
@@ -261,7 +264,7 @@
   |=  [s=state our=@p]
   ^-  json
   %-  pairs:enjs:format
-  :~  ['protocol' n+'1']
+  :~  ['protocol' n+'2']
       ['our' s+(scot %p our)]
       ['host' s+(scot %p host.home.s)]
       ['session' s+session.home.s]
@@ -278,7 +281,7 @@
   |=  ~
   ^-  @ud
   =/  j=json
-    (need (de:json:html '{"host":"~bud","session":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","request":1,"kind":"join","version":1}'))
+    (need (de:json:html '{"host":"~bud","session":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","request":1,"kind":"join","version":2}'))
   =/  answer=[reason=@t next=state]  (submit initial ~bud j)
   ?>  =('accepted' reason.answer)
   ?>  ?=(^ pending.home.next.answer)
@@ -324,7 +327,7 @@
   ?>  =('already-completed' reason:(submit applied ~bud j))
   ?>  =('id-conflict' reason:(submit applied ~bud (edit j 'kind' s+'claim')))
   =/  batch=json
-    (pairs:enjs:format ~[['version' n+'1'] ['map' n+'1'] ['epoch' n+'1'] ['baseTick' n+'0'] ['endTick' n+'20'] ['inputs' a+~] ['claim' (claim-json:sim world.next.claimed)]])
+    (pairs:enjs:format ~[['version' n+'2'] ['map' n+'2'] ['epoch' n+'1'] ['baseTick' n+'0'] ['endTick' n+'20'] ['inputs' a+~] ['claim' (claim-json:sim world.next.claimed)]])
   =/  checkpoint=json  (edit (edit (edit j 'kind' s+'checkpoint') 'epoch' n+'1') 'batch' batch)
   ?>  =('tick-budget' reason:(operate next.claimed ~bud ~bud ~2026.11.14 checkpoint))
   =/  paced=[reason=@t next=state]  (operate next.claimed ~bud ~bud (add ~2026.11.14 ~s1) checkpoint)

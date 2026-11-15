@@ -8,7 +8,7 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const check=(name,ok)=>{if(!ok)throw Error(name);report.checks.push({name,passed:true});};
 async function until(fn){const end=performance.now()+20000;while(!fn()){if(performance.now()>end)throw Error('Connection deadline');await wait(50);}}
 const sessions={'~zod':'a'.repeat(32),'~nec':'b'.repeat(32)},gateways={},links={},received=[];
-const room={world:{epoch:1,players:Object.fromEntries(Object.entries(sessions).map(([ship,session])=>[ship,{session,active:true}]))},lease:{holder:'~nec',expires:Date.now()+180000}};
+const room={world:{version:2,map:2,epoch:1,players:Object.fromEntries(Object.entries(sessions).map(([ship,session])=>[ship,{session,active:true}]))},lease:{holder:'~nec',expires:Date.now()+180000}};
 let dropOffers=false;
 for(const our of Object.keys(sessions)){
  const listeners=new Set(),g=gateways[our]={state:{our,host:'~nec',session:sessions[our],room,signals:[]},

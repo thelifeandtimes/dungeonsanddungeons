@@ -1,3 +1,4 @@
+import {doorAt} from './rules.mjs';
 import {NetworkClient} from './client.mjs';
 import {NetworkArt} from './assets.mjs';
 import {connectionSettings,worldFromSearch,playtestReport} from './playtest.mjs';
@@ -41,25 +42,25 @@ export async function startShared(root,environment){
  const action=fn=>async()=>{try{return await fn();}catch(error){notice(error.message);return null;}};
  async function send(op,dir=''){
   const result=await client.send(op,dir);
-  if(!result.accepted){if(result.reason!=='input-pending')notice(({collision:'There is no path through that spot.',reconnecting:'The host paused. Resuming from the saved world…','simulator-disconnected':'Reconnecting to the host… Use Session → Reconnect if this continues.'})[result.reason]||result.reason);}
+  if(!result.accepted){if(result.reason!=='input-pending')notice(({collision:'There is no path through that spot.',occupied:'Another traveler is standing there.',reconnecting:'The host paused. Resuming from the saved world…','simulator-disconnected':'Reconnecting to the host… Use Session → Reconnect if this continues.'})[result.reason]||result.reason);}
   else notice(op==='return'?'Returning home; waiting for the saved receipt…':'');
   return result;
  }
  async function walkTo(target,op=null){
-  cancel();const token=walking,a=self(),path=route(a,target),epoch=client.state?.epoch,zone=a?.zone;
+  cancel();const token=walking,a=self(),others=Object.entries(client.state?.players||{}).filter(([who])=>who!==client.home.our).map(([,p])=>p),path=route(a,target,others),epoch=client.state?.epoch,zone=a?.zone;
   if(!path){notice('There is no path to that spot.');return false;}
   destination=worldPoint(zone,target.x,target.y);
   for(const dir of path){
    if(stopped||token!==walking||client.state?.epoch!==epoch||self()?.zone!==zone){destination=null;return false;}
-   const result=await send('move',dir);if(!result.accepted){destination=null;return false;}await sleep(130);
+   const result=await send('move',dir);if(!result.accepted){destination=null;return false;}await sleep(30);
   }
   destination=null;
   if(op&&token===walking&&self()?.zone===zone)return (await send(op)).accepted;
   return true;
  }
  function selectedDoor(){const a=self();return a&&doors(a.zone).find(d=>d.id===selected?.id);}
- function nearbyDoor(){const a=self();return a&&doors(a.zone).find(d=>d.x===a.x&&d.y===a.y);}
- async function interact(){const d=selectedDoor()||nearbyDoor();if(d)return walkTo({x:d.x,y:d.y},d.op);notice('Walk to the keep or dungeon entrance, then use the action button.');}
+ function nearbyDoor(){return doorAt(self());}
+ async function interact(){const d=selectedDoor()||nearbyDoor();if(d)return nearbyDoor()?.id===d.id?send(d.op):walkTo({x:d.x,y:d.y},d.op);notice('Walk to the keep or dungeon entrance, then use the action button.');}
  function onPointer(event){
   if(event.type!=='tap'||!self()?.active)return;
   if(event.pick?.kind==='object'){
@@ -77,7 +78,7 @@ export async function startShared(root,environment){
   const committed=client.simulator?.committed.tick??client.committedTick??h?.room?.world?.tick??0,tick=client.state?.tick??0;
   const saved=active&&h?.replica?.value?.seq>=a.seq,connected=!!client.simulator||client.links.connected().includes(h?.room?.lease?.holder);
   const expired=active&&(!h?.room?.lease||h.room.lease.expires<=Date.now());
-  const paused=client.reconnecting||(!client.simulator&&client.awaitingSnapshot)?'Reconnecting to the saved world…':expired?'Host paused · move or reconnect to resume':client.simulator?.paused||(!connected&&active?'Connecting to host':'');
+  const paused=client.updateRequired?'Client updated · reload this tab':client.reconnecting||(!client.simulator&&client.awaitingSnapshot)?'Reconnecting to the saved world…':expired?'Refreshing the host connection…':client.simulator?.paused||(!connected&&active?'Connecting to host':'');
   el('connection').dataset.state=paused?'paused':saved?'saved':'live';
   el('connection').textContent=!h?'Connecting to your ship…':!active?'Choose a shared world':paused?paused==='handoff'?'Paused · ready for handoff':paused:`${client.simulator?'Hosting':'Connected'} · ${saved?'Saved to your ship':tick<=committed?'Saved to world · syncing home':'Saving movement…'}`;
   const map=view.maps[a?.zone||'outdoor'],mini=el('minimap'),ctx=mini.getContext('2d'),scale=128/Math.max(map.shared.width,map.shared.height),ox=(176-map.shared.width*scale)/2,oy=(176-map.shared.height*scale)/2;
@@ -130,7 +131,7 @@ export async function startShared(root,environment){
  const stick=el('stick'),knob=stick.querySelector('.stick-knob');let stickId=null;
  const stickMove=event=>{const r=stick.getBoundingClientRect(),radius=r.width/2,dx=(event.clientX-r.left-radius)/radius,dy=(event.clientY-r.top-radius)/radius,len=Math.hypot(dx,dy),scale=1/Math.max(1,len);knob.style.transform=`translate(${dx*scale*radius*.6}px,${dy*scale*radius*.6}px)`;const x=dx*Math.cos(CAMERA_YAW)+dy*Math.sin(CAMERA_YAW),z=-dx*Math.sin(CAMERA_YAW)+dy*Math.cos(CAMERA_YAW);held=len<.23?null:Math.abs(x)>Math.abs(z)?x>0?'east':'west':z>0?'south':'north';};
  stick.onpointerdown=event=>{event.preventDefault();cancel();stickId=event.pointerId;stick.setPointerCapture(stickId);stick.classList.add('active');stickMove(event);};stick.onpointermove=event=>{if(event.pointerId===stickId)stickMove(event);};for(const name of['pointerup','pointercancel','lostpointercapture'])stick.addEventListener(name,event=>{if(event.pointerId===stickId)stopInput();});
- const inputTimer=setInterval(()=>{if(!held||inputBusy||stopped||!self()?.active)return;inputBusy=true;send('move',held).catch(e=>notice(e.message)).finally(()=>{inputBusy=false;});},160);
+ const inputTimer=setInterval(()=>{if(!held||inputBusy||stopped||!self()?.active)return;inputBusy=true;send('move',held).catch(e=>notice(e.message)).finally(()=>{inputBusy=false;});},80);
  const labelNodes=new Map();
  function labels(){
   if(!renderer)return;const visible=Object.values(view.actors).filter(a=>a.alive&&a.position.map===view.actors.hero.position.map),ids=new Set(visible.map(a=>a.id)),rect=stage.getBoundingClientRect();
@@ -141,8 +142,8 @@ export async function startShared(root,environment){
  await art.init().catch(e=>notice('Character art is unavailable; using placeholders. '+e.message));
  try{await client.start();el('world-host').value=worldFromSearch(location.search)||(client.home.session?client.home.host:client.home.our);update();window.dungeonsNetwork.ready=window.dungeonsShared.ready=true;}
  catch(error){notice('Unable to connect to your home ship. Open this page from the authenticated ship app. '+error.message);el('lobby').hidden=false;}
- const visibility=()=>{if(document.hidden)stopInput();else if(!stopped)action(()=>client.reconnect())();};document.addEventListener('visibilitychange',visibility);
- const dispose=()=>{if(stopped)return;stopped=true;cancel();clearInterval(inputTimer);client.close();art.close();renderer.dispose();window.removeEventListener('keydown',keydown);window.removeEventListener('keyup',keyup);window.removeEventListener('blur',stopInput);document.removeEventListener('visibilitychange',visibility);};
+ const visibility=()=>{if(document.hidden)stopInput();else if(!stopped)action(()=>client.reconnect())();};document.addEventListener('visibilitychange',visibility);window.addEventListener('online',visibility);
+ const dispose=()=>{if(stopped)return;stopped=true;cancel();clearInterval(inputTimer);client.close();art.close();renderer.dispose();window.removeEventListener('keydown',keydown);window.removeEventListener('keyup',keyup);window.removeEventListener('blur',stopInput);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('online',visibility);};
  window.addEventListener('pagehide',dispose,{once:true});window.addEventListener('pageshow',event=>{if(event.persisted&&stopped)location.reload();});window.dungeonsShared.dispose=dispose;
  return client;
 }

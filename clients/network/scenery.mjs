@@ -1,6 +1,8 @@
-// Finite, public scenery for protocol map 1. Every solid prop sits in blocked
+// Finite, public scenery at the original physical scale. Every solid prop sits in blocked
 // cells or outside the playable boundary. These descriptors carry no gameplay.
-export function scenery(zone,tiles,cell,width,height){
+import {LEGACY_ZONES,legacyTiles} from './layout.mjs';
+export function scenery(zone){
+ const {width,height}=LEGACY_ZONES[zone],cell=3,tiles=legacyTiles(zone);
  const outdoor=zone==='outdoor',props=[];
  const add=(key,x,z,options={})=>props.push({key,x,z,...options});
  for(const t of tiles){

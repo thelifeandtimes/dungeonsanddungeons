@@ -1,10 +1,10 @@
 import {HomeGateway} from './home.mjs';
 import {PeerLinks} from './rtc.mjs';
 import {Simulator} from './simulator.mjs';
-import {LIMITS,claim,clone} from './rules.mjs';
+import {LIMITS,claim,clone,occupied} from './rules.mjs';
 export class NetworkClient {
  constructor({gateway=new HomeGateway(),rtc={},checkpointTicks=20}={}){
-  this.gateway=gateway;this.checkpointTicks=checkpointTicks;this.listeners=new Set();this.state=null;this.simulator=null;this.pending=null;this.event=0;this.confirmations=new Map();this.metrics={live:[],fanout:[],commits:[],failures:[],corrections:0,rollbacks:[],queueHigh:0};this.lastCheckpoint=0;this.stopped=false;this.transferring=false;this.booting=false;this.claiming=false;this.ownedEpoch=null;this.recoveryTried=false;this.handoffReadyEpoch=null;
+  this.gateway=gateway;this.checkpointTicks=checkpointTicks;this.listeners=new Set();this.state=null;this.simulator=null;this.pending=null;this.event=0;this.confirmations=new Map();this.metrics={live:[],fanout:[],commits:[],failures:[],corrections:0,rollbacks:[],queueHigh:0};this.lastCheckpoint=0;this.stopped=false;this.transferring=false;this.booting=false;this.claiming=false;this.ownedEpoch=null;this.recoveryTried=false;this.handoffReadyEpoch=null;this.nextLeaseSync=0;this.leaseSync=null;
   this.links=new PeerLinks(gateway,{configuration:rtc,onMessage:(who,message)=>this.receive(who,message),onChange:peer=>this.peerChanged(peer),onError:error=>this.fail(error)});
   this.unsubscribe=gateway.subscribe(home=>this.observe(home));
  }
@@ -14,6 +14,8 @@ export class NetworkClient {
  async start(){await this.gateway.start();if(this.home?.replica?.value?.active)await this.sync();this.timer=setInterval(()=>this.tick(),LIMITS.tickMs);this.notify();return this;}
  observe(home){
   this.home=home;const room=home.room;if(!room?.world)return;
+  if(room.world.version!==LIMITS.version||room.world.map!==LIMITS.map){this.updateRequired=true;this.simulator=null;this.links.closePeers();this.lastError='World/client versions differ. Reload after the update.';this.notify();return;}
+  this.updateRequired=false;
   const context=home.host+'/'+home.session;if(this.context!==context){this.context=context;this.state=null;this.simulator=null;this.ownedEpoch=null;this.recoveryTried=false;this.handoffReadyEpoch=null;}
   const world=room.world,own=world.players[home.our];
   if(!own||own.session!==home.session)return;
@@ -34,7 +36,16 @@ export class NetworkClient {
    if(!this.simulator){this.ownedEpoch=world.epoch;this.simulator=new Simulator(world);this.state=this.simulator.live;}
 
    // A new member is public durable admission, not a client-supplied actor.
-   for(const[ship,a]of Object.entries(world.players))if(!this.simulator.live.players[ship]||this.simulator.live.players[ship].session!==a.session){this.simulator.live.players[ship]=clone(a);this.simulator.committed.players[ship]=clone(a);}
+   for(const[ship,a]of Object.entries(world.players))if(!this.simulator.live.players[ship]||this.simulator.live.players[ship].session!==a.session){
+    // Admission uses committed positions. If an unsaved move reached that
+    // spawn meanwhile, fence and reconcile before showing the new participant.
+    if(occupied(this.simulator.live.players,a,ship)){
+     this.simulator.paused='admission-reconcile';
+     if(!this.claiming)this.recoverExisting(world.epoch).catch(e=>this.fail(e));
+     return;
+    }
+    this.simulator.live.players[ship]=clone(a);this.simulator.committed.players[ship]=clone(a);
+   }
   }else{
    this.simulator=null;
    if(!this.state||this.state.tick<=world.tick)this.state=clone(world);
@@ -82,7 +93,7 @@ export class NetworkClient {
   if(!peer.ready&&this.pending&&!this.simulator){this.pending.resolve({accepted:false,reason:'connection-lost',reconcile:true});this.pending=null;}
   this.notify();
  }
- snapshot(receipts,event=++this.event){return{type:'state',epoch:this.state.epoch,tick:this.state.tick,version:1,map:1,committedTick:this.simulator?.committed.tick??this.home.room.world.tick,players:claim(this.state),receipts,event};}
+ snapshot(receipts,event=++this.event){return{type:'state',epoch:this.state.epoch,tick:this.state.tick,version:LIMITS.version,map:LIMITS.map,committedTick:this.simulator?.committed.tick??this.home.room.world.tick,players:claim(this.state),receipts,event};}
  receive(who,message){
   if(message.epoch!==this.state?.epoch)return;
   if(this.simulator){
@@ -98,10 +109,11 @@ export class NetworkClient {
   }
   if(who!==this.home.room.lease?.holder)return;
   if(message.type==='state'){
+   if(message.version!==LIMITS.version||message.map!==LIMITS.map)return;
    if(!Number.isInteger(message.tick)||message.tick<this.state.tick)return;
    this.awaitingSnapshot=false;
    // This is live simulator state, visibly distinct from the Hoon checkpoint.
-   this.state={version:1,map:1,epoch:message.epoch,tick:message.tick,players:message.players};this.committedTick=message.committedTick;
+   this.state={version:LIMITS.version,map:LIMITS.map,epoch:message.epoch,tick:message.tick,players:message.players};this.committedTick=message.committedTick;
    for(const result of message.receipts||[])this.receipt(result);
    this.links.send(who,{type:'applied',event:message.event,tick:message.tick});this.notify();
   }else if(message.type==='receipt')this.receipt(message.result);
@@ -117,6 +129,7 @@ export class NetworkClient {
   if(this.metrics.live.length>10000)this.metrics.live.shift();pending.resolve(result);this.notify();
  }
  send(op,dir=''){
+  if(this.updateRequired)return Promise.resolve({accepted:false,reason:'client-update-required'});
   const a=this.state?.players[this.home?.our];if(!a?.active)return Promise.resolve({accepted:false,reason:'not-admitted'});
   if(!this.home.room?.lease||this.home.room.lease.expires<=Date.now()){
    this.resumeExpiredLease();
@@ -136,11 +149,26 @@ export class NetworkClient {
   if(this.pending){this.pending.resolve({accepted:false,reason:'reconnecting',reconcile:true});this.pending=null;}
   if(!this.reconnecting)this.reconnect().catch(error=>this.fail(error));
  }
+ maintainConnection(now=performance.now()){
+  if(this.stopped||this.updateRequired||!this.home?.replica?.value?.active)return;
+  this.links.heartbeat(now);
+  // Home's room is a cached Ames view. Checkpoints renew the world lease but
+  // do not broadcast that lease to idle participants. Refresh it before expiry.
+  if(this.simulator||this.reconnecting||this.leaseSync||now<this.nextLeaseSync)return;
+  if(this.home.room?.lease?.holder===this.home.our)return; // never fight a fenced host browser
+  if((this.home.room?.lease?.expires||0)-Date.now()>10000)return;
+  this.nextLeaseSync=now+5000;
+  this.leaseSync=(async()=>{
+   await this.sync();
+   if(!this.stopped&&this.home.replica?.value?.active&&(this.home.room?.lease?.expires||0)<=Date.now())await this.reconnect();
+  })().catch(error=>this.fail(error)).finally(()=>{this.leaseSync=null;});
+ }
  tick(){
   if(this.stopped)return;
   // An input awaiting a sleeping host must not leave the controls locked
   // forever. Reconcile it before attempting another input or claiming a lease.
   if(this.pending&&this.home.room.lease?.expires<=Date.now())this.resumeExpiredLease();
+  this.maintainConnection();
   for(const[event,confirmation]of this.confirmations)if(performance.now()-confirmation.started>3000){this.metrics.failures.push({reason:'participant-ack-timeout',event,participants:[...confirmation.waiting]});this.confirmations.delete(event);}
   if(!this.simulator){
    if(this.pending&&performance.now()-this.pending.retriedAt>1000){this.pending.retriedAt=performance.now();this.links.send(this.home.room.lease?.holder,{type:'input',...this.pending.input});}

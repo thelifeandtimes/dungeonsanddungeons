@@ -46,20 +46,20 @@ try{
 
  // Fixture preparation also uses the live adapter; no state or positions are patched.
  for(const ship of['bud','zod','nec']){
-  if((await own(ship)).zone!=='outdoor'){await walkFixture(ship,1,1);await pages[ship].evaluate(()=>window.dungeonsShared.send('exit'));}
+  if((await own(ship)).zone!=='outdoor'){await walkFixture(ship,4,4);await pages[ship].evaluate(()=>window.dungeonsShared.send('exit'));}
  }
- await walkFixture('bud',2,5);await walkFixture('nec',8,5);await walkFixture('zod',1,1);
- await close('zod');await clickCell('zod',3,1);await until('zod',()=>{const a=window.dungeonsNetwork.client.state.players['~zod'];return a.x===3&&a.y===1;});
- await until('nec',()=>window.dungeonsNetwork.client.state.players['~zod'].x===3);await until('bud',()=>window.dungeonsNetwork.client.state.players['~zod'].x===3);
+ await walkFixture('bud',7,16);await walkFixture('nec',25,16);await walkFixture('zod',4,4);
+ await close('zod');await clickCell('zod',10,4);await until('zod',()=>{const a=window.dungeonsNetwork.client.state.players['~zod'];return a.x===10&&a.y===4;});
+ await until('nec',()=>window.dungeonsNetwork.client.state.players['~zod'].x===10);await until('bud',()=>window.dungeonsNetwork.client.state.players['~zod'].x===10);
  pass('tap-to-walk reaches its target and both peers see the actual live movement');
  await saved('zod');pass('movement reaches the home ship as a saved replica');
 
- await walkFixture('zod',1,1);await pages.zod.locator('.world-canvas').focus();await pages.zod.keyboard.down('a');await pages.zod.waitForTimeout(200);await pages.zod.keyboard.up('a');
+ await walkFixture('zod',2,4);await pages.zod.locator('.world-canvas').focus();await pages.zod.keyboard.down('a');await pages.zod.waitForTimeout(200);await pages.zod.keyboard.up('a');
  await until('zod',()=>/no path/i.test(document.querySelector('#notice').textContent));
- assert.equal((await own('zod')).x,1);assert.match(await pages.zod.locator('#notice').innerText(),/no path/i);pass('keyboard collision is visibly rejected without moving the actor');
+ assert.equal((await own('zod')).x,2);assert.match(await pages.zod.locator('#notice').innerText(),/no path/i);pass('keyboard collision is visibly rejected without moving the actor');
 
- for(const[x,zone]of[[5,'keep'],[8,'dungeon']]){
-  await close('zod');await clickCell('zod',x,3);await until('zod',()=>!document.querySelector('#context-action').disabled);
+ for(const[x,zone]of[[16,'keep'],[25,'dungeon']]){
+  await close('zod');await clickCell('zod',x,10);await until('zod',()=>!document.querySelector('#context-action').disabled);
   await pages.zod.locator('#context-action').click();await until('zod',zone=>window.dungeonsNetwork.client.state.players['~zod'].zone===zone,zone);
   assert.equal(await pages.zod.locator('#map-name').innerText(),zone==='keep'?'The keep':'The old dungeon');
   await until('nec',zone=>window.dungeonsNetwork.client.state.players['~zod'].zone===zone,zone);
@@ -67,7 +67,7 @@ try{
  }
  pass('keep and dungeon entry/exit work through the world and contextual action button');
 
- await walkFixture('zod',2,1);const before=await own('zod');await pages.zod.reload();await until('zod',()=>window.dungeonsShared?.ready&&window.dungeonsNetwork.client.links.connected().includes('~bud'));
+ await walkFixture('zod',7,4);const before=await own('zod');await pages.zod.reload();await until('zod',()=>window.dungeonsShared?.ready&&window.dungeonsNetwork.client.links.connected().includes('~bud'));
  const after=await own('zod');assert.deepEqual([after.zone,after.x,after.y,after.seq],[before.zone,before.x,before.y,before.seq]);pass('participant reload resumes its saved position and real peer connection');
 
  const stick=await pages.zod.locator('#stick').boundingBox(),cdp=await contexts.zod.newCDPSession(pages.zod),center={x:stick.x+stick.width/2,y:stick.y+stick.height/2};
@@ -82,7 +82,7 @@ try{
  const epoch=await pages.bud.evaluate(()=>window.dungeonsNetwork.client.state.epoch);
  await handoffPanel('nec');await pages.nec.locator('#ready').click();await until('nec',()=>document.querySelector('#handoff-status').textContent.startsWith('Ready.'));
  await pages.bud.locator('#successor').selectOption('~nec');await pages.bud.locator('#handoff').click();await until('nec',()=>!!window.dungeonsNetwork.client.simulator);await until('zod',()=>window.dungeonsNetwork.client.links.connected().includes('~nec'));
- assert.equal(await pages.nec.evaluate(()=>window.dungeonsNetwork.client.state.epoch),epoch+1);await close('zod');await walkFixture('zod',2,1);pass('UI handoff saves, fences the old host, and resumes movement under the world owner');
+ assert.equal(await pages.nec.evaluate(()=>window.dungeonsNetwork.client.state.epoch),epoch+1);await close('zod');await walkFixture('zod',7,4);pass('UI handoff saves, fences the old host, and resumes movement under the world owner');
  for(const ship of['bud','zod','nec']){await panel(ship);await pages[ship].locator('#return').click();await until(ship,()=>window.dungeonsNetwork.client.home.replica.value?.active===false);}
  pass('all three players return through the UI and receive durable home receipts');
  assert.deepEqual(errors,[]);pass('no browser runtime errors');report.passed=true;

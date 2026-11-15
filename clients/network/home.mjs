@@ -1,6 +1,6 @@
 // Authenticated browser-to-home HTTP. Every peer control operation is relayed
 // by the home nexus over Ames; there is no browser HTTP connection to a peer.
-import {validSession} from './rules.mjs';
+import {validSession,LIMITS} from './rules.mjs';
 export const sessionId=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(n=>n.toString(16).padStart(2,'0')).join('');
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 export class HomeGateway {
@@ -9,7 +9,7 @@ export class HomeGateway {
  }
  async http(path,body){
   const response=await this.fetcher(this.base+path,{method:body?'POST':'GET',credentials:'same-origin',cache:'no-store',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(15000)});
-  if(!response.ok)throw Object.assign(Error('Home HTTP '+response.status),{declined:response.status>=400&&response.status<500&&![408,429].includes(response.status)});return response.json();
+  if(!response.ok)throw Object.assign(Error(response.status===426?'Client updated. Reload this tab.':'Home HTTP '+response.status),{declined:response.status>=400&&response.status<500&&![408,429].includes(response.status)});return response.json();
  }
  subscribe(fn){this.listeners.add(fn);return()=>this.listeners.delete(fn);}
  async refresh(){
@@ -32,7 +32,7 @@ export class HomeGateway {
   const session=data.session||this.state.session||(kind==='join'?sessionId():'');
   if(!validSession(session))throw Error('Join a world first');
   const same=host===this.state.host&&session===this.state.session;
-  const envelope={...data,kind,version:1,host,session,request:same?this.state.request+1:1};
+  const envelope={...data,kind,version:LIMITS.version,host,session,request:same?this.state.request+1:1};
   this.metrics.requests++;
   // A failed HTTP response is ambiguous. Reconcile home state before retrying
   // the exact envelope, never allocate another request number on uncertainty.

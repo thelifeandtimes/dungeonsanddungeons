@@ -14,12 +14,12 @@ import {makeView,project} from '/clients/network/presentation.mjs';
 import {actor,move} from '/clients/network/rules.mjs';
 const environment=await (await fetch('/clients/game/assets/art.json')).json(),art=new NetworkArt({base:'/fixture'});
 await art.init();await art.focus('~nec');
-const client={home:{our:'~zod'},state:{epoch:1,tick:1,players:{'~zod':{...actor('a'.repeat(32)),x:5,y:6},'~nec':{...actor('b'.repeat(32)),x:3,y:5},'~bud':{...actor('c'.repeat(32)),x:8,y:5}}}},view=makeView(),errors=[];
+const client={home:{our:'~zod'},state:{version:2,map:2,epoch:1,tick:1,players:{'~zod':{...actor('a'.repeat(32)),x:16,y:19},'~nec':{...actor('b'.repeat(32)),x:10,y:16},'~bud':{...actor('c'.repeat(32)),x:25,y:16}}}},view=makeView(),errors=[];
 const update=()=>project(view,client,1);update();
 const sprites={sheet:async(_,clip)=>art.sheet(clip),equipment:()=>({}),draw:art.drawSprite,stats:()=>({verifiedAtlases:art.cache.size})};
 const renderer=await createRenderer(document.querySelector('#stage'),environment,sprites,{getState:()=>view,onError:e=>errors.push(e),onStats:s=>window.fixture.stats=s});
 window.fixture={renderer,view,client,errors,art,update,ready:true};
-document.querySelector('#zone').onchange=e=>{for(const p of Object.values(client.state.players))Object.assign(p,{zone:e.target.value,x:1,y:1,seq:p.seq+1});update();};
+document.querySelector('#zone').onchange=e=>{for(const p of Object.values(client.state.players))Object.assign(p,{zone:e.target.value,x:4,y:4,seq:p.seq+1});update();};
 document.querySelector('#overview').onclick=()=>view.settings.overview=!view.settings.overview;
 document.querySelector('#move').onclick=()=>{const p=client.state.players['~zod'],result=move(p,{op:'move',dir:'east'});client.state.players['~zod']={...result.actor,seq:p.seq+1};update();};
 </script></html>

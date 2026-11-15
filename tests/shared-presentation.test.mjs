@@ -30,8 +30,15 @@ test('rendered doors perform the protocol room transitions at their exact coordi
 test('public render projection cannot mutate live state or expose local private state',()=>{
  const client={home:{our:'~bud'},state:{epoch:7,tick:11,players:{'~bud':actor('b'.repeat(32)),'~nec':{...actor('c'.repeat(32)),x:3}}}};
  const before=structuredClone(client),view=project(makeView(),client,2);
- assert.equal(view.actors.hero.name,'~bud');assert.deepEqual(view.actors['~nec'].position,{map:'outdoor',...worldPoint('outdoor',3,1)});
+ assert.equal(view.actors.hero.name,'~bud');assert.deepEqual(view.actors['~nec'].position,{map:'outdoor',...worldPoint('outdoor',3,4)});
  view.actors.hero.position.x=999;view.actors.hero.hp=1;
  assert.deepEqual(client,before);assert.deepEqual(view.items,{});assert.deepEqual(view.caches,{});
  client.state.players['~bud'].active=false;project(view,client,3);assert.equal(view.actors.hero.alive,false);
+});
+
+test('tap routes detour around active travelers and refuse an occupied target',()=>{
+ const a=actor('a'.repeat(32)),other={...actor('b'.repeat(32)),x:5};
+ const path=route(a,{x:6,y:4},[other]);assert.ok(path.length>2);let p=a;
+ for(const dir of path){p=move(p,{op:'move',dir}).actor;assert.ok(p.x!==other.x||p.y!==other.y);}
+ assert.deepEqual([p.x,p.y],[6,4]);assert.equal(route(a,{x:5,y:4},[other]),null);
 });

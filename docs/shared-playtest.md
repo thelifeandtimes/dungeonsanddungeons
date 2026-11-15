@@ -14,6 +14,19 @@ The disposable environment was rebuilt with fresh installs after the storage
 incident. See [the recovery qualification](../experiments/rebuild-2026-11-15/README.md)
 for current validation and storage safeguards. Use the fresh private login codes.
 
+## Fine grid and persistent connections (0.8.0)
+
+Reload existing phone tabs after this update. Movement uses one-metre cells,
+three times finer on each axis, while scenery keeps its original size. Saved
+positions migrate to the same physical locations. Props and door frames occupy
+multiple cells. Travelers cannot share an active cell; an occupied doorway waits
+until the other traveler moves. Tap-to-walk routes around other travelers.
+
+Open, executing clients refresh their host lease and exchange keepalives while
+idle. Closed or stalled links recover automatically. A suspended phone tab
+reconciles when resumed; ~bud continues hosting on the project machine.
+See [protocol/map 2](../protocol/hybrid-v2.md) for the version and migration rules.
+
 ## Join and explore
 
 For the current phone playtest, **~bud is reserved as a dedicated simulator** on

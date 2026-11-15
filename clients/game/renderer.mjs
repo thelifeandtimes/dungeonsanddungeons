@@ -45,7 +45,7 @@ export async function createRenderer(stage,art,sprites,{getState,onPointer,onSta
   if(o.kind==='keep')model('kay_castle',o.x,o.z,{height:6,width:7,depth:6,y,pick,parent,rotation:o.rotation});
   else if(o.kind==='well')model('kay_well',o.x,o.z,{height:2.7,width:2,depth:2,y,pick,parent,rotation:o.rotation});
   else if(o.kind==='forge')model('kay_blacksmith',o.x,o.z,{height:2.5,width:2,depth:2,y,pick,parent,rotation:o.rotation});
-  else if(o.kind==='gate'||o.kind==='door'){for(const dx of [-1.1,1.1])model('pillar_decorated',o.x+dx,o.z,{height:3,y,parent,pick});const lintel=cube(parent,o.x,y+2.8,o.z,2.9,.4,.6,stoneMat,pick);lintel.userData.lintel=true;if(o.locked)cube(parent,o.x,y,o.z,1.7,2.4,.16,stoneMat,pick);marker(parent,o.x,o.z,1,o.locked?0xd67460:0xdcb56b);}
+  else if(o.kind==='gate'||o.kind==='door'){for(const dx of [-1.1,1.1])model('pillar_decorated',o.x+dx,o.z,{height:3,width:map.shared?.55:undefined,depth:map.shared?.6:undefined,y,parent,pick});const lintel=cube(parent,o.x,y+2.8,o.z,2.9,.4,.6,stoneMat,pick);lintel.userData.lintel=true;if(o.locked)cube(parent,o.x,y,o.z,1.7,2.4,.16,stoneMat,pick);marker(parent,o.x,o.z,1,o.locked?0xd67460:0xdcb56b);}
   else if(o.kind==='torch'){model('torch_mounted',o.x,o.z,{height:1.8,y,parent,pick});light(parent,o.x,o.z,y+1.6);}
   else if(o.kind==='travel'||o.kind==='switch'||o.kind==='trap'){model(o.kind==='trap'?'floor_tile_grate':'pillar_decorated',o.x,o.z,{height:o.kind==='trap'?.15:1.4,y,parent,pick});marker(parent,o.x,o.z,1.2,o.kind==='trap'?0xb582b8:0x8bbbc0);}
   else if(o.kind==='monster'){if(!s.editor)return;const spec=lookup(MONSTERS,o.monster);marker(parent,o.x,o.z,.8,0xd56f67);cube(parent,o.x,y,o.z,.6,1.5,.6,stoneMat,pick);}

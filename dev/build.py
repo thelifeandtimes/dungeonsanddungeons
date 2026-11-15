@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Rebuild generated client copies, asset metadata, and permission constants."""
-import json,pathlib,shutil,runpy
+import json,pathlib,shutil,runpy,subprocess
 from assets import generate,ROOT
+subprocess.run(['node',str(ROOT/'dev/build-map.mjs'),'--check'],check=True)
 manifest=generate()
 for name in ['index.html','app.js','core.mjs']:
     shutil.copyfile(ROOT/'clients/web'/name,ROOT/'code/nex/dungeons'/name)

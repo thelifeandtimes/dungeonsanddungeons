@@ -1,0 +1,35 @@
+{
+  "version": "0.8.0",
+  "checks": [
+    {
+      "ship": "zod",
+      "positionsPreserved": true,
+      "sessionsSequencesHealthPreserved": true,
+      "replicaRevisionPreserved": true,
+      "epochFenced": true,
+      "previousEpoch": 0,
+      "migratedEpoch": 1,
+      "controlDrained": true
+    },
+    {
+      "ship": "nec",
+      "positionsPreserved": true,
+      "sessionsSequencesHealthPreserved": true,
+      "replicaRevisionPreserved": true,
+      "epochFenced": true,
+      "previousEpoch": 17,
+      "migratedEpoch": 19,
+      "controlDrained": true
+    },
+    {
+      "ship": "bud",
+      "positionsPreserved": true,
+      "sessionsSequencesHealthPreserved": true,
+      "replicaRevisionPreserved": true,
+      "epochFenced": true,
+      "previousEpoch": 0,
+      "migratedEpoch": 1,
+      "controlDrained": true
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "ship": "bud",
+  "boundary": "actual Hoon pure replay; no transport performance claim",
+  "checks": [
+    {
+      "name": "wall consumes sequence without movement",
+      "passed": true
+    },
+    {
+      "name": "move east and west",
+      "passed": true
+    },
+    {
+      "name": "keep door changes mode at the physical entrance",
+      "passed": true
+    },
+    {
+      "name": "dungeon return uses the same interior scale",
+      "passed": true
+    },
+    {
+      "name": "unsupported health mutation rejected as an input",
+      "passed": true
+    },
+    {
+      "name": "return deactivates expedition",
+      "passed": true
+    },
+    {
+      "name": "forged health cannot commit",
+      "passed": true
+    },
+    {
+      "name": "old simulator epoch cannot commit",
+      "passed": true
+    },
+    {
+      "name": "unsaved batch duration is bounded",
+      "passed": true
+    },
+    {
+      "name": "duplicate input replay retains one movement",
+      "passed": true
+    },
+    {
+      "name": "changed duplicate input is rejected",
+      "passed": true
+    },
+    {
+      "name": "sequence gap is rejected",
+      "passed": true
+    },
+    {
+      "name": "one input per actor per tick",
+      "passed": true
+    },
+    {
+      "name": "eight actors fill the 256-input checkpoint budget",
+      "passed": true
+    },
+    {
+      "name": "one metre step remains inside the old coarse tile",
+      "passed": true
+    },
+    {
+      "name": "table footprint spans multiple cells",
+      "passed": true
+    },
+    {
+      "name": "door frame pillar blocks walking",
+      "passed": true
+    },
+    {
+      "name": "wide keep doorstep admits from its side",
+      "passed": true
+    },
+    {
+      "name": "wide dungeon doorstep admits from its side",
+      "passed": true
+    },
+    {
+      "name": "wide interior doorstep exits from its side",
+      "passed": true
+    },
+    {
+      "name": "old coarse coordinates are not a door",
+      "passed": true
+    },
+    {
+      "name": "old protocol cannot checkpoint into the fine grid",
+      "passed": true
+    },
+    {
+      "name": "occupied neighbour blocks a step",
+      "passed": true
+    },
+    {
+      "name": "two players contest one cell in deterministic input order",
+      "passed": true
+    },
+    {
+      "name": "vacated cell becomes walkable",
+      "passed": true
+    },
+    {
+      "name": "crowded entrance stays in the source room",
+      "passed": true
+    },
+    {
+      "name": "crowded exit stays indoors",
+      "passed": true
+    },
+    {
+      "name": "all 2232 fine-grid collision cells match Hoon",
+      "passed": true
+    }
+  ],
+  "ruleAssertions": 10,
+  "controlAssertions": 32,
+  "migrationAssertions": 12
+}

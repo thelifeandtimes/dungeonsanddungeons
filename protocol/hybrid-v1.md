@@ -1,5 +1,7 @@
 # Hybrid exploration protocol 1
 
+Historical contract. The deployed shared client now uses [protocol/map 2](hybrid-v2.md).
+
 Implementation contract for the compact exploration encounter. This protocol is
 separate from exploration protocol 1's action/response endpoint and the local
 client's save format. Client-supplied sequence, tick and version counters are nonnegative and below

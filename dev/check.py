@@ -52,7 +52,7 @@ def check(s, code, wait=120):
     if (code/'lib/dungeons-live.hoon').exists():
         assert s.json('/apps/dungeons/hybrid-test') == 10, 'hybrid replay assertions did not finish'
         assert s.json('/apps/dungeons/hybrid-control-test') == 32, 'hybrid control assertions did not finish'
-        assert s.json('/apps/dungeons/hybrid-state-test') == 5, 'hybrid migration assertions did not finish'
+        assert s.json('/apps/dungeons/hybrid-state-test') == 12, 'hybrid migration assertions did not finish'
     check_served_clients(s, code)
     return inst
 

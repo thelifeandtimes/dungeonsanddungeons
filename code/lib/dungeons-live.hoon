@@ -2,6 +2,8 @@
 /<  ctrl  /lib/dungeons-live-control.hoon
 /<  sim  /lib/dungeons-live-rules.hoon
 /<  web  /lib/dungeons-web.hoon
+/<  upgrade  /lib/dungeons-upgrade.hoon
+/<  grid  /lib/dungeons-grid.hoon
 |%
 +$  message
   $%  [%submit host=@p request=json waiter=@ta]
@@ -16,27 +18,39 @@
   ^-  bask:tarball
   ?:  =(old *bask:tarball)  [[/ %noun] initial:ctrl]
   ?>  =([/ %noun] p.old)
-  ?:  ?=([%1 *] q.old)
-    =/  prior=old-state:ctrl  ;;(old-state:ctrl q.old)
-    =/  lease=(unit lease:ctrl)
-      ?~  lease.prior  ~
-      =/  old-lease=old-lease:ctrl  u.lease.prior
-      `[holder.old-lease session.old-lease expires.old-lease (sub expires.old-lease ~s30) 0]
-    [[/ %noun] `state:ctrl`[%2 world.prior lease receipts.prior ready.prior replicas.prior outbox.prior serial.prior seen.prior home.prior]]
-  [[/ %noun] ;;(state:ctrl q.old)]
+  ?:  ?=([%3 *] q.old)  [[/ %noun] ;;(state:ctrl q.old)]
+  =/  prior=previous-state:ctrl
+    ?:  ?=([%2 *] q.old)  ;;(previous-state:ctrl q.old)
+    =/  v1=old-state:ctrl  ;;(old-state:ctrl q.old)
+    [%2 world.v1 ~ receipts.v1 ready.v1 replicas.v1 outbox.v1 serial.v1 seen.v1 home.v1]
+  [[/ %noun] (from-v2:upgrade prior)]
 ++  migration-tests
   |=  ~
   ^-  @ud
   =/  seed=state:ctrl  initial:ctrl
-  =/  old=old-state:ctrl
-    [%1 world.seed `[~bud 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' ~2026.11.14..00.00.30] receipts.seed ready.seed replicas.seed outbox.seed 7 seen.seed home.seed(pending `s+'held')]
+  =/  a=actor:sim  (fresh:sim 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
+  =.  a  a(pos ['outdoor' 10 8], seq 149)
+  =/  w=world:sim  [1 1 17 100 (~(put by *(map @p actor:sim)) ~zod a)]
+  =/  room=json
+    (pairs:enjs:format ~[['world' (edit:upgrade (edit:upgrade (world-json:sim w) 'version' n+'1') 'map' n+'1')] ['lease' ~]])
+  =/  old=previous-state:ctrl
+    [%2 w `[~bud 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb' ~2026.11.14..00.00.30 ~2026.11.14 0] ~ ~ (~(put by *(map @p replica:ctrl)) ~zod [58 (actor-json:sim a)]) ~ 7 ~ home.seed(room room, replica [58 (actor-json:sim a)])]
   =/  next=state:ctrl  ;;(state:ctrl q:(migrate [[/ %noun] old]))
-  ?>  =(2 version.next)
-  ?>  =([world.old outbox.old home.old serial.old] [world.next outbox.next home.next serial.next])
-  ?>  ?=(^ lease.next)
-  ?>  =([~2026.11.14 0] [clock.u.lease.next credit.u.lease.next])
+  =/  player=actor:sim  (need (~(get by players.world.next) ~zod))
+  ?>  =(3 version.next)
+  ?>  =([2 2 18 100] [version.world.next map.world.next epoch.world.next tick.world.next])
+  ?>  =(['outdoor' 31 25] pos.player)
+  ?>  =([149 100 session.a] [seq.player hp.player session.player])
+  ?>  =(58 revision.replica.home.next)
+  ?>  =([31 25] [(number:sim value.replica.home.next 'x') (number:sim value.replica.home.next 'y')])
+  ?>  =(~ lease.next)
+  ?>  =(18 (number:sim (field:sim room.home.next 'world') 'epoch'))
+  ?>  =(7 serial.next)
   ?>  =([[/ %noun] next] (migrate [[/ %noun] next]))
-  5
+  =/  v1=old-state:ctrl  [%1 w ~ ~ ~ replicas.old ~ 7 ~ home.old]
+  ?>  =(next q:(migrate [[/ %noun] v1]))
+  ?>  ?=(~ (mole |.((from-v2:upgrade old(home home.old(pending `s+'in-flight'))))))
+  12
 ++  read
   |=  up=@ud
   =/  m  (fiber:fiber:nexus ,state:ctrl)
@@ -199,6 +213,8 @@
   ?:  =(/state suffix)
     ;<  s=state:ctrl  bind:m  (read 1)
     (send-json:web:web id (home-json:ctrl s our))
+  ?:  =(/map suffix)
+    (send-json:web:web id (pairs:enjs:format ~[['outdoor' (cells:grid 'outdoor' 36 30)] ['keep' (cells:grid 'keep' 24 24)] ['dungeon' (cells:grid 'dungeon' 24 24)]]))
   ?:  =(/host suffix)
     ;<  s=state:ctrl  bind:m  (read 1)
     (send-json:web:web id (room-json:ctrl s))
@@ -208,6 +224,8 @@
   ?:  (gth p.u.body.request.req 262.144)  (reply:web:web id 413 'Control message too large')
   =/  j=(unit json)  (de:json:html q.u.body.request.req)
   ?~  j  (reply:web:web id 400 'Invalid JSON')
+  ?:  &(=(/action suffix) !=(2 (number:sim u.j 'version')))
+    (reply:web:web id 426 'Client updated. Reload this tab.')
   ?:  =(/replay suffix)
     =/  world=(unit world:sim)  (decode-world:sim (field:sim u.j 'world'))
     =/  batch=(unit batch:sim)  (decode-batch:sim (field:sim u.j 'batch'))
