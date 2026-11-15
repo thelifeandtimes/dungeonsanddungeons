@@ -46,5 +46,9 @@
       "tailnetCandidates": 4
     }
   },
-  "phoneVerification": "Awaiting the user\u2019s physical-device confirmation; local participant connection was verified without movement."
+  "phoneVerification": {
+    "source": "User confirmation",
+    "result": "Movement works normally",
+    "setup": "Separate tabs on one phone for zod and nec, with bud reserved as the dedicated simulator"
+  }
 }

@@ -72,3 +72,8 @@ without moving the existing phone players.
 Actual phone routing is separate from the isolated browser qualification. Tests
 against the user's live world were restricted to connection inspection, without
 movement or resetting the active players.
+
+The user subsequently confirmed **“Movement works normally”** on the phone after
+closing its ~bud tab and reloading the two player clients. This confirms the
+reported movement/disconnection issue for that phone setup; it is not a broader
+physical-device or network performance benchmark.
