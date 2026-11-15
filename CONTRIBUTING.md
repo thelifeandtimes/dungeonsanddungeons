@@ -33,7 +33,8 @@ Start with the [tmux fakeship guide](README.md#local-fakeships-in-tmux) and
 [network experiment plan](docs/network-experiments.md). Keep personal runner
 tooling and deployment configuration outside this repository.
 Run `npm test`, `python3 dev/build.py`, `npm run build:game`, and
-`python3 -m py_compile dev/*.py`. The default tests include both clients and
+`python3 -m py_compile dev/*.py`. Also run `python3 -O -m unittest discover -s tests -p 'test_*.py'`
+for installer identity guards. The default tests include both clients and
 the terrain streamer; the local client tests do not establish Urbit transport.
 CI checks client contracts and reproducible generated assets. The pinned fake
 network must additionally pass `dev/check.py` (actual Hoon compile/assertions),

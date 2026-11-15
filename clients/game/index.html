@@ -878,16 +878,43 @@ class NetworkArt {
 
 return {NetworkArt};
 })();
+Modules["clients/network/playtest.mjs"]=(()=>{
+// Public STUN is opt-in. It discovers an address; it carries no game or asset bytes.
+function connectionSettings(search='') {
+ const mode=new URLSearchParams(search).get('ice')==='stun'?'stun':'local';
+ return {mode,rtc:{iceServers:mode==='stun'?[{urls:'stun:stun.cloudflare.com:3478'}]:[]}};
+}
+const number=value=>Number.isFinite(value)?value:null;
+const ship=value=>typeof value==='string'&&/^~[a-z-]{3,56}$/.test(value)?value:null;
+function worldFromSearch(search='') { return ship(new URLSearchParams(search).get('world')); }
+const fields=(rows,keys)=>Array.isArray(rows)?rows.slice(-10000).map(row=>Object.fromEntries(keys.map(key=>[key,number(row[key])]))):[];
+function playtestReport(client,connections,art,mode) {
+ const m=client.metrics||{};
+ return {schema:1,recordedAt:new Date().toISOString(),iceMode:mode==='stun'?'stun':'local',home:ship(client.home?.our),world:ship(client.home?.host),
+  liveTick:number(client.state?.tick),committedTick:number(client.simulator?.committed.tick??client.committedTick??client.home?.room?.world?.tick),homeRevision:number(client.home?.replica?.revision),
+  live:(m.live||[]).slice(-10000).map(r=>({ms:number(r.ms),epoch:number(r.epoch),seq:number(r.seq),accepted:r.accepted===true,transport:r.transport==='webrtc'?'webrtc':'local-simulator',reason:typeof r.reason==='string'&&/^[a-z-]{1,64}$/.test(r.reason)?r.reason:'other'})),
+  fanout:fields(m.fanout,['ms','epoch','seq','participants']),checkpoints:fields(m.commits,['ms','baseTick','tick','inputs']),
+  corrections:number(m.corrections),rollbacks:fields(m.rollbacks,['fromEpoch','toEpoch','fromTick','toTick','inputs']),unsavedHigh:number(m.queueHigh),failureCount:(m.failures||[]).length,
+  connections:(connections||[]).map(r=>({ship:ship(r.ship),state:['new','connecting','connected','disconnected','failed','closed'].includes(r.state)?r.state:'unknown',setupMs:number(r.setupMs),buffered:number(r.buffered),localCandidate:['host','srflx','prflx','relay'].includes(r.localCandidate)?r.localCandidate:null,remoteCandidate:['host','srflx','prflx','relay'].includes(r.remoteCandidate)?r.remoteCandidate:null})),
+  art:{active:number(art.queue?.active),queued:number(art.queue?.tasks?.size),high:number(art.queue?.high),canceled:number(art.queue?.canceled),failureCount:art.errors?.length??0},
+  boundary:'Browser observations; live outcomes are provisional. No SDP, ICE credentials, cookies, IP addresses or session identifiers are exported.'};
+}
+
+return {connectionSettings,worldFromSearch,playtestReport};
+})();
 Modules["clients/network/entry.mjs"]=(()=>{
 const {NetworkClient}=Modules["clients/network/client.mjs"];
 const {NetworkArt}=Modules["clients/network/assets.mjs"];
 const {blocked}=Modules["clients/network/rules.mjs"];
+const {connectionSettings,worldFromSearch,playtestReport}=Modules["clients/network/playtest.mjs"];
 async function startNetwork(root=document.getElementById('game')){
- root.innerHTML=`<div class="network-shell"><header><strong>The Hearth · shared exploration</strong><span id="identity"></span><a href="/apps/dungeons/">Action-response experiment</a></header><form id="join-form"><label>World ship <input id="world-host" value="~nec" pattern="~[a-z-]+" required></label><button>Enter world</button><button type="button" id="claim">Host live simulation</button><button type="button" id="sync">Reconnect</button></form><p id="connection" role="status">Connecting to your home ship…</p><div class="network-stage"><canvas id="network-map" tabindex="0" aria-label="Shared exploration map. Arrow keys or WASD move; E uses a door."></canvas></div><nav><button data-dir="north">↑</button><button data-dir="west">←</button><button data-dir="south">↓</button><button data-dir="east">→</button><button id="enter">Enter</button><button id="exit">Exit</button><button id="return">Return home</button></nav><details><summary>Session and handoff</summary><p>Live movement is provisional until the destination commits it. Home updates arrive separately. The world ship must remain online.</p><button id="prepare">Pause and commit for handoff</button><button id="ready">Ready to take over</button><label>Successor <input id="successor" value="~nec"></label><button id="handoff">Transfer simulator</button><pre id="diagnostics"></pre></details><p id="notice" role="status"></p></div>`;
- const style=document.createElement('style');style.textContent=`.network-shell{font:15px system-ui;background:#172322;color:#ede4cc;min-height:100dvh;padding:16px;box-sizing:border-box}.network-shell header,.network-shell form,.network-shell nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px}.network-shell header strong{flex:1}.network-shell button,.network-shell input{font:inherit;padding:9px;border:1px solid #61746b;border-radius:5px;background:#293a35;color:inherit}.network-shell button{cursor:pointer}.network-shell a{color:#d9c083}.network-stage{height:min(62dvh,650px);min-height:260px;background:#101918;border:1px solid #627365}.network-stage canvas{width:100%;height:100%;display:block;touch-action:none}.network-shell details{max-width:900px}.network-shell pre{white-space:pre-wrap;font-size:12px}.network-shell #notice{min-height:1.3em}`;document.head.append(style);
+ root.innerHTML=`<div class="network-shell"><header><strong>The Hearth · shared exploration</strong><span id="identity"></span><a href="/apps/dungeons/">Action-response experiment</a></header><form id="join-form"><label>World ship <input id="world-host" placeholder="~world-ship" pattern="~[a-z-]+" required></label><button>Enter world</button><button type="button" id="claim">Host live simulation</button><button type="button" id="sync">Reconnect</button></form><p id="connection" role="status">Connecting to your home ship…</p><div class="network-stage"><canvas id="network-map" tabindex="0" aria-label="Shared exploration map. Arrow keys or WASD move; E uses a door."></canvas></div><nav><button data-dir="north">↑</button><button data-dir="west">←</button><button data-dir="south">↓</button><button data-dir="east">→</button><button id="enter">Enter</button><button id="exit">Exit</button><button id="return">Return home</button></nav><details><summary>Session and handoff</summary><p>Live movement is provisional until the destination commits it. Home updates arrive separately. The world ship must remain online.</p><button id="prepare">Pause and commit for handoff</button><button id="ready">Ready to take over</button><label>Successor <input id="successor" placeholder="~successor-ship"></label><button id="handoff">Transfer simulator</button><pre id="diagnostics"></pre></details><details><summary>Playtest connection and report</summary><label>Connection mode <select id="ice-mode"><option value="local">Local candidates</option><option value="stun">Public STUN (Cloudflare)</option></select></label><button id="apply-ice">Apply and reload</button><p>Public STUN discovers Internet addresses. It does not relay game traffic. Restricted networks may still need a TURN relay, which is not configured in this build.</p><button id="download-report">Download playtest report</button><p>The report excludes login credentials, SDP and network addresses.</p></details><p id="notice" role="status"></p></div>`;
+ const style=document.createElement('style');style.textContent=`.network-shell{font:15px system-ui;background:#172322;color:#ede4cc;min-height:100dvh;padding:16px;box-sizing:border-box}.network-shell header,.network-shell form,.network-shell nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px}.network-shell header strong{flex:1}.network-shell button,.network-shell input,.network-shell select{font:inherit;padding:9px;border:1px solid #61746b;border-radius:5px;background:#293a35;color:inherit}.network-shell button{cursor:pointer}.network-shell a{color:#d9c083}.network-stage{height:min(62dvh,650px);min-height:260px;background:#101918;border:1px solid #627365}.network-stage canvas{width:100%;height:100%;display:block;touch-action:none}.network-shell details{max-width:900px}.network-shell pre{white-space:pre-wrap;font-size:12px}.network-shell #notice{min-height:1.3em}`;document.head.append(style);
  const el=id=>root.querySelector('#'+id),notice=message=>{el('notice').textContent=message;};
- const client=new NetworkClient(),art=new NetworkArt();window.dungeonsNetwork={client,art,ready:false};
+ const settings=connectionSettings(location.search),client=new NetworkClient({rtc:settings.rtc}),art=new NetworkArt();window.dungeonsNetwork={client,art,ready:false};
  const action=fn=>async()=>{try{const result=await fn();if(result&&!result.ok&&!result.accepted&&!result.queued)notice(result.reason||'Request complete');}catch(error){notice(error.message);}};
+ el('ice-mode').value=settings.mode;el('apply-ice').onclick=()=>{const url=new URL(location.href);url.searchParams.set('ice',el('ice-mode').value);location.assign(url);};
+ el('download-report').onclick=action(async()=>{const report=playtestReport(client,await client.links.stats(),art,settings.mode),url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)+'\n'],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='dungeons-playtest-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);notice('Playtest report downloaded.');});
  el('join-form').onsubmit=event=>{event.preventDefault();action(()=>client.join(el('world-host').value.trim()))();};
  for(const button of root.querySelectorAll('[data-dir]'))button.onclick=action(()=>client.send('move',button.dataset.dir));
  for(const op of ['enter','exit','return'])el(op).onclick=action(()=>client.send(op));
@@ -914,7 +941,7 @@ async function startNetwork(root=document.getElementById('game')){
    ctx.fillStyle='#fff1c8';ctx.font='11px system-ui';ctx.textAlign='center';ctx.fillText(ship,x,y+12);ctx.textAlign='left';
   }
  }
- frame=requestAnimationFrame(draw);await art.init().catch(e=>notice('Using placeholders: '+e.message));await client.start();window.dungeonsNetwork.ready=true;
+ frame=requestAnimationFrame(draw);await art.init().catch(e=>notice('Using placeholders: '+e.message));await client.start();el('world-host').value=worldFromSearch(location.search)||(client.home.session?client.home.host:client.home.our);window.dungeonsNetwork.ready=true;
  window.addEventListener('pagehide',()=>{client.close();art.close();cancelAnimationFrame(frame);},{once:true});return client;
 }
 

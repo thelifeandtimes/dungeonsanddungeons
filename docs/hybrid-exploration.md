@@ -139,8 +139,10 @@ application separately. A candidate-pair RTT is not an application RTT.
 
 One compact encounter per world, at most eight lifetime participant ships and one
 admitted client session per ship. Players may overlap; only map collision is
-implemented. The first transport configuration uses host ICE candidates, with no
-bundled TURN service. Internet NAT traversal and mobile background behavior need
+implemented. Host ICE candidates remain the default. App 0.6.21 adds explicit
+opt-in public STUN, a destination URL parameter and a sanitized browser report
+download for the [comet playtest](comet-playtest.md). There is no bundled TURN
+service. Internet NAT traversal and mobile background behavior need
 separate qualification. A raider simulator can inspect public encounter state,
 withhold/reorder input or fabricate otherwise legal input for another actor.
 Checkpoint replay does not prove individual player intent: participant-signed

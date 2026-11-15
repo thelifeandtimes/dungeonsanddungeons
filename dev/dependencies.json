@@ -27,7 +27,7 @@
     "python": ">=3.11",
     "browserTest": "Chromium with DevTools protocol (optional)"
   },
-  "qualification": "Local disposable fakes only. See experiments/local-2026-11-14; bundled shell tools have four recorded build failures. This is not a blanket production endorsement.",
+  "qualification": "Peer transport measured on local disposable fakes. App 0.6.21 also passed single-live-comet preflight; public cross-ship transport remains unqualified. See experiments/local-2026-11-14 and experiments/comet-2026-11-15. Four bundled shell tool build failures remain; not a blanket production endorsement.",
   "hybrid": {
     "wireProtocol": 1,
     "savedStateSchema": 2,
@@ -42,6 +42,11 @@
     "qualificationReport": "experiments/hybrid-2026-11-14/README.md",
     "browserQualifiedAppVersion": "0.6.19",
     "reviewAppVersion": "0.6.20",
-    "finalRuntimeQualification": "0.6.20 recovered after owner-authorized lifecycle reconciliation; cross-ship smoke and final queues passed; automated restart defect remains external; see report"
+    "finalRuntimeQualification": "0.6.20 recovered after owner-authorized lifecycle reconciliation; cross-ship smoke and final queues passed; automated restart defect remains external; see report",
+    "cometPlaytest": {
+      "appVersion": "0.6.21",
+      "report": "experiments/comet-2026-11-15/README.md",
+      "scope": "Single live comet, local Chromium HTTPS preflight; cross-device transport awaits playtest"
+    }
   }
 }

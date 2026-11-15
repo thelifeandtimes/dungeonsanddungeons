@@ -20,6 +20,8 @@ handoff/recovery and remote-scry art. The original action-response client remain
 at `/apps/dungeons/`. Both run on the qualified disposable fake network; the
 complete game remains in architecture discussion.
 
+For the next cross-device trial, use the [comet setup and playtest walkthrough](docs/comet-playtest.md).
+
 See [setup and tests](docs/exploration-setup.md),
 [hybrid protocol](protocol/hybrid-v1.md), and the
 [implementation plan](docs/simulator-implementation-plan.md). The
