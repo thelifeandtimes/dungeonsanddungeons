@@ -24,6 +24,10 @@ array for a local adapter: read one JSON Lens request from stdin, POST it to the
 selected ship's loopback Lens listener, and return its response on stdout.
 The adapter must target the selected disposable fake, not a public ship.
 Installation needs it; normal deployment/tests only need authenticated Eyre.
+For the Omabit project, `dev/lens_adapter.py` checks project and storage bindings,
+reads the selected container's `.http.ports`, and verifies `our` before sending
+an administrative request. Lens ports are assigned dynamically; do not derive
+them from member order or assume they remain unchanged across restarts.
 
 ```sh
 export DND_CONFIG=/absolute/private/state/network.json
@@ -45,11 +49,50 @@ python3 dev/bootstrap.py --config "$DND_CONFIG" --ship bud --framework /absolute
 ```
 
 Bootstrap verifies the clean source SHA, creates/mounts `%grubbery`, copies the
-complete desk, commits it and installs from the selected fake itself. The
+complete desk, commits it, **unmounts the Unix source**, and installs from the selected fake itself. The
 explicit flag is the operator's assertion that the pier is disposable: a galaxy
 name alone cannot prove fake status. Initial compilation can outlive the Lens
 HTTP response; readiness is checked separately. No live publisher is installed.
 Use `+vats` to check the actual base Kelvin (the measured pill reports zuse 408).
+
+The mount is closed even after a failed or lost commit response. An unconfirmed
+unmount fails installation and needs review. Keep subsequent game uploads on the
+framework API; leave the framework's Unix mount closed during play. A previous
+test ship accumulated 55,240 repeated `%into` imports of the same framework desk,
+consuming about 402 GB in event records. Source size alone does not bound a pier's
+persistent event history.
+
+### Storage budget
+
+The entire experiment has a **40 GB decimal soft budget**, including both
+worktrees, piers, private evidence, temporary artifacts and shared runtime inputs.
+Configure `dev/storage_guard.py` outside Git with the exact runner/project IDs,
+three fake member storage IDs, selected roots, temporary artifact globs and a
+shared-input allowance. Include the managed boot-pill copies, cached pill and
+reused test-tool installations as measured roots, with a reserve for shared
+image/runtime overhead. It counts allocated blocks without following symlinks or
+double-counting hard links, adds container writable layers and logs, and records
+a single bounded status file. Missing required roots fail the measurement.
+
+The installed private timer checks every 30 seconds. It brakes at **32 GB**,
+leaving room for graceful shutdown, and also detects event-log growth above
+**128 MiB/minute** after installation's initial grace period. Emergency shutdown
+rechecks exact project/runner/member/storage labels and stops only the three
+bound disposable containers, independently of the manager API. It never prunes,
+deletes, restarts ships or stops the namespace anchor. A triggered stop stays
+latched for review and retries incomplete stops. This is an operational safeguard,
+not a filesystem quota.
+
+```sh
+python3 dev/storage_guard.py --config "$DND_STORAGE_CONFIG"           # measure
+python3 dev/storage_guard.py --config "$DND_STORAGE_CONFIG" --enforce # apply guard
+```
+
+Bind the config to every freshly created project's IDs before enabling its timer.
+Install the tested guard script into private operator state and point the timer's
+service there, so switching Git branches cannot remove the running safeguard.
+Keep any retired-project audit compact; do not retain full disposable piers as
+backups. Preserve unrelated ship data. `~sarlev` is excluded from all project work.
 
 ```sh
 npm test

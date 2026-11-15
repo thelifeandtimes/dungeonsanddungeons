@@ -2,11 +2,10 @@
 """Install the locked framework on an explicitly selected disposable test ship."""
 import argparse
 import pathlib
-import shutil
 import subprocess
 import time
 from ship import selected
-from bootstrap_guard import validate_identity
+from bootstrap_guard import validate_identity, commit_framework
 
 PIN = 'ff2b66b58d1ed15f4aecbe7a065559028eb1fb7b'
 p = argparse.ArgumentParser()
@@ -28,17 +27,9 @@ validate_identity(a.ship, status, identity, fake=a.disposable_fake, comet=a.disp
 # The explicit flag is the caller's attestation of a disposable test pier.
 # Runtime identity must match the exact selected configuration key above.
 mount = pathlib.Path(cfg['pier']) / 'grubbery'
-if not mount.exists():
-    print('creating framework desk', flush=True)
-    print(s.lens('+hood/new-desk %grubbery', 'hood'))
-    print(s.lens('+hood/mount %grubbery', 'hood'))
-end = time.monotonic() + 60
-while not (mount / 'sys.kelvin').exists():
-    if time.monotonic() > end: raise TimeoutError('desk mount')
-    time.sleep(1)
-shutil.copytree(source / 'desk', mount, dirs_exist_ok=True)
-print('committing framework', flush=True)
-print(s.lens('[%grubbery %.n]', 'hood', 'kiln-commit'))
+print('committing framework through a temporary Unix mount', flush=True)
+commit_framework(s, source, mount)
+print('framework source unmounted', flush=True)
 print('installing framework', flush=True)
 try:
     print(s.lens(f'[%grubbery ~{a.ship} %grubbery]', 'hood', 'kiln-install'))

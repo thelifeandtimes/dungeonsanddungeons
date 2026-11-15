@@ -10,6 +10,10 @@ saved positions, reconnect and simulator handoff. Combat, inventory, crafting,
 building, puzzles and trading remain in the separate local gameplay prototype.
 This does not turn proposed architecture documents into final decisions.
 
+The disposable environment was rebuilt with fresh installs after the storage
+incident. See [the recovery qualification](../experiments/rebuild-2026-11-15/README.md)
+for current validation and storage safeguards. Use the fresh private login codes.
+
 ## Join and explore
 
 Use the existing private HTTPS origins for **~bud, ~zod and ~nec**. On each one,

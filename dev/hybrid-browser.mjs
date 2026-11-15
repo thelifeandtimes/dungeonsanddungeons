@@ -35,23 +35,27 @@ async function open(ship){
 jar=http.cookiejar.MozillaCookieJar(sys.argv[1]);jar.load(ignore_discard=True,ignore_expires=True)
 print(json.dumps([{'name':c.name,'value':c.value,'url':sys.argv[2],'httpOnly':True} for c in jar]))`,settings.cookies,settings.url],{encoding:'utf8'}));
  await context.addCookies(cookies);const page=await context.newPage();pages[ship]=page;requests[ship]=[];
- page.on('pageerror',e=>errors.push({ship,message:e.message}));page.on('console',m=>{if(m.type()==='error')errors.push({ship,message:m.text()});});page.on('request',req=>{const u=new URL(req.url());if(['http:','https:'].includes(u.protocol))requests[ship].push({path:u.pathname,foreign:u.origin!==new URL(settings.url).origin,rendererModule:u.href.startsWith('https://cdn.jsdelivr.net/npm/three@0.180.0/')});});
+ page.on('pageerror',e=>errors.push({ship,message:e.message}));page.on('console',m=>{if(m.type()==='error')errors.push({ship,message:m.text(),location:m.location()});});page.on('request',req=>{const u=new URL(req.url());if(['http:','https:'].includes(u.protocol))requests[ship].push({path:u.pathname,foreign:u.origin!==new URL(settings.url).origin,rendererModule:u.href.startsWith('https://cdn.jsdelivr.net/npm/three@0.180.0/')});});
  await page.goto(settings.url+'/apps/dungeons/'+(clientMode==='shared'?'play':'network'));try{await page.waitForFunction(()=>window.dungeonsNetwork?.ready,{},{timeout:60000});}catch(error){console.log('Page initialization:',await page.locator('body').innerText());throw error;}await page.evaluate(ticks=>{window.dungeonsNetwork.client.checkpointTicks=ticks;},Number(cadenceArg));return page;
 }
 const call=(ship,method,arg)=>evaluate(ship,async({method,arg})=>window.dungeonsNetwork.client[method](arg),{method,arg});
 const until=(ship,fn,timeout=60000)=>pages[ship].waitForFunction(fn,{},{timeout});
 const view=ship=>evaluate(ship,()=>({home:window.dungeonsNetwork.client.home,state:window.dungeonsNetwork.client.state,hosting:!!window.dungeonsNetwork.client.simulator,connected:window.dungeonsNetwork.client.links.connected(),error:window.dungeonsNetwork.client.lastError,metrics:window.dungeonsNetwork.client.metrics}));
 try{
- await open('bud');await open('zod');
+ // Establish the intended visitor host before opening a participant whose
+ // saved admission may legitimately resume a previous simulator lease.
+ await open('bud');
  check('owner browser absent',!pages.nec);
- for(const ship of ['bud','zod']){
+ async function admit(ship){
   let result;try{result=await call(ship,'join','~nec');}catch(error){if(!error.message.includes('lease-active'))throw error;const remaining=(await view(ship)).home.room.lease.expires-Date.now();await new Promise(r=>setTimeout(r,Math.max(0,Math.min(31000,remaining+300))));result=await call(ship,'join','~nec');}
   check(ship+' admitted to foreign world',result.ok);
  }
+ await admit('bud');
 
  let current=await view('bud');
  if(!current.hosting&&current.home.room.lease?.expires>Date.now())await new Promise(r=>setTimeout(r,Math.min(31000,current.home.room.lease.expires-Date.now()+300)));
  const lease=current.hosting?{ok:true}:await call('bud','claim');check('visitor receives simulator lease',lease.ok);
+ await open('zod');await admit('zod');
  await until('zod',()=>window.dungeonsNetwork.client.links.connected().includes('~bud'));
  await until('bud',()=>window.dungeonsNetwork.client.links.connected().includes('~zod'));
  check('authenticated live data channel established',true);
