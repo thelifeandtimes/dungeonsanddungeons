@@ -11,6 +11,36 @@ schema 2. See [dependency pins](../dev/dependencies.json) and
 do not establish public Ames or cross-device WebRTC performance.
 The initial host preflight is recorded in [the comet setup report](../experiments/comet-2026-11-15/README.md).
 
+## First trial: tailnet devices and mixed runtimes
+
+Put the participating browser devices and ship hosts on the same private tailnet.
+Use each player's home ship's private HTTPS endpoint and start with **Local
+candidates**; omit `ice=stun`. Keep that connection mode fixed for this trial.
+If admission works but the second browser stays “connecting”, download reports
+from both browsers and record the failed connection before trying another mode
+in a separate trial.
+
+Private HTTPS access does not force WebRTC onto a Tailscale interface. The
+downloaded report shows candidate types, not the selected interface or route;
+“host” alone does not prove the live traffic used the tailnet. Ames signaling,
+checkpoints and remote scry still use the live Urbit network. This trial measures
+devices connected to a tailnet, not a replacement of Ames with Tailscale.
+
+Different lifecycle managers can run the same pinned application. Use the
+matching setup path below, then follow the common framework/game installation:
+
+| Setup | Where to run installation steps |
+| --- | --- |
+| Managed runtime | Create/start the comet through its manager. Use its console for Dojo and its selected pier mount for the framework copy. |
+| Direct Urbit process | Use that process's Dojo and the exact pier directory passed to it. |
+| Container or VM | Use the selected guest's Dojo. Copy into the host-mounted pier or the corresponding guest directory; a container-only path may not exist on the host. |
+| Browser on a phone, tablet or another laptop | No local Urbit, Node or Python is needed for the browser. Install on the machine hosting that player's distinct home comet, then browse to its private HTTPS endpoint. |
+
+Framework installation needs filesystem/Dojo access to the selected comet.
+Afterward, the Python deploy/publish helpers can run on any trusted machine that
+can authenticate to its home endpoint. Keep per-ship cookies and configuration
+separate. Share ship names and endpoint URLs for coordination, never login codes.
+
 ## Prepare each participant's comet
 
 Use a **new disposable comet**, a separate pier outside Git, and your runner's
@@ -124,8 +154,9 @@ some NAT/firewall combinations will still fail. Record that failure instead of
 calling it a successful Internet test. The endpoint is documented by
 [Cloudflare](https://developers.cloudflare.com/realtime/sfu/get-started/connection-patterns/).
 
-The optional `world` URL parameter prefills the destination ship, for example
-`/apps/dungeons/network?ice=stun&world=~FULL-HOST-COMET-NAME`.
+The optional `world` URL parameter prefills the destination ship. For this first
+trial, use `/apps/dungeons/network?world=~FULL-HOST-COMET-NAME`.
+Append `&ice=stun` only for a separately labeled public-STUN trial.
 
 ## Walkthrough (two players, about 20 minutes)
 
