@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open HD-2D material studies</title>
+<style>
+  #hd2d-lab {color:var(--foreground,#dedbd3);font:14px/1.5 var(--font-sans,system-ui);width:100%;}
+  #hd2d-lab * {box-sizing:border-box}
+  #hd2d-lab .scene-tabs,#hd2d-lab .settings {display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  #hd2d-lab button,#hd2d-lab select {font:inherit;color:var(--foreground,#dedbd3);background:var(--secondary,#292b30);border:1px solid var(--border,#48484a);border-radius:6px;padding:8px 12px;min-height:42px}
+  #hd2d-lab button[aria-pressed=true] {color:var(--primary-foreground,#15191d);background:var(--primary,#ddd9ce)}
+  #hd2d-lab button:focus-visible,#hd2d-lab select:focus-visible {outline:2px solid var(--ring,#bda773);outline-offset:3px}
+  #hd2d-lab .stage {position:relative;width:100%;aspect-ratio:3/2;overflow:hidden;background:#10161b;border-radius:6px}
+  #hd2d-lab .stage>canvas {position:absolute;display:block;width:100%;height:100%;inset:0;image-rendering:pixelated}
+  #hd2d-lab .vignette {position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 51% 53%,transparent 33%,#080d1480 100%)}
+  #hd2d-lab .scene-name {position:absolute;left:18px;top:16px;color:#eee0bf;font:500 16px/1.4 Georgia,serif;letter-spacing:.03em;text-shadow:0 2px 3px #000}
+  #hd2d-lab .scene-name small {display:block;font:11px/1.6 system-ui;letter-spacing:.14em;color:#c7bca6;text-transform:uppercase}
+  #hd2d-lab .caption {margin:10px 0 16px;min-height:21px;color:var(--muted-foreground,#b8b6ae);font-size:12px}
+  #hd2d-lab .characters {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+  #hd2d-lab .character {display:flex;flex-direction:column;align-items:center;padding:4px 8px 10px;gap:2px;min-width:0}
+  #hd2d-lab .character canvas {image-rendering:pixelated;width:100%;max-width:144px;aspect-ratio:1.2;object-fit:contain;background:#20292f;border-radius:3px}
+  #hd2d-lab .character small {font-size:11px;opacity:.8}
+  #hd2d-lab .settings {align-items:center}
+  #hd2d-lab label {display:flex;align-items:center;gap:8px;font-size:12px}
+  #hd2d-lab details {font-size:12px;color:var(--muted-foreground,#b8b6ae);margin-top:14px}
+  #hd2d-lab details p {margin:8px 0}
+  #hd2d-lab a {color:var(--primary,#ddd9ce)}
+  #hd2d-lab .load-error {padding:18px;color:#f5c8a0;position:absolute;bottom:0}
+  @media(max-width:450px){#hd2d-lab .scene-tabs button {flex:1;padding:8px 5px;font-size:12px}#hd2d-lab .characters{gap:6px}#hd2d-lab .character{font-size:12px;padding:3px 4px 8px}#hd2d-lab .scene-name{left:12px;top:10px;font-size:14px}#hd2d-lab .scene-name small{font-size:10px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head><body>
+<main id="hd2d-lab">
+  <nav class="scene-tabs" aria-label="Scene study">
+    <button type="button" data-scene="foundry" aria-pressed="true">Ember foundry</button>
+    <button type="button" data-scene="hall" aria-pressed="false">Candlelit hall</button>
+    <button type="button" data-scene="cistern" aria-pressed="false">Sunken cloister</button>
+  </nav>
+  <div class="stage" id="stage" role="img" aria-label="An animated pixel character in a textured three-dimensional dungeon interior">
+    <div class="vignette"></div><div class="scene-name" id="scene-name">Ember foundry<small>Brick · iron · lamplight</small></div>
+    <div class="load-error" id="loading">Loading the art study…</div>
+  </div>
+  <div class="characters" aria-label="Select a sample character">
+    <button class="character" data-character="f1_general" type="button" aria-pressed="true"><canvas width="120" height="100" aria-label="Armored Duelyst character"></canvas><span>Armored sentinel</span><small>Duelyst · f1_general</small></button>
+    <button class="character" data-character="f2_general" type="button" aria-pressed="false"><canvas width="120" height="100" aria-label="Blade wielding Duelyst character"></canvas><span>Blade adept</span><small>Duelyst · f2_general</small></button>
+    <button class="character" data-character="f4_general" type="button" aria-pressed="false"><canvas width="120" height="100" aria-label="Spellcaster Duelyst character"></canvas><span>Ash witch</span><small>Duelyst · f4_general</small></button>
+  </div>
+  <div class="settings">
+    <label>Animation <select id="animation"><option value="idle">Idle</option><option value="run">Run in place</option><option value="attack">Attack</option></select></label>
+    <button type="button" id="walk">Cross the room</button>
+    <button type="button" id="pause">Pause</button>
+    <label>Materials <select id="materials"><option value="weathered">Weathered pixel textures</option><option value="original">Original KayKit colors</option></select></label>
+  </div>
+  <p class="caption" id="readout" aria-live="polite">Three CC0 characters · three room compositions · source assets included</p>
+  <details><summary>Sources and scope of this experiment</summary>
+    <p><a href="https://github.com/open-duelyst/duelyst">Duelyst / Counterplay Games</a>: existing animated characters, CC0.
+    <a href="https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0">KayKit / Kay Lousberg</a>: 17 original dungeon meshes, CC0.
+    <a href="https://polyhaven.com/a/brick_wall_001">Brick Wall 001</a> by Dimitrios Savva and Rob Tuytel;
+    <a href="https://polyhaven.com/a/cobblestone_01">Cobblestone 01</a> by Rob Tuytel: CC0, reduced to 128 × 128 and 48 colors for this study.</p>
+    <p>Role labels are study labels. Characters are existing Duelyst artwork, not newly drawn designs. Their supplied animations do not include a full set of exploration facings or separable equipment layers. Room composition, pipes, light effects and water are added for this experiment.</p>
+    <p>Browser rendering with Three.js 0.180.0 (MIT), lit sprite planes, 3D occlusion, shadows and mild bloom. No depth of field, pathfinding, collision or Urbit connection. Movement follows a presentation path. Art is embedded; rendering modules load from a pinned CDN.</p>
+  </details>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+const A=__ASSET_BUNDLE__;
+const root=document.getElementById('hd2d-lab'), $=id=>root.querySelector('#'+id);
+const settings={scene:'foundry',character:'f1_general',clip:'idle',weathered:true,paused:matchMedia('(prefers-reduced-motion: reduce)').matches};
+const descriptions={foundry:['Ember foundry','Brick · iron · lamplight','A workshop with brick arches, a grated floor and warm furnace light.'],hall:['Candlelit hall','Timber · stone · candlelight','A shared interior with loaded shelves, long tables and candlelight.'],cistern:['Sunken cloister','Worn stone · water · moonlight','Broken walls and a narrow stone crossing above a dark pool.']};
+try {
+  const images={}, textures={}, models={};
+  await Promise.all(Object.entries(A.characters).map(async([key,v])=>{const im=new Image();im.src=v.image;await im.decode();images[key]=im;}));
+  const tl=new THREE.TextureLoader();
+  await Promise.all(Object.entries(A.textures).map(async([key,url])=>{const t=await tl.loadAsync(url);t.colorSpace=THREE.SRGBColorSpace;t.magFilter=THREE.NearestFilter;t.minFilter=THREE.NearestMipmapNearestFilter;t.wrapS=t.wrapT=THREE.RepeatWrapping;textures[key]=t;}));
+  const loader=new GLTFLoader();
+  await Promise.all(Object.entries(A.models).map(async([key,gltf])=>{gltf.images=[{uri:A.kitTexture}];const g=await loader.parseAsync(JSON.stringify(gltf),'');models[key]=g.scene;}));
+  const renderer=new THREE.WebGLRenderer({antialias:false,alpha:false});
+  renderer.setPixelRatio(1);renderer.setSize(900,600,false);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+  $('stage').prepend(renderer.domElement);
+  const scene=new THREE.Scene();scene.background=new THREE.Color(0x172027);scene.fog=new THREE.FogExp2(0x172027,.022);
+  const camera=new THREE.OrthographicCamera(-9.6,9.6,6.4,-6.4,.1,100);
+  camera.position.set(12,11,19);camera.lookAt(0,1.05,-.5);
+  const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(900,600),.28,.6,1.15));composer.addPass(new OutputPass());
+  const hemi=new THREE.HemisphereLight(0xb9c7d1,0x3c3026,1.5);scene.add(hemi);
+  const sun=new THREE.DirectionalLight(0xffd2a1,2.4);sun.position.set(4,11,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+  Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:.5,far:35});sun.shadow.normalBias=.035;scene.add(sun);
+  let room=new THREE.Group();scene.add(room);let flames=[],actorTime=0,walkTime=0,moving=false,walkFrom=0,walkTo=2;
+  const materialCache=new Map();
+  function artMaterial(original,kind) {
+    const key=original.uuid+':'+kind+':'+settings.weathered;
+    if(materialCache.has(key))return materialCache.get(key);
+    const m=original.clone();m.roughness=.9;m.metalness=0;
+    if(m.map){m.map=m.map.clone();m.map.magFilter=THREE.NearestFilter;m.map.minFilter=THREE.NearestMipmapNearestFilter;}
+    m.color.set(settings.weathered?0xc0b4a0:0xffffff);
+    if(settings.weathered){
+      const t=textures[kind==='brick'?'brick_wall_001':'cobblestone_01'];
+      m.onBeforeCompile=shader=>{
+        shader.uniforms.detailMap={value:t};shader.uniforms.detailMix={value:kind==='prop'?.22:.78};
+        shader.vertexShader='varying vec3 vArtPos; varying vec3 vArtNormal;\n'+shader.vertexShader;
+        shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvArtPos=(modelMatrix*vec4(position,1.0)).xyz;vArtNormal=normalize(mat3(modelMatrix)*normal);');
+        shader.fragmentShader='uniform sampler2D detailMap; uniform float detailMix; varying vec3 vArtPos; varying vec3 vArtNormal;\n'+shader.fragmentShader;
+        shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+          vec3 w=pow(abs(normalize(vArtNormal)),vec3(6.0));w/=max(w.x+w.y+w.z,0.0001);
+          vec3 det=texture2D(detailMap,vArtPos.zy/3.2).rgb*w.x+texture2D(detailMap,vArtPos.xz/3.2).rgb*w.y+texture2D(detailMap,vArtPos.xy/3.2).rgb*w.z;
+          diffuseColor.rgb*=mix(vec3(1.0),det*2.2,detailMix);`);
+      };
+      m.customProgramCacheKey=()=>kind;
+    }
+    materialCache.set(key,m);return m;
+  }
+  function model(name,x,z,scale=.8,rotation=0,y=0,kind='prop') {
+    const o=models[name].clone(true);o.position.set(x,y,z);o.rotation.y=rotation;
+    Array.isArray(scale)?o.scale.set(...scale):o.scale.setScalar(scale);
+    o.traverse(n=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=true;n.material=artMaterial(n.material,kind);}});room.add(o);return o;
+  }
+  const materials={iron:new THREE.MeshStandardMaterial({color:0x29363b,roughness:.7,metalness:.5}),brass:new THREE.MeshStandardMaterial({color:0x887050,roughness:.6,metalness:.6}),base:new THREE.MeshStandardMaterial({color:0x252a2c,roughness:1}),water:new THREE.MeshStandardMaterial({color:0x163c43,roughness:.28,metalness:.4,transparent:true,opacity:.85})};
+  function mesh(geo,mat,x,y,z){const m=new THREE.Mesh(geo,mat);m.userData.ephemeral=true;m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;room.add(m);return m;}
+  function box(x,y,z,w,h,d,mat){return mesh(new THREE.BoxGeometry(w,h,d),mat,x,y,z);}
+  function pipe(a,b,r=.08){const av=new THREE.Vector3(...a),bv=new THREE.Vector3(...b),v=bv.clone().sub(av),mid=av.clone().add(bv).multiplyScalar(.5);const p=mesh(new THREE.CylinderGeometry(r,r,v.length(),10),materials.brass,...mid.toArray());p.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());}
+  const glowCanvas=document.createElement('canvas');glowCanvas.width=glowCanvas.height=64;
+  const gc=glowCanvas.getContext('2d'),grad=gc.createRadialGradient(32,32,0,32,32,32);grad.addColorStop(0,'#ffffff');grad.addColorStop(.18,'#ffffffc0');grad.addColorStop(1,'#ffffff00');gc.fillStyle=grad;gc.fillRect(0,0,64,64);const glowTexture=new THREE.CanvasTexture(glowCanvas);
+  function lamp(x,y,z,color=0xffa544,power=18){const l=new THREE.PointLight(color,power,8,2);l.position.set(x,y,z);room.add(l);const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTexture,color,transparent:true,opacity:.48,depthWrite:false,blending:THREE.AdditiveBlending}));glow.position.copy(l.position);glow.scale.set(1.1,1.4,1);room.add(glow);const flame=mesh(new THREE.SphereGeometry(.085,6,5),new THREE.MeshBasicMaterial({color:color}),x,y,z);flame.scale.y=2;flame.castShadow=false;flames.push({l,glow,power});}
+  function torch(x,z,y=1.65,rotation=0){model('torch_mounted',x,z,.8,rotation,y);lamp(x+Math.sin(rotation)*.45,y+.55,z+Math.cos(rotation)*.45);}
+  function floors(cistern=false){box(0,-.42,.3,12.9,.7,9.7,materials.base);for(const x of [-4.8,-1.6,1.6,4.8])for(const z of [-2.9,.3,3.5]){if(cistern && x>-4 && x<4 && z!==.3)continue;model('floor_tile_large',x,z,.8,0,0,'stone');}}
+  function backWalls(kind='stone',broken=false){for(const x of [-4.8,-1.6,1.6,4.8]){model(broken && x===1.6?'wall_broken':x===-1.6?'wall_arched':'wall_archedwindow_gated',x,-4.5,.8,0,0,kind);}for(const z of [-2.9,.3])model(broken?'wall_broken':'wall_cracked',-6.4,z,.8,Math.PI/2,0,kind);}
+  function columns(kind='stone'){for(const x of [-6.35,-3.2,3.2,6.35])model('pillar_decorated',x,-4.25,[.52,.86,.52],0,0,kind);}
+  function buildRoom(){
+    room.traverse(n=>{if(n.userData.ephemeral){n.geometry.dispose();if(!Object.values(materials).includes(n.material))n.material.dispose();}if(n.isSprite)n.material.dispose();});
+    scene.remove(room);room=new THREE.Group();scene.add(room);flames=[];
+    const foundry=settings.scene==='foundry',archive=settings.scene==='hall';
+    scene.background.set(foundry?0x1d2427:archive?0x17212e:0x132a2c);scene.fog.color.copy(scene.background);
+    sun.color.set(foundry?0xffd4a6:archive?0x9abce0:0x9bcece);sun.intensity=foundry?2.4:1.9;hemi.intensity=foundry?1.35:1.5;
+    floors(!foundry&&!archive);backWalls(foundry?'brick':'stone',!foundry&&!archive);columns(foundry?'brick':'stone');
+    if(foundry){
+      model('floor_tile_grate',1.6,.3,.8,0,.08,'prop');
+      model('table_long_decorated_A',-3.5,-1,.75,Math.PI/2);model('chair',-2.7,.35,.9,.3);
+      model('barrel_large_decorated',-5.15,2.2,.65);model('barrel_large_decorated',-4.55,3.15,.48);
+      model('chest',4.4,2.6,.8,-.25);model('banner_patternA_red',-4.8,-4.4,.8);
+      model('stairs_wide',3.9,-3.3,[.45,.24,.7],Math.PI,0,'brick');
+      const furnace=mesh(new THREE.CylinderGeometry(.8,.9,2.5,12),materials.iron,3.95,1.3,-2.5);
+      for(const y of [.2,1,2.35])mesh(new THREE.TorusGeometry(.83,.055,5,14),materials.brass,3.95,y,-2.5).rotation.x=Math.PI/2;
+      pipe([3.95,2.5,-2.5],[3.95,4.4,-2.5],.23);pipe([-5.9,2.6,-3.8],[3.95,2.6,-3.8],.11);pipe([3.95,2.6,-3.8],[3.95,2.6,-2.5],.11);
+      const fire=new THREE.MeshBasicMaterial({color:0xff9b36});box(3.95,.75,-1.68,1,.68,.06,fire);for(let i=0;i<6;i++)box(3.55+i*.16,.75,-1.61,.045,.78,.08,materials.iron);lamp(3.95,.85,-1.3,0xff8c2e,30);
+      torch(-3.2,-4);torch(-6,0,1.7,Math.PI/2);
+    }else if(archive){
+      for(const x of [-4.6,1.6,4.8]){model('wall_shelves',x,-3.85,.65,0,.05,'stone');model('shelf_small_candles',x,-3.3,.85,0,1.9);lamp(x,2.48,-3.05,0xffbc79,9);}
+      model('table_long_decorated_A',-.7,-1.45,1.05,Math.PI/2);model('chair',-1.3,.1,1.1,Math.PI);model('chair',.8,.1,1.1,Math.PI);
+      model('table_long_decorated_A',-4.9,1.2,.65,0);model('chest',4.6,2.3,.8,.1);
+      model('stairs_wide',4.35,-3.4,[.42,.22,.62],Math.PI,0,'stone');
+      model('banner_patternA_red',-1.6,-4.4,.8);torch(-6,1.7,1.7,Math.PI/2);
+      lamp(-.4,1.85,-1.4,0xffc98a,15);
+    }else{
+      box(0,-.04,.3,6.35,.08,9.4,materials.water);model('floor_tile_large',-1.6,.3,.8,0,.1,'stone');model('floor_tile_large',1.6,.3,.8,0,.1,'stone');
+      model('stairs_wide',4.65,-2.5,[.36,.26,.68],Math.PI,0,'stone');
+      for(const [x,z] of [[-4,2.8],[4.6,3.2],[-3.6,-1.8]])model('pillar_decorated',x,z,[.42,.6,.42],.2,0,'stone');
+      model('chest',-4.7,-1.7,.75,.1);model('barrel_large_decorated',5.1,1.4,.6);
+      torch(-3.2,-4);lamp(2,.1,-2,0x71c6b8,8);
+      for(let i=0;i<10;i++){const r=mesh(new THREE.RingGeometry(.24+i*.045,.25+i*.045,32),new THREE.MeshBasicMaterial({color:0x79a79b,transparent:true,opacity:.14,side:THREE.DoubleSide,depthWrite:false}),-1.3+(i%3)*1.1,.015,-2.7+(i%2)*.4);r.rotation.x=-Math.PI/2;r.castShadow=false;}
+    }
+    const d=descriptions[settings.scene];$('scene-name').replaceChildren(document.createTextNode(d[0]));const sub=document.createElement('small');sub.textContent=d[1];$('scene-name').append(sub);$('readout').textContent=d[2];
+    root.querySelectorAll('[data-scene]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scene===settings.scene)));
+    moving=false;walkTime=0;actor.scale.x=1;actor.position.set(0,settings.scene==='cistern'?.19:.09,settings.scene==='cistern'?.3:1.5);shadow.position.set(0,settings.scene==='cistern'?.195:.095,actor.position.z);
+  }
+  const spriteCanvas=document.createElement('canvas');const ctx=spriteCanvas.getContext('2d');
+  const spriteTexture=new THREE.CanvasTexture(spriteCanvas);spriteTexture.colorSpace=THREE.SRGBColorSpace;spriteTexture.magFilter=spriteTexture.minFilter=THREE.NearestFilter;spriteTexture.generateMipmaps=false;
+  const actor=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshStandardMaterial({map:spriteTexture,emissiveMap:spriteTexture,emissive:0xffffff,emissiveIntensity:.38,roughness:1,alphaTest:.45,side:THREE.DoubleSide}));actor.rotation.y=Math.atan2(camera.position.x,camera.position.z);scene.add(actor);
+  const shadow=new THREE.Mesh(new THREE.PlaneGeometry(1.65,.85),new THREE.MeshBasicMaterial({map:glowTexture,color:0x090c0e,transparent:true,opacity:.7,depthWrite:false}));shadow.rotation.x=-Math.PI/2;scene.add(shadow);
+  function setCharacter(){const v=A.characters[settings.character],px=.039;spriteCanvas.width=spriteCanvas.height=v.size;actor.geometry.dispose();actor.geometry=new THREE.PlaneGeometry(v.size*px,v.size*px);actor.geometry.translate(0,(v.ground-v.size/2)*px,0);root.querySelectorAll('[data-character]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.character===settings.character)));actorTime=0;}
+  function drawFrame(key,clip,time,target,portrait=false){const v=A.characters[key],c=v.clips[clip],f=c.start+Math.floor(time*c.fps)%c.count,s=v.size;target.clearRect(0,0,target.canvas.width,target.canvas.height);target.imageSmoothingEnabled=false;if(portrait){const k=1.25;target.drawImage(images[key],(f%v.columns)*s,Math.floor(f/v.columns)*s,s,s,60-s*k/2,88-v.ground*k,s*k,s*k);}else target.drawImage(images[key],(f%v.columns)*s,Math.floor(f/v.columns)*s,s,s,0,0,s,s);}
+  function drawCharacters(){drawFrame(settings.character,moving?'run':settings.clip,actorTime,ctx);spriteTexture.needsUpdate=true;root.querySelectorAll('[data-character]').forEach(b=>drawFrame(b.dataset.character,'idle',actorTime,b.querySelector('canvas').getContext('2d'),true));}
+  function refresh(){drawCharacters();composer.render();}
+  root.querySelectorAll('[data-scene]').forEach(b=>b.onclick=()=>{settings.scene=b.dataset.scene;buildRoom();refresh();});
+  root.querySelectorAll('[data-character]').forEach(b=>b.onclick=()=>{settings.character=b.dataset.character;setCharacter();refresh();});
+  $('animation').onchange=e=>{settings.clip=e.target.value;actorTime=0;refresh();};
+  $('materials').onchange=e=>{settings.weathered=e.target.value==='weathered';buildRoom();refresh();};
+  $('pause').onclick=()=>{settings.paused=!settings.paused;$('pause').textContent=settings.paused?'Play':'Pause';};
+  $('walk').onclick=()=>{walkFrom=actor.position.x;walkTo=walkFrom>=0?-2:2;actor.scale.x=walkTo>walkFrom?1:-1;moving=true;walkTime=0;settings.paused=false;$('pause').textContent='Pause';};
+  setCharacter();buildRoom();drawCharacters();composer.render();$('loading').remove();$('pause').textContent=settings.paused?'Play':'Pause';
+  let last=performance.now();let renderDue=0;
+  function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.1);last=now;if(document.hidden)return;if(!settings.paused){actorTime+=dt;if(moving){walkTime+=dt;const phase=Math.min(walkTime/4,1);actor.position.x=walkFrom+(walkTo-walkFrom)*phase;shadow.position.x=actor.position.x;if(phase===1)moving=false;}flames.forEach((f,i)=>{f.l.intensity=f.power*(1+Math.sin(actorTime*5+i)*.045);});}renderDue+=dt;if(renderDue<1/30)return;renderDue=0;drawCharacters();composer.render();}
+  requestAnimationFrame(frame);
+  window.hd2dStudy={settings,renderer,scene,camera,actor,models,characterCount:Object.keys(A.characters).length,sceneCount:Object.keys(descriptions).length};
+  dispatchEvent(new Event('hd2d-ready'));
+}catch(error){console.error(error);$('loading').textContent='The art study could not load: '+error.message;$('loading').setAttribute('role','alert');}
+</script>
+</body></html>

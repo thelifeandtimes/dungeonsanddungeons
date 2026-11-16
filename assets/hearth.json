@@ -1,0 +1,30 @@
+{
+  "sourceSha256": "616816245c31dc0baaa8cdbb1861ef9f525748a1bf4aaf9f017d5740335be236",
+  "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+  "bytes": 10038,
+  "width": 288,
+  "height": 768,
+  "cell": 48,
+  "anchor": [
+    24,
+    42
+  ],
+  "heightPx": 23,
+  "preset": "Wayfarer",
+  "clips": {
+    "stand": {
+      "frames": 4,
+      "fps": 4,
+      "loop": true,
+      "y": 0
+    },
+    "walk": {
+      "frames": 6,
+      "fps": 10,
+      "loop": true,
+      "y": 384
+    }
+  },
+  "license": "../clients/game/licenses/cozyric-original-notice.txt",
+  "builder": "Pillow 13.0.0"
+}

@@ -1,0 +1,3 @@
+# Generated browser test saves and screenshots are local verification artifacts.
+test-results/*.png
+test-results/*save.json

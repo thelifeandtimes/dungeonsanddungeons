@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LPC and CozyRic character comparison</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<style>
+:root{color-scheme:light dark;--foreground:light-dark(#242b2f,#e9e7e0);--muted-foreground:light-dark(#526169,#aeb8b9);--card:light-dark(#e8eded,#202a2d);--secondary:light-dark(#dce3e2,#2e3a3d);--border:light-dark(#b7c4c3,#465759);--primary:light-dark(#4a493e,#d2c199);--primary-foreground:light-dark(#fff,#27251e);--radius:12px;--font-sans:system-ui,sans-serif}
+html,body{margin:0;background:transparent;color:var(--foreground);font:14px/1.5 var(--font-sans)}
+#compare{display:grid;gap:12px}#compare *{box-sizing:border-box}
+#compare .controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#compare button,#compare select{font:inherit;color:var(--foreground);background:var(--secondary);border:1px solid var(--border);border-radius:6px;padding:8px 10px;min-height:40px}
+#compare button[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground)}
+#compare .directions{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}#compare .directions button{padding:8px 0}
+#compare .panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#compare .panel{background:var(--card);border-radius:var(--radius);padding:16px;min-width:0}
+#compare h2{font:500 16px/1.5 var(--font-sans);margin:0 0 10px}
+#compare .character{width:100%}#compare canvas{display:block;width:100%;height:280px;image-rendering:pixelated}
+#compare .view{position:relative}#compare .part-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}#compare .part-controls label{display:grid;gap:4px;min-width:0}#compare .part-controls select{width:100%;min-width:0}#compare summary{cursor:default}#compare .room-controls{margin-bottom:12px}#compare #room-stage{position:relative;width:100%;aspect-ratio:3/2;background:var(--card);border-radius:var(--radius);overflow:hidden}#compare #room-stage canvas{width:100%;height:100%;display:block}#compare #room-loading{position:absolute;bottom:12px;left:12px;right:12px;padding:8px;background:var(--card)}#compare .pending{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:16px}
+#compare p{margin:0}#compare .note{font-size:12px;color:var(--muted-foreground)}#compare a{color:inherit}
+#compare .scrub{display:flex;gap:10px;align-items:center}#compare input[type=range]{flex:1;min-width:0;accent-color:var(--primary)}
+@media(max-width:520px){#compare .part-controls{grid-template-columns:repeat(2,minmax(0,1fr))}#compare .panels{grid-template-columns:1fr}#compare .directions{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<main id="compare" aria-label="LPC and CozyRic eight-direction character comparison">
+ <div class="controls">
+  <label>Motion <select id="clip"><option value="stand">Standing</option><option value="walk" selected>Walk</option><option value="run">Run</option></select></label>
+  <button id="play" type="button" aria-pressed="false">Play</button>
+  <label>Scale <select id="scale"><option value="height">Matched height</option><option value="pixels">Native pixels ×4</option></select></label>
+ </div>
+ <div class="directions" aria-label="Character facing"></div>
+ <div class="panels">
+  <section class="panel" data-provider="lpc"><h2>LPC · eight directions</h2><select class="character" aria-label="LPC body"></select><div class="view"><canvas role="img" aria-label="LPC character preview"></canvas></div><p class="note">Unfinished body base · no matching diagonal wardrobe</p></section>
+  <section class="panel" data-provider="cozyric"><h2>CozyRic · eight directions</h2><select class="character" id="cozy-preset" aria-label="CozyRic character"></select><div class="view"><canvas role="img" aria-label="CozyRic character preview"></canvas></div><p class="note">Live composition from the purchased modular layers</p></section>
+ </div>
+ <label class="scrub">Cycle <input id="phase" type="range" min="0" max="999" value="0" aria-label="Animation cycle phase"><output id="phase-label">0%</output></label>
+ <p class="note" id="status" aria-live="polite"></p>
+ <details id="customize"><summary>Customize CozyRic character</summary><div class="part-controls" id="parts"></div></details>
+ <section aria-label="Shared room comparison">
+  <div class="controls room-controls"><label>Room <select id="room-choice"><option value="foundry">Ember foundry</option><option value="hall">Candlelit hall</option></select></label><label>Show <select id="room-display"><option value="both">Both characters</option><option value="lpc">LPC only</option><option value="cozyric">CozyRic only</option></select></label><button type="button" id="cross-room">Walk across room</button></div>
+  <div id="room-stage" role="img" aria-label="LPC and CozyRic characters sharing a lit dungeon room"><p id="room-loading">Loading room…</p></div>
+  <p class="note">LPC on the left · CozyRic on the right · shared lighting and body height</p>
+ </section>
+ <details class="note"><summary>Sources and comparison method</summary><p>Shared heading and one-second movement cycles. Matched height aligns the bare-body heights (hair and equipment can extend them); Native pixels ×4 preserves source pixel size. Standing uses a static pose on both sides.</p><p>LPC: <a href="https://opengameart.org/node/64904" target="_blank" rel="noopener">Wolthera van Hövell tot Westerflier, based on Stephen Challener</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Frames reordered without pixel edits. This is the older diagonal body extension, not LPC Revised clothing.</p><p>CozyRic: original modular sprites, assembled in the supplied front/back layer order. Its included license labels the pack CC0 and adds an asset-pack redistribution restriction; both statements are retained in the local source notice. Room: Kay Lousberg’s KayKit Dungeon meshes and Poly Haven textures from our existing study, CC0.</p></details>
+</main>
+<script id="comparison-data" type="application/json">__COMPARISON_DATA__</script>
+<script type="module">
+__COMPARISON_SCRIPT__
+</script>
+<script id="room-data" type="application/json">__ROOM_DATA__</script>
+<script type="module">
+__ROOM_SCRIPT__
+</script></html>

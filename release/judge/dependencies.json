@@ -1,0 +1,43 @@
+{
+  "platforms": {
+    "linux-x86_64": {
+      "vere": {
+        "name": "linux-x86_64.tgz",
+        "sha256": "sha256:f332e96d66cb767f847fbf15e04b4f953fd078e610b449fbbc26629ea312a3ae",
+        "url": "https://github.com/urbit/vere/releases/download/vere-v4.6/linux-x86_64.tgz"
+      },
+      "python": {
+        "name": "cpython-3.12.16+20261110-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+        "sha256": "sha256:6a9e62dad033790aef722dbd370e0ce76ce17b73627ba3ae679f537049350b39",
+        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.12.16%2B20261110-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
+      }
+    },
+    "macos-aarch64": {
+      "vere": {
+        "name": "macos-aarch64.tgz",
+        "sha256": "sha256:dbe59fc917699ae0e03749fbe50ff2ab1cbc2d5b862c13585a4c64e7e9be4a37",
+        "url": "https://github.com/urbit/vere/releases/download/vere-v4.6/macos-aarch64.tgz"
+      },
+      "python": {
+        "name": "cpython-3.12.16+20261110-aarch64-apple-darwin-install_only_stripped.tar.gz",
+        "sha256": "sha256:2f11b8aa3726bdbd87dd9eb76568412faddf4f47e26913fa45d6a2e424972acd",
+        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.12.16%2B20261110-aarch64-apple-darwin-install_only_stripped.tar.gz"
+      }
+    },
+    "macos-x86_64": {
+      "vere": {
+        "name": "macos-x86_64.tgz",
+        "sha256": "sha256:0bdbb881fb012b294d3dd8b3e8ce56eb9b55e33e8941d4517ccf775ebaae681e",
+        "url": "https://github.com/urbit/vere/releases/download/vere-v4.6/macos-x86_64.tgz"
+      },
+      "python": {
+        "name": "cpython-3.12.16+20261110-x86_64-apple-darwin-install_only_stripped.tar.gz",
+        "sha256": "sha256:b78a4c479f1964ec484880bee567568266f68da102269fb93a05fe8716b45f91",
+        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.12.16%2B20261110-x86_64-apple-darwin-install_only_stripped.tar.gz"
+      }
+    }
+  },
+  "vereVersion": "4.6",
+  "pythonRelease": "20261110",
+  "threeVersion": "0.180.0"
+}

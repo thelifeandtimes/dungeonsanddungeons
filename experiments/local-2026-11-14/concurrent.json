@@ -1,0 +1,1122 @@
+[
+  {
+    "iteration": 0,
+    "sameWindow": true,
+    "players": [
+      {
+        "ship": "zod",
+        "latencyMs": 2227.2141370922327,
+        "timing": {
+          "turn": 1794635555,
+          "serviceMs": 1,
+          "queueDepth": 1,
+          "windowMs": 1000,
+          "waitMs": 820,
+          "lateMs": 21,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 2,
+          "worldRevision": 19,
+          "revision": 2,
+          "epoch": 1,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 2
+        }
+      },
+      {
+        "ship": "nec",
+        "latencyMs": 2483.9689389336854,
+        "timing": {
+          "turn": 1794635555,
+          "serviceMs": 0,
+          "queueDepth": 2,
+          "windowMs": 1000,
+          "waitMs": 898,
+          "lateMs": 308,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 2,
+          "worldRevision": 20,
+          "revision": 18,
+          "epoch": 3,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 2
+        }
+      }
+    ]
+  },
+  {
+    "iteration": 1,
+    "sameWindow": false,
+    "players": [
+      {
+        "ship": "zod",
+        "latencyMs": 3194.6127640549093,
+        "timing": {
+          "turn": 1794635558,
+          "serviceMs": 0,
+          "queueDepth": 1,
+          "windowMs": 1000,
+          "waitMs": 957,
+          "lateMs": 462,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 1,
+          "worldRevision": 22,
+          "revision": 3,
+          "epoch": 1,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 3
+        }
+      },
+      {
+        "ship": "nec",
+        "latencyMs": 1906.1934570781887,
+        "timing": {
+          "turn": 1794635557,
+          "serviceMs": 0,
+          "queueDepth": 1,
+          "windowMs": 1000,
+          "waitMs": 425,
+          "lateMs": 222,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 1,
+          "worldRevision": 21,
+          "revision": 19,
+          "epoch": 3,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 3
+        }
+      }
+    ]
+  },
+  {
+    "iteration": 2,
+    "sameWindow": false,
+    "players": [
+      {
+        "ship": "zod",
+        "latencyMs": 2501.3278229162097,
+        "timing": {
+          "turn": 1794635561,
+          "serviceMs": 0,
+          "queueDepth": 2,
+          "windowMs": 1000,
+          "waitMs": 996,
+          "lateMs": 147,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 2,
+          "worldRevision": 24,
+          "revision": 4,
+          "epoch": 1,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 4
+        }
+      },
+      {
+        "ship": "nec",
+        "latencyMs": 2034.0272469911724,
+        "timing": {
+          "turn": 1794635560,
+          "serviceMs": 1,
+          "queueDepth": 1,
+          "windowMs": 1000,
+          "waitMs": 309,
+          "lateMs": 271,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 2,
+          "worldRevision": 23,
+          "revision": 20,
+          "epoch": 3,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 4
+        }
+      }
+    ]
+  },
+  {
+    "iteration": 3,
+    "sameWindow": true,
+    "players": [
+      {
+        "ship": "zod",
+        "latencyMs": 2062.8177820472047,
+        "timing": {
+          "turn": 1794635563,
+          "serviceMs": 1,
+          "queueDepth": 1,
+          "windowMs": 1000,
+          "waitMs": 506,
+          "lateMs": 21,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 1,
+          "worldRevision": 25,
+          "revision": 5,
+          "epoch": 1,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 5
+        }
+      },
+      {
+        "ship": "nec",
+        "latencyMs": 2553.488931967877,
+        "timing": {
+          "turn": 1794635563,
+          "serviceMs": 0,
+          "queueDepth": 2,
+          "windowMs": 1000,
+          "waitMs": 427,
+          "lateMs": 327,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 1,
+          "worldRevision": 26,
+          "revision": 21,
+          "epoch": 3,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 5
+        }
+      }
+    ]
+  },
+  {
+    "iteration": 4,
+    "sameWindow": false,
+    "players": [
+      {
+        "ship": "zod",
+        "latencyMs": 2396.8667320441455,
+        "timing": {
+          "turn": 1794635566,
+          "serviceMs": 0,
+          "queueDepth": 2,
+          "windowMs": 1000,
+          "waitMs": 910,
+          "lateMs": 89,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 2,
+          "worldRevision": 28,
+          "revision": 6,
+          "epoch": 1,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 6
+        }
+      },
+      {
+        "ship": "nec",
+        "latencyMs": 1756.5627410076559,
+        "timing": {
+          "turn": 1794635565,
+          "serviceMs": 1,
+          "queueDepth": 1,
+          "windowMs": 1000,
+          "waitMs": 308,
+          "lateMs": 297,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 2,
+          "worldRevision": 27,
+          "revision": 22,
+          "epoch": 3,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 6
+        }
+      }
+    ]
+  },
+  {
+    "iteration": 5,
+    "sameWindow": true,
+    "players": [
+      {
+        "ship": "zod",
+        "latencyMs": 2100.7480249973014,
+        "timing": {
+          "turn": 1794635568,
+          "serviceMs": 1,
+          "queueDepth": 2,
+          "windowMs": 1000,
+          "waitMs": 301,
+          "lateMs": 39,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 1,
+          "worldRevision": 29,
+          "revision": 7,
+          "epoch": 1,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 7
+        }
+      },
+      {
+        "ship": "nec",
+        "latencyMs": 2369.7441240074113,
+        "timing": {
+          "turn": 1794635568,
+          "serviceMs": 0,
+          "queueDepth": 1,
+          "windowMs": 1000,
+          "waitMs": 993,
+          "lateMs": 327,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 1,
+          "worldRevision": 30,
+          "revision": 23,
+          "epoch": 3,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 7
+        }
+      }
+    ]
+  },
+  {
+    "iteration": 6,
+    "sameWindow": true,
+    "players": [
+      {
+        "ship": "zod",
+        "latencyMs": 2154.2691950453445,
+        "timing": {
+          "turn": 1794635570,
+          "serviceMs": 1,
+          "queueDepth": 2,
+          "windowMs": 1000,
+          "waitMs": 119,
+          "lateMs": 96,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 2,
+          "worldRevision": 31,
+          "revision": 8,
+          "epoch": 1,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 8
+        }
+      },
+      {
+        "ship": "nec",
+        "latencyMs": 2009.5373049844056,
+        "timing": {
+          "turn": 1794635570,
+          "serviceMs": 0,
+          "queueDepth": 1,
+          "windowMs": 1000,
+          "waitMs": 612,
+          "lateMs": 382,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 2,
+          "worldRevision": 32,
+          "revision": 24,
+          "epoch": 3,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 8
+        }
+      }
+    ]
+  },
+  {
+    "iteration": 7,
+    "sameWindow": false,
+    "players": [
+      {
+        "ship": "zod",
+        "latencyMs": 1749.5645900489762,
+        "timing": {
+          "turn": 1794635572,
+          "serviceMs": 1,
+          "queueDepth": 1,
+          "windowMs": 1000,
+          "waitMs": 313,
+          "lateMs": 178,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 1,
+          "worldRevision": 33,
+          "revision": 9,
+          "epoch": 1,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 9
+        }
+      },
+      {
+        "ship": "nec",
+        "latencyMs": 2369.3972640903667,
+        "timing": {
+          "turn": 1794635573,
+          "serviceMs": 0,
+          "queueDepth": 2,
+          "windowMs": 1000,
+          "waitMs": 970,
+          "lateMs": 27,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 1,
+          "worldRevision": 34,
+          "revision": 25,
+          "epoch": 3,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 9
+        }
+      }
+    ]
+  },
+  {
+    "iteration": 8,
+    "sameWindow": true,
+    "players": [
+      {
+        "ship": "zod",
+        "latencyMs": 2228.1555460067466,
+        "timing": {
+          "turn": 1794635575,
+          "serviceMs": 1,
+          "queueDepth": 1,
+          "windowMs": 1000,
+          "waitMs": 799,
+          "lateMs": 33,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 2,
+          "worldRevision": 35,
+          "revision": 10,
+          "epoch": 1,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 10
+        }
+      },
+      {
+        "ship": "nec",
+        "latencyMs": 2646.823204937391,
+        "timing": {
+          "turn": 1794635575,
+          "serviceMs": 0,
+          "queueDepth": 2,
+          "windowMs": 1000,
+          "waitMs": 743,
+          "lateMs": 338,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 2,
+          "worldRevision": 36,
+          "revision": 26,
+          "epoch": 3,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 10
+        }
+      }
+    ]
+  },
+  {
+    "iteration": 9,
+    "sameWindow": false,
+    "players": [
+      {
+        "ship": "zod",
+        "latencyMs": 1744.4918320979923,
+        "timing": {
+          "turn": 1794635577,
+          "serviceMs": 1,
+          "queueDepth": 1,
+          "windowMs": 1000,
+          "waitMs": 312,
+          "lateMs": 254,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 1,
+          "worldRevision": 37,
+          "revision": 11,
+          "epoch": 1,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 11
+        }
+      },
+      {
+        "ship": "nec",
+        "latencyMs": 2420.768194948323,
+        "timing": {
+          "turn": 1794635578,
+          "serviceMs": 0,
+          "queueDepth": 2,
+          "windowMs": 1000,
+          "waitMs": 900,
+          "lateMs": 34,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 1,
+          "worldRevision": 38,
+          "revision": 27,
+          "epoch": 3,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 11
+        }
+      }
+    ]
+  },
+  {
+    "iteration": 10,
+    "sameWindow": true,
+    "players": [
+      {
+        "ship": "zod",
+        "latencyMs": 2087.092756992206,
+        "timing": {
+          "turn": 1794635580,
+          "serviceMs": 1,
+          "queueDepth": 2,
+          "windowMs": 1000,
+          "waitMs": 298,
+          "lateMs": 3,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 2,
+          "worldRevision": 39,
+          "revision": 12,
+          "epoch": 1,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 12
+        }
+      },
+      {
+        "ship": "nec",
+        "latencyMs": 2339.138236013241,
+        "timing": {
+          "turn": 1794635580,
+          "serviceMs": 0,
+          "queueDepth": 1,
+          "windowMs": 1000,
+          "waitMs": 920,
+          "lateMs": 286,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 2,
+          "worldRevision": 40,
+          "revision": 28,
+          "epoch": 3,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 12
+        }
+      }
+    ]
+  },
+  {
+    "iteration": 11,
+    "sameWindow": true,
+    "players": [
+      {
+        "ship": "zod",
+        "latencyMs": 2163.0420750007033,
+        "timing": {
+          "turn": 1794635582,
+          "serviceMs": 1,
+          "queueDepth": 2,
+          "windowMs": 1000,
+          "waitMs": 222,
+          "lateMs": 33,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 1,
+          "worldRevision": 41,
+          "revision": 13,
+          "epoch": 1,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 13
+        }
+      },
+      {
+        "ship": "nec",
+        "latencyMs": 2110.649300040677,
+        "timing": {
+          "turn": 1794635582,
+          "serviceMs": 0,
+          "queueDepth": 1,
+          "windowMs": 1000,
+          "waitMs": 704,
+          "lateMs": 328,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 1,
+          "worldRevision": 42,
+          "revision": 29,
+          "epoch": 3,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 13
+        }
+      }
+    ]
+  },
+  {
+    "iteration": 12,
+    "sameWindow": true,
+    "players": [
+      {
+        "ship": "zod",
+        "latencyMs": 1819.100426044315,
+        "timing": {
+          "turn": 1794635584,
+          "serviceMs": 1,
+          "queueDepth": 2,
+          "windowMs": 1000,
+          "waitMs": 127,
+          "lateMs": 116,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 2,
+          "worldRevision": 43,
+          "revision": 14,
+          "epoch": 1,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 14
+        }
+      },
+      {
+        "ship": "nec",
+        "latencyMs": 2001.2541660107672,
+        "timing": {
+          "turn": 1794635584,
+          "serviceMs": 0,
+          "queueDepth": 1,
+          "windowMs": 1000,
+          "waitMs": 626,
+          "lateMs": 416,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 2,
+          "worldRevision": 44,
+          "revision": 30,
+          "epoch": 3,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 14
+        }
+      }
+    ]
+  },
+  {
+    "iteration": 13,
+    "sameWindow": false,
+    "players": [
+      {
+        "ship": "zod",
+        "latencyMs": 1654.1002420708537,
+        "timing": {
+          "turn": 1794635586,
+          "serviceMs": 0,
+          "queueDepth": 1,
+          "windowMs": 1000,
+          "waitMs": 219,
+          "lateMs": 110,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 1,
+          "worldRevision": 45,
+          "revision": 15,
+          "epoch": 1,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 15
+        }
+      },
+      {
+        "ship": "nec",
+        "latencyMs": 2597.1462019952014,
+        "timing": {
+          "turn": 1794635587,
+          "serviceMs": 0,
+          "queueDepth": 1,
+          "windowMs": 1000,
+          "waitMs": 612,
+          "lateMs": 10,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 1,
+          "worldRevision": 46,
+          "revision": 31,
+          "epoch": 3,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 15
+        }
+      }
+    ]
+  },
+  {
+    "iteration": 14,
+    "sameWindow": true,
+    "players": [
+      {
+        "ship": "zod",
+        "latencyMs": 2003.9693749276921,
+        "timing": {
+          "turn": 1794635589,
+          "serviceMs": 1,
+          "queueDepth": 2,
+          "windowMs": 1000,
+          "waitMs": 406,
+          "lateMs": 34,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 2,
+          "worldRevision": 47,
+          "revision": 16,
+          "epoch": 1,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 16
+        }
+      },
+      {
+        "ship": "nec",
+        "latencyMs": 2255.2467109635472,
+        "timing": {
+          "turn": 1794635589,
+          "serviceMs": 0,
+          "queueDepth": 1,
+          "windowMs": 1000,
+          "waitMs": 882,
+          "lateMs": 311,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 2,
+          "worldRevision": 48,
+          "revision": 32,
+          "epoch": 3,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 16
+        }
+      }
+    ]
+  },
+  {
+    "iteration": 15,
+    "sameWindow": false,
+    "players": [
+      {
+        "ship": "zod",
+        "latencyMs": 2588.744562934153,
+        "timing": {
+          "turn": 1794635592,
+          "serviceMs": 0,
+          "queueDepth": 1,
+          "windowMs": 1000,
+          "waitMs": 713,
+          "lateMs": 44,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 1,
+          "worldRevision": 50,
+          "revision": 17,
+          "epoch": 1,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 17
+        }
+      },
+      {
+        "ship": "nec",
+        "latencyMs": 1768.3304999954998,
+        "timing": {
+          "turn": 1794635591,
+          "serviceMs": 0,
+          "queueDepth": 1,
+          "windowMs": 1000,
+          "waitMs": 384,
+          "lateMs": 36,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 1,
+          "worldRevision": 49,
+          "revision": 33,
+          "epoch": 3,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 17
+        }
+      }
+    ]
+  },
+  {
+    "iteration": 16,
+    "sameWindow": true,
+    "players": [
+      {
+        "ship": "zod",
+        "latencyMs": 2541.6975679108873,
+        "timing": {
+          "turn": 1794635594,
+          "serviceMs": 1,
+          "queueDepth": 2,
+          "windowMs": 1000,
+          "waitMs": 559,
+          "lateMs": 32,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 2,
+          "worldRevision": 51,
+          "revision": 18,
+          "epoch": 1,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 18
+        }
+      },
+      {
+        "ship": "nec",
+        "latencyMs": 2483.324159984477,
+        "timing": {
+          "turn": 1794635594,
+          "serviceMs": 0,
+          "queueDepth": 1,
+          "windowMs": 1000,
+          "waitMs": 1049,
+          "lateMs": 321,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 2,
+          "worldRevision": 52,
+          "revision": 34,
+          "epoch": 3,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 18
+        }
+      }
+    ]
+  },
+  {
+    "iteration": 17,
+    "sameWindow": false,
+    "players": [
+      {
+        "ship": "zod",
+        "latencyMs": 1917.1125650173053,
+        "timing": {
+          "turn": 1794635596,
+          "serviceMs": 1,
+          "queueDepth": 1,
+          "windowMs": 1000,
+          "waitMs": 348,
+          "lateMs": 340,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 1,
+          "worldRevision": 53,
+          "revision": 19,
+          "epoch": 1,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 19
+        }
+      },
+      {
+        "ship": "nec",
+        "latencyMs": 2778.7418559892103,
+        "timing": {
+          "turn": 1794635597,
+          "serviceMs": 0,
+          "queueDepth": 2,
+          "windowMs": 1000,
+          "waitMs": 907,
+          "lateMs": 127,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 1,
+          "worldRevision": 54,
+          "revision": 35,
+          "epoch": 3,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 19
+        }
+      }
+    ]
+  },
+  {
+    "iteration": 18,
+    "sameWindow": true,
+    "players": [
+      {
+        "ship": "zod",
+        "latencyMs": 1893.5955630149692,
+        "timing": {
+          "turn": 1794635599,
+          "serviceMs": 1,
+          "queueDepth": 2,
+          "windowMs": 1000,
+          "waitMs": 249,
+          "lateMs": 32,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 2,
+          "worldRevision": 55,
+          "revision": 20,
+          "epoch": 1,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 20
+        }
+      },
+      {
+        "ship": "nec",
+        "latencyMs": 2117.1639290405437,
+        "timing": {
+          "turn": 1794635599,
+          "serviceMs": 0,
+          "queueDepth": 1,
+          "windowMs": 1000,
+          "waitMs": 742,
+          "lateMs": 338,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 2,
+          "worldRevision": 56,
+          "revision": 36,
+          "epoch": 3,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 20
+        }
+      }
+    ]
+  },
+  {
+    "iteration": 19,
+    "sameWindow": false,
+    "players": [
+      {
+        "ship": "zod",
+        "latencyMs": 2531.1855799518526,
+        "timing": {
+          "turn": 1794635602,
+          "serviceMs": 0,
+          "queueDepth": 1,
+          "windowMs": 1000,
+          "waitMs": 681,
+          "lateMs": 2,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 1,
+          "worldRevision": 58,
+          "revision": 21,
+          "epoch": 1,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 21
+        }
+      },
+      {
+        "ship": "nec",
+        "latencyMs": 1744.24564500805,
+        "timing": {
+          "turn": 1794635601,
+          "serviceMs": 0,
+          "queueDepth": 1,
+          "windowMs": 1000,
+          "waitMs": 289,
+          "lateMs": 31,
+          "windowVersion": 1
+        },
+        "result": {
+          "x": 1,
+          "worldRevision": 57,
+          "revision": 37,
+          "epoch": 3,
+          "accepted": true,
+          "zone": "outdoor",
+          "active": true,
+          "reason": "accepted",
+          "y": 1,
+          "seq": 21
+        }
+      }
+    ]
+  }
+]

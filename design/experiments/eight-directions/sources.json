@@ -1,0 +1,55 @@
+{
+  "source": "https://opengameart.org/node/64904",
+  "download": "https://opengameart.org/sites/default/files/LPC_diagonalwalknruncycle.zip",
+  "authors": [
+    "Wolthera van Hövell tot Westerflier (TheraHedwig)",
+    "Stephen Challener (Redshrike)"
+  ],
+  "selectedLicense": "CC-BY-SA-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "licenseNote": "The downloaded notice offers CC-BY-SA 3.0 / GPL 3.0. The current source page additionally offers OGA-BY 3.0. This comparison selects CC-BY-SA 3.0.",
+  "changes": "No pixel edits. The comparison selects source frames and displays them at integer scale. Left view uses only four cardinal rows; right uses all eight.",
+  "scope": "Older LPC body bases, not a compatible eight-direction LPC Revised clothing library.",
+  "sourceRows": [
+    "north",
+    "northwest",
+    "west",
+    "southwest",
+    "south",
+    "southeast",
+    "east",
+    "northeast"
+  ],
+  "files": [
+    {
+      "path": "LPC_diagonalwalknruncycle.zip",
+      "bytes": 2939150,
+      "sha256": "278bba048b4f25b8c8d9601b2cc27402c298cf1c68c554be9e68c8e11c2ee716"
+    },
+    {
+      "path": "source/LPC-female-runcycle.png",
+      "bytes": 28800,
+      "sha256": "c9315ca32b5a447352f978d4b893918eef128cb5e01760e6e9d8efcd0dff274a"
+    },
+    {
+      "path": "source/LPC-male-runcycle.png",
+      "bytes": 30481,
+      "sha256": "3ed45023ade9892d0740b803da07d8e42582fb31ec8c27d34fefa3c80f4e8747"
+    },
+    {
+      "path": "source/LPC_female_diagonal_walkcycle.png",
+      "bytes": 28558,
+      "sha256": "9037b7c9079decca55553de6b93317f728790cee8fd69e319b2eaa0a9b7948cb"
+    },
+    {
+      "path": "source/LPC_male_diagonal_walkcycle.png",
+      "bytes": 28812,
+      "sha256": "2e8c83857c9456f3c336d058f4152d0e1b57b9b9eecd2ba9b0d2ffde8bcc6261"
+    },
+    {
+      "path": "source/lpc_diag_walk-runcycle.md",
+      "bytes": 195,
+      "sha256": "618731b121125ac24c38ef7f2d61a4bd1340d022f14d275865c4493b5ac6dd42"
+    }
+  ]
+}

@@ -1,0 +1,458 @@
+{
+ "frame_size": [
+  48,
+  48
+ ],
+ "pivot": [
+  24,
+  40
+ ],
+ "columns": 6,
+ "directions": [
+  "Down",
+  "DownRight",
+  "Right",
+  "UpRight",
+  "Up",
+  "UpLeft",
+  "Left",
+  "DownLeft"
+ ],
+ "row_order": "for each animation (in order) one row per direction (in order)",
+ "animations": [
+  {
+   "name": "Idle",
+   "frames": 4,
+   "fps": 4,
+   "loop": true,
+   "first_row": 0
+  },
+  {
+   "name": "Walk",
+   "frames": 6,
+   "fps": 10,
+   "loop": true,
+   "first_row": 8
+  },
+  {
+   "name": "Run",
+   "frames": 6,
+   "fps": 12,
+   "loop": true,
+   "first_row": 16
+  },
+  {
+   "name": "Jump",
+   "frames": 5,
+   "fps": 10,
+   "loop": false,
+   "first_row": 24
+  },
+  {
+   "name": "Roll",
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "first_row": 32
+  },
+  {
+   "name": "Slash",
+   "frames": 5,
+   "fps": 12,
+   "loop": false,
+   "first_row": 40
+  },
+  {
+   "name": "Thrust",
+   "frames": 5,
+   "fps": 12,
+   "loop": false,
+   "first_row": 48
+  },
+  {
+   "name": "Cast",
+   "frames": 5,
+   "fps": 10,
+   "loop": false,
+   "first_row": 56
+  },
+  {
+   "name": "Shoot",
+   "frames": 5,
+   "fps": 10,
+   "loop": false,
+   "first_row": 64
+  },
+  {
+   "name": "Pickup",
+   "frames": 4,
+   "fps": 8,
+   "loop": false,
+   "first_row": 72
+  },
+  {
+   "name": "Wave",
+   "frames": 4,
+   "fps": 8,
+   "loop": true,
+   "first_row": 80
+  },
+  {
+   "name": "Hurt",
+   "frames": 3,
+   "fps": 10,
+   "loop": false,
+   "first_row": 88
+  },
+  {
+   "name": "Death",
+   "frames": 5,
+   "fps": 8,
+   "loop": false,
+   "first_row": 96
+  }
+ ],
+ "draw_order_back": [
+  "Back (*_back.png)",
+  "Hair (*_back.png)",
+  "Headwear (*_back.png)",
+  "Outfits (*_back.png)",
+  "Tops (*_back.png)",
+  "Offhand (*_back.png)",
+  "Weapon (*_back.png)"
+ ],
+ "draw_order_front": [
+  "Body",
+  "Face",
+  "Blush",
+  "Shoes",
+  "Bottoms",
+  "Tops",
+  "Outfits",
+  "FacialHair",
+  "Back",
+  "Hair",
+  "FaceAcc",
+  "Headwear",
+  "Offhand",
+  "Weapon"
+ ],
+ "body_types": {
+  "Body_A": "slim",
+  "Body_B": "broad"
+ },
+ "presets": [
+  {
+   "name": "Knight",
+   "body": "Body_A",
+   "skin": "Fair",
+   "face": "Dot",
+   "blush": "Pink",
+   "items": [
+    "Outfits/Knight_Armor:Steel",
+    "Hair/Short:Brown",
+    "Back/Cape:Red",
+    "Weapon/Sword:Steel",
+    "Offhand/Kite_Shield:Steel"
+   ]
+  },
+  {
+   "name": "Wizard",
+   "body": "Body_B",
+   "skin": "Peach",
+   "face": "Dot",
+   "blush": null,
+   "items": [
+    "Outfits/Wizard_Robe:Navy",
+    "Hair/Long:White",
+    "FacialHair/Full_Beard:White",
+    "Headwear/Wizard_Hat:Navy",
+    "Weapon/Magic_Staff:Blue"
+   ]
+  },
+  {
+   "name": "Witch",
+   "body": "Body_A",
+   "skin": "Porcelain",
+   "face": "Iris:Green",
+   "blush": "Pink",
+   "items": [
+    "Outfits/Dress:Purple",
+    "Hair/Long_Bangs:Black",
+    "Headwear/Witch_Hat:Black",
+    "Shoes/Boots:Black",
+    "Weapon/Wand:Star"
+   ]
+  },
+  {
+   "name": "Archer",
+   "body": "Body_A",
+   "skin": "Tan",
+   "face": "Dot",
+   "blush": "Pink",
+   "items": [
+    "Tops/Tunic:Green",
+    "Bottoms/Leggings:Navy",
+    "Shoes/Tall_Boots:Brown",
+    "Hair/Ponytail:Ginger",
+    "Headwear/Hood:Green",
+    "Back/Quiver:Brown",
+    "Offhand/Bow:Wood"
+   ]
+  },
+  {
+   "name": "Princess",
+   "body": "Body_A",
+   "skin": "Fair",
+   "face": "Sparkle:Blue",
+   "blush": "Rosy",
+   "items": [
+    "Outfits/Ball_Gown:Pink",
+    "Hair/Twin_Tails:Blonde",
+    "Headwear/Tiara:Gold",
+    "Shoes/Dress_Shoes:White"
+   ]
+  },
+  {
+   "name": "Ninja",
+   "body": "Body_B",
+   "skin": "Olive",
+   "face": "Angry",
+   "blush": null,
+   "items": [
+    "Outfits/Ninja:Black",
+    "Hair/Spiky:Black",
+    "Headwear/Headband:Red",
+    "Weapon/Dagger:Steel"
+   ]
+  },
+  {
+   "name": "Farmer",
+   "body": "Body_B",
+   "skin": "Brown",
+   "face": "Dot_Smile",
+   "blush": null,
+   "items": [
+    "Outfits/Overalls:Denim",
+    "Hair/Messy:Brown",
+    "Headwear/Straw_Hat:Straw",
+    "Shoes/Boots:Brown",
+    "Weapon/Pickaxe:Steel"
+   ]
+  },
+  {
+   "name": "Student",
+   "body": "Body_A",
+   "skin": "Peach",
+   "face": "Iris:Brown",
+   "blush": "Pink",
+   "items": [
+    "Tops/Sailor_Top:White",
+    "Bottoms/Pleated_Skirt:Navy",
+    "Shoes/Dress_Shoes:Black",
+    "Hair/Bob:DarkBrown",
+    "Back/Backpack:Red"
+   ]
+  },
+  {
+   "name": "Viking",
+   "body": "Body_B",
+   "skin": "Fair",
+   "face": "Angry",
+   "blush": null,
+   "items": [
+    "Tops/Leather_Armor:Brown",
+    "Bottoms/Pants:Brown",
+    "Shoes/Boots:Brown",
+    "Hair/Braid:Ginger",
+    "FacialHair/Full_Beard:Ginger",
+    "Headwear/Viking_Helmet:Steel",
+    "Weapon/Axe:Steel",
+    "Offhand/Round_Shield:Wood"
+   ]
+  },
+  {
+   "name": "Astronaut",
+   "body": "Body_B",
+   "skin": "Deep",
+   "face": "Round",
+   "blush": null,
+   "items": [
+    "Outfits/Space_Suit:White",
+    "Headwear/Space_Helmet:White"
+   ]
+  },
+  {
+   "name": "Cleric",
+   "body": "Body_A",
+   "skin": "Ebony",
+   "face": "Happy",
+   "blush": "Pink",
+   "items": [
+    "Outfits/Cleric_Robe:White",
+    "Hair/Afro:Black",
+    "Weapon/Magic_Staff:Green",
+    "Offhand/Book:Blue"
+   ]
+  },
+  {
+   "name": "Explorer",
+   "body": "Body_B",
+   "skin": "Tan",
+   "face": "Dot",
+   "blush": null,
+   "items": [
+    "Tops/Jacket:Brown",
+    "Bottoms/Cargo_Shorts:Khaki",
+    "Shoes/Boots:Brown",
+    "Hair/Side_Part:Black",
+    "Back/Backpack:Green",
+    "Offhand/Lantern:Brass"
+   ]
+  },
+  {
+   "name": "Fairy",
+   "body": "Body_A",
+   "skin": "Mint",
+   "face": "Sparkle:Violet",
+   "blush": "Rosy",
+   "items": [
+    "Outfits/Dress:Sky",
+    "Hair/Twin_Buns:Pink",
+    "Back/Fairy_Wings:Pink",
+    "Headwear/Flower_Crown:Spring",
+    "Weapon/Wand:Pink"
+   ]
+  },
+  {
+   "name": "Rocker",
+   "body": "Body_B",
+   "skin": "Porcelain",
+   "face": "Sleepy",
+   "blush": null,
+   "items": [
+    "Tops/Jacket:Black",
+    "Bottoms/Jeans:Black",
+    "Shoes/Tall_Boots:Black",
+    "Hair/Mohawk:Pink",
+    "FaceAcc/Sunglasses:Black"
+   ]
+  },
+  {
+   "name": "Chef",
+   "body": "Body_B",
+   "skin": "Peach",
+   "face": "Dot_Smile",
+   "blush": "Pink",
+   "items": [
+    "Tops/Collar_Shirt:White",
+    "Bottoms/Pants:Black",
+    "Shoes/Dress_Shoes:Black",
+    "Hair/Short:Black",
+    "FacialHair/Mustache:Black"
+   ]
+  },
+  {
+   "name": "Catgirl",
+   "body": "Body_A",
+   "skin": "Fair",
+   "face": "Cat:Hazel",
+   "blush": "Pink",
+   "items": [
+    "Tops/Hoodie:Pink",
+    "Bottoms/Skirt:Black",
+    "Shoes/Sneakers:White",
+    "Hair/Long:Purple",
+    "Headwear/Cat_Ears:Black"
+   ]
+  },
+  {
+   "name": "Scientist",
+   "body": "Body_A",
+   "skin": "Olive",
+   "face": "Dot",
+   "blush": null,
+   "items": [
+    "Outfits/Lab_Coat:White",
+    "Hair/Top_Bun:Auburn",
+    "FaceAcc/Round_Glasses:Black",
+    "Shoes/Sneakers:Black"
+   ]
+  },
+  {
+   "name": "Pirate",
+   "body": "Body_B",
+   "skin": "Tan",
+   "face": "Angry",
+   "blush": null,
+   "items": [
+    "Tops/Striped_Shirt:Red",
+    "Bottoms/Baggy_Pants:Black",
+    "Shoes/Tall_Boots:Black",
+    "Hair/Long:Black",
+    "FaceAcc/Eyepatch:Black",
+    "Headwear/Bandana:Red",
+    "Weapon/Sword:Gold"
+   ]
+  },
+  {
+   "name": "Sleepy_Kid",
+   "body": "Body_A",
+   "skin": "Brown",
+   "face": "Sleepy",
+   "blush": "Pink",
+   "items": [
+    "Outfits/Pajamas:Sky",
+    "Shoes/Slippers:Pink",
+    "Hair/Curly:Black"
+   ]
+  },
+  {
+   "name": "Royal",
+   "body": "Body_B",
+   "skin": "Deep",
+   "face": "Dot",
+   "blush": null,
+   "items": [
+    "Tops/Plate_Armor:Gold",
+    "Bottoms/Greaves:Gold",
+    "Shoes/Sabatons:Gold",
+    "Back/Cape:Purple",
+    "Headwear/Crown:Gold",
+    "Hair/Short:Black",
+    "Weapon/Spear:Gold"
+   ]
+  }
+ ],
+ "counts": {
+  "styles": {
+   "Hair": 25,
+   "FacialHair": 4,
+   "Tops": 15,
+   "Bottoms": 10,
+   "Shoes": 8,
+   "Outfits": 10,
+   "Headwear": 18,
+   "FaceAcc": 8,
+   "Back": 6,
+   "Weapon": 10,
+   "Offhand": 5
+  },
+  "color_variants": {
+   "Body": 12,
+   "Face": 41,
+   "Blush": 3,
+   "Hair": 350,
+   "FacialHair": 56,
+   "Tops": 87,
+   "Bottoms": 54,
+   "Shoes": 35,
+   "Outfits": 46,
+   "Headwear": 76,
+   "FaceAcc": 27,
+   "Back": 22,
+   "Weapon": 26,
+   "Offhand": 14
+  }
+ }
+}

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LPC Revised character workshop</title>
+<style>html,body{margin:0}body{font-family:system-ui;color:var(--foreground,#e7e4dc)}.load-error{padding:16px;color:var(--destructive,#e9a397)}</style>
+</head><body><lpc-asset-viewer></lpc-asset-viewer><p class="load-error" id="load-error" role="alert" hidden></p>
+<script type="module">
+__CORE__
+__COMPONENT__
+try {
+  const view=document.querySelector('lpc-asset-viewer');
+  await view.loadCatalog(__CATALOG__);
+  window.lpcViewer=view;
+  // __READY_HOOK__
+  dispatchEvent(new Event('lpc-viewer-ready'));
+}catch(error){console.error(error);const message=document.getElementById('load-error');message.hidden=false;message.textContent='Unable to load the viewer: '+error.message;}
+</script></body></html>

@@ -1,0 +1,2 @@
+# Optional selected network atlas rebuild; ordinary builds use verified artifacts.
+Pillow==13.0.0

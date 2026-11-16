@@ -1,0 +1,7 @@
+{
+  "ships": {
+    "zod": {"url":"http://127.0.0.1:18081","cookies":"/absolute/private/state/zod.cookies","pier":"/absolute/private/piers/zod","admin_command":["/absolute/private/bin/zod-lens-adapter"]},
+    "nec": {"url":"http://127.0.0.1:18082","cookies":"/absolute/private/state/nec.cookies","pier":"/absolute/private/piers/nec","admin_command":["/absolute/private/bin/nec-lens-adapter"]},
+    "bud": {"url":"http://127.0.0.1:18083","cookies":"/absolute/private/state/bud.cookies","pier":"/absolute/private/piers/bud","admin_command":["/absolute/private/bin/bud-lens-adapter"]}
+  }
+}

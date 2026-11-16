@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "mime": "image/png",
+  "width": 64,
+  "height": 16,
+  "packs": {
+    "tiny": {
+      "bytes": 204,
+      "sha256": "8efc78238334ff4827374771c3de364444da1950a71cd559abca77bee58ac1e2",
+      "revision": 1,
+      "path": "/g/x/1/grubbery//1/dungeons/assets/8efc78238334ff4827374771c3de364444da1950a71cd559abca77bee58ac1e2"
+    },
+    "64k": {
+      "bytes": 65536,
+      "sha256": "8ab2daa5157017df03f5c380b04183a2d97cea2d212c97fbe87ba4dd48358762",
+      "revision": 1,
+      "path": "/g/x/1/grubbery//1/dungeons/assets/8ab2daa5157017df03f5c380b04183a2d97cea2d212c97fbe87ba4dd48358762"
+    },
+    "256k": {
+      "bytes": 262144,
+      "sha256": "d6efa95990fba6bbc97b941b56ab6412ba28f25aa1c4f69947a42b4f650f0bde",
+      "revision": 1,
+      "path": "/g/x/1/grubbery//1/dungeons/assets/d6efa95990fba6bbc97b941b56ab6412ba28f25aa1c4f69947a42b4f650f0bde"
+    },
+    "1m": {
+      "bytes": 1048576,
+      "sha256": "1978f9c6241e13ee65c535a9ddc20e1717a18ee49903fc9065bb66229c1a3b42",
+      "revision": 1,
+      "path": "/g/x/1/grubbery//1/dungeons/assets/1978f9c6241e13ee65c535a9ddc20e1717a18ee49903fc9065bb66229c1a3b42"
+    },
+    "hearth": {
+      "sourceSha256": "616816245c31dc0baaa8cdbb1861ef9f525748a1bf4aaf9f017d5740335be236",
+      "sha256": "8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab",
+      "bytes": 10038,
+      "width": 288,
+      "height": 768,
+      "cell": 48,
+      "anchor": [
+        24,
+        42
+      ],
+      "heightPx": 23,
+      "preset": "Wayfarer",
+      "clips": {
+        "stand": {
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "y": 0
+        },
+        "walk": {
+          "frames": 6,
+          "fps": 10,
+          "loop": true,
+          "y": 384
+        }
+      },
+      "license": "../clients/game/licenses/cozyric-original-notice.txt",
+      "builder": "Pillow 13.0.0",
+      "revision": 1,
+      "path": "/g/x/1/grubbery//1/dungeons/assets/8061ec08e879ed31603bf316caf50eea8d08f50a3d5cad734367761afa416dab"
+    }
+  },
+  "sprites": {
+    "terrain/mountain/granite": {
+      "rect": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        15
+      ],
+      "facing": "south",
+      "frames": [
+        0
+      ],
+      "transparent": true,
+      "mode": "outdoor"
+    },
+    "structure/keep/door": {
+      "rect": [
+        16,
+        0,
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        15
+      ],
+      "facing": "south",
+      "frames": [
+        0
+      ],
+      "transparent": true,
+      "mode": "outdoor"
+    },
+    "actor/sentinel/idle": {
+      "rect": [
+        32,
+        0,
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        15
+      ],
+      "facing": "south",
+      "frames": [
+        0
+      ],
+      "transparent": true,
+      "mode": "both"
+    },
+    "interior/floor": {
+      "rect": [
+        48,
+        0,
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        15
+      ],
+      "facing": "south",
+      "frames": [
+        0
+      ],
+      "transparent": true,
+      "mode": "interior"
+    },
+    "actor/wayfarer/stand": {
+      "pack": "hearth",
+      "rect": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        42
+      ],
+      "mode": "both",
+      "facing": "eight-way"
+    },
+    "actor/wayfarer/walk": {
+      "pack": "hearth",
+      "rect": [
+        0,
+        384,
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        42
+      ],
+      "mode": "both",
+      "facing": "eight-way"
+    }
+  }
+}

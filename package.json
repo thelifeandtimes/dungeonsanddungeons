@@ -1,0 +1,14 @@
+{
+  "name": "dungeonsanddungeons-exploration",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "package": "python3 release/judge/package.py",
+    "test": "node --test tests/*.test.mjs clients/game/*.test.mjs design/experiments/exterior-world/world.test.mjs",
+    "build": "python3 dev/build.py",
+    "build:game": "python3 clients/game/build.py"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

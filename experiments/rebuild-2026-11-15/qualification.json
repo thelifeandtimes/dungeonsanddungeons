@@ -1,0 +1,353 @@
+{
+  "frameworkCommit": "ff2b66b58d1ed15f4aecbe7a065559028eb1fb7b",
+  "appVersion": "0.7.2",
+  "scope": "Three same-host disposable Urbit fakes; private HTTPS; Chromium; mobile emulation",
+  "checks": {
+    "durable": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "authenticated foreign admission",
+          "passed": true
+        },
+        {
+          "name": "exact completed HTTP retry deduplicated",
+          "passed": true
+        },
+        {
+          "name": "altered completed identity rejected",
+          "passed": true
+        },
+        {
+          "name": "absent-owner simulator lease granted",
+          "passed": true
+        },
+        {
+          "name": "forged health rejected by pure replay",
+          "passed": true
+        },
+        {
+          "name": "rejected checkpoint did not advance durable tick",
+          "passed": true
+        },
+        {
+          "name": "collision replay preserves position",
+          "passed": true
+        },
+        {
+          "name": "checkpoint HTTP duplicate not reapplied",
+          "passed": true
+        },
+        {
+          "name": "committed incremental home replica applied",
+          "passed": true
+        },
+        {
+          "name": "return committed",
+          "passed": true
+        },
+        {
+          "name": "home receives committed return",
+          "passed": true
+        }
+      ]
+    },
+    "runtimeRestart": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "destination actually stopped",
+          "passed": true
+        },
+        {
+          "name": "home durably queues while destination is offline",
+          "passed": true
+        },
+        {
+          "name": "home nexus reload retains exact pending checkpoint",
+          "passed": true
+        },
+        {
+          "name": "transport absence cannot commit game state",
+          "passed": true
+        },
+        {
+          "name": "checkpoint accepted with a valid recovered lease",
+          "passed": true
+        },
+        {
+          "name": "checkpoint applied exactly once",
+          "passed": true
+        },
+        {
+          "name": "completed checkpoint retry deduplicates",
+          "passed": true
+        },
+        {
+          "name": "home replica catches up after runtime recovery",
+          "passed": true
+        },
+        {
+          "name": "destination snapshot matches recovered checkpoint",
+          "passed": true
+        }
+      ]
+    },
+    "hybridBrowser": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "owner browser absent",
+          "passed": true
+        },
+        {
+          "name": "bud admitted to foreign world",
+          "passed": true
+        },
+        {
+          "name": "visitor receives simulator lease",
+          "passed": true
+        },
+        {
+          "name": "zod admitted to foreign world",
+          "passed": true
+        },
+        {
+          "name": "authenticated live data channel established",
+          "passed": true
+        },
+        {
+          "name": "live collision refused",
+          "passed": true
+        },
+        {
+          "name": "live movement preserves expected position",
+          "passed": true
+        },
+        {
+          "name": "Ames checkpoints and home replication progressed during live movement",
+          "passed": true
+        },
+        {
+          "name": "fortress grounds retain outdoor mode",
+          "passed": true
+        },
+        {
+          "name": "dungeon door changes to shared interior mode",
+          "passed": true
+        },
+        {
+          "name": "interior exploration returns to the same outdoor world",
+          "passed": true
+        },
+        {
+          "name": "returning owner admitted without stealing lease",
+          "passed": true
+        },
+        {
+          "name": "owner initially joins as participant",
+          "passed": true
+        },
+        {
+          "name": "all three participants confirm live movement",
+          "passed": true
+        },
+        {
+          "name": "successor validates final committed checkpoint",
+          "passed": true
+        },
+        {
+          "name": "destination commits simulator handoff",
+          "passed": true
+        },
+        {
+          "name": "new epoch fences previous simulator",
+          "passed": true
+        },
+        {
+          "name": "live movement resumes after handoff",
+          "passed": true
+        },
+        {
+          "name": "forged checkpoint rejected without mutating durable health",
+          "passed": true
+        },
+        {
+          "name": "checkpoint rejection reconciles every participant through a new epoch",
+          "passed": true
+        },
+        {
+          "name": "provisional input accepted before forced simulator loss",
+          "passed": true
+        },
+        {
+          "name": "simulator reload fences old epoch",
+          "passed": true
+        },
+        {
+          "name": "participant reconnects after simulator reload",
+          "passed": true
+        },
+        {
+          "name": "crash recovers committed state and discards provisional suffix",
+          "passed": true
+        },
+        {
+          "name": "accepted provisional rollback is counted",
+          "passed": true
+        },
+        {
+          "name": "participant browser reload resumes persisted admission",
+          "passed": true
+        },
+        {
+          "name": "destination nexus reload resumes durable queues and checkpoint commits",
+          "passed": true
+        },
+        {
+          "name": "selected character atlas acquired from home asset endpoint",
+          "passed": true
+        },
+        {
+          "name": "no browser HTTP requests to another ship",
+          "passed": true
+        },
+        {
+          "name": "bud uses the Hearth 3D renderer",
+          "passed": true
+        },
+        {
+          "name": "bud renderer contains only public shared actors",
+          "passed": true
+        },
+        {
+          "name": "zod uses the Hearth 3D renderer",
+          "passed": true
+        },
+        {
+          "name": "zod renderer contains only public shared actors",
+          "passed": true
+        },
+        {
+          "name": "nec uses the Hearth 3D renderer",
+          "passed": true
+        },
+        {
+          "name": "nec renderer contains only public shared actors",
+          "passed": true
+        },
+        {
+          "name": "no browser runtime errors",
+          "passed": true
+        }
+      ]
+    },
+    "sharedUI": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "visitor joins and hosts through the session UI while owner browser is absent",
+          "passed": true
+        },
+        {
+          "name": "all three ship logins join one world through the polished client",
+          "passed": true
+        },
+        {
+          "name": "all three scenes render in 3D with verified character art",
+          "passed": true
+        },
+        {
+          "name": "tap-to-walk reaches its target and both peers see the actual live movement",
+          "passed": true
+        },
+        {
+          "name": "movement reaches the home ship as a saved replica",
+          "passed": true
+        },
+        {
+          "name": "keyboard collision is visibly rejected without moving the actor",
+          "passed": true
+        },
+        {
+          "name": "keep and dungeon entry/exit work through the world and contextual action button",
+          "passed": true
+        },
+        {
+          "name": "participant reload resumes its saved position and real peer connection",
+          "passed": true
+        },
+        {
+          "name": "landscape phone touch stick sends accepted multiplayer movement",
+          "passed": true
+        },
+        {
+          "name": "landscape drawer retains a usable world and touch targets without horizontal overflow",
+          "passed": true
+        },
+        {
+          "name": "portrait session sheet remains usable",
+          "passed": true
+        },
+        {
+          "name": "UI handoff saves, fences the old host, and resumes movement under the world owner",
+          "passed": true
+        },
+        {
+          "name": "all three players return through the UI and receive durable home receipts",
+          "passed": true
+        },
+        {
+          "name": "no browser runtime errors",
+          "passed": true
+        }
+      ]
+    }
+  },
+  "source": {
+    "sha256": "5b62635b188715a76ca5a8a55591bd048ccb38bae5d4197d24082521c7872304",
+    "ships": [
+      {
+        "ship": "zod",
+        "passed": true,
+        "checks": 35
+      },
+      {
+        "ship": "nec",
+        "passed": true,
+        "checks": 35
+      },
+      {
+        "ship": "bud",
+        "passed": true,
+        "checks": 35
+      }
+    ]
+  },
+  "finalHealth": {
+    "utc": "2026-11-15T16:00:47.307232+00:00",
+    "ships": {
+      "bud": {
+        "httpsIdentity": true,
+        "running": true,
+        "frameworkMountAbsent": true,
+        "pendingRequest": false,
+        "activeExpedition": false
+      },
+      "nec": {
+        "httpsIdentity": true,
+        "running": true,
+        "frameworkMountAbsent": true,
+        "pendingRequest": false,
+        "activeExpedition": false
+      },
+      "zod": {
+        "httpsIdentity": true,
+        "running": true,
+        "frameworkMountAbsent": true,
+        "pendingRequest": false,
+        "activeExpedition": false
+      }
+    }
+  }
+}

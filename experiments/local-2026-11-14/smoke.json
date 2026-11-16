@@ -1,0 +1,346 @@
+[
+  {
+    "check": "pure Hoon rules on home and host",
+    "passed": true
+  },
+  {
+    "check": "unauthenticated state forbidden",
+    "passed": true
+  },
+  {
+    "check": "actual foreign private read and write veto",
+    "passed": true
+  },
+  {
+    "check": "host rejects wall without changing revision",
+    "passed": true
+  },
+  {
+    "check": "rejected command deduplicates",
+    "passed": true
+  },
+  {
+    "check": "same id altered payload rejected",
+    "passed": true
+  },
+  {
+    "check": "host accepts cardinal movement",
+    "passed": true
+  },
+  {
+    "check": "accepted command deduplicates",
+    "passed": true
+  },
+  {
+    "check": "stale revision corrects snapshot",
+    "passed": true
+  },
+  {
+    "check": "invalid direction rejected",
+    "passed": true
+  },
+  {
+    "check": "invalid HTTP envelope rejected",
+    "passed": true
+  },
+  {
+    "check": "fortress boundary keeps outdoor coordinates",
+    "passed": true
+  },
+  {
+    "check": "keep door changes to interior scale",
+    "passed": true
+  },
+  {
+    "check": "dungeon entrance changes mode",
+    "passed": true
+  },
+  {
+    "check": "reload accepted",
+    "passed": true
+  },
+  {
+    "check": "reload accepted",
+    "passed": true
+  },
+  {
+    "check": "reload and fresh snapshot preserve session",
+    "passed": true
+  },
+  {
+    "check": "duplicate after both reloads applies once",
+    "passed": true
+  },
+  {
+    "check": "pending intent survives browser disconnect and home reload",
+    "passed": true
+  },
+  {
+    "check": "retry after lost response is deduplicated",
+    "passed": true
+  },
+  {
+    "check": "dungeon exit restores outdoor door",
+    "passed": true
+  },
+  {
+    "check": "return closes admission",
+    "passed": true
+  },
+  {
+    "check": "remote sprite tiny",
+    "passed": true,
+    "detail": {
+      "status": 200,
+      "bytes": 204,
+      "ms": 329.23611998558044,
+      "sha256": "8efc78238334ff4827374771c3de364444da1950a71cd559abca77bee58ac1e2"
+    }
+  },
+  {
+    "check": "remote sprite 64k",
+    "passed": true,
+    "detail": {
+      "status": 200,
+      "bytes": 65536,
+      "ms": 322.13535509072244,
+      "sha256": "8ab2daa5157017df03f5c380b04183a2d97cea2d212c97fbe87ba4dd48358762"
+    }
+  },
+  {
+    "check": "remote sprite 256k",
+    "passed": true,
+    "detail": {
+      "status": 200,
+      "bytes": 262144,
+      "ms": 317.17275897972286,
+      "sha256": "d6efa95990fba6bbc97b941b56ab6412ba28f25aa1c4f69947a42b4f650f0bde"
+    }
+  },
+  {
+    "check": "remote sprite 1m",
+    "passed": true,
+    "detail": {
+      "status": 200,
+      "bytes": 1048576,
+      "ms": 423.21661091409624,
+      "sha256": "1978f9c6241e13ee65c535a9ddc20e1717a18ee49903fc9065bb66229c1a3b42"
+    }
+  },
+  {
+    "check": "warm ship cache avoids new remote read",
+    "passed": true
+  },
+  {
+    "check": "reject wrong-mark",
+    "passed": true,
+    "detail": {
+      "response": "invalid-payload"
+    }
+  },
+  {
+    "check": "reject malformed",
+    "passed": true,
+    "detail": {
+      "response": "invalid-payload"
+    }
+  },
+  {
+    "check": "reject wrong-digest",
+    "passed": true,
+    "detail": {
+      "response": "invalid-payload"
+    }
+  },
+  {
+    "check": "reject oversized",
+    "passed": true,
+    "detail": {
+      "response": "invalid-payload"
+    }
+  },
+  {
+    "check": "missing revision cancellation",
+    "passed": true
+  },
+  {
+    "check": "asset failures drain bounded work",
+    "passed": true,
+    "detail": {
+      "failures": 12,
+      "cancellations": 4,
+      "cached": 4,
+      "remoteReads": 16,
+      "trace": [
+        {
+          "status": "canceled-or-timeout",
+          "key": "~nec-missing",
+          "digest": "",
+          "transport": "remote-scry",
+          "bytes": 0,
+          "ship": "~nec",
+          "elapsedMs": 500,
+          "path": "/g/x/1/grubbery//1/dungeons/test/missing"
+        },
+        {
+          "status": "invalid-payload",
+          "key": "~nec-oversized",
+          "digest": "",
+          "transport": "remote-scry",
+          "bytes": 1048577,
+          "ship": "~nec",
+          "elapsedMs": 475,
+          "path": "/g/x/1/grubbery//1/dungeons/test/oversized"
+        },
+        {
+          "status": "invalid-payload",
+          "key": "~nec-wrong-digest",
+          "digest": "0x3ca.6aca.89c4.d7f7.fcc1.a1d0.ab3f.6c0a.0573.0d32.6f6b.e910.ee81.c7e8.100e.cf42",
+          "transport": "remote-scry",
+          "bytes": 204,
+          "ship": "~nec",
+          "elapsedMs": 487,
+          "path": "/g/x/1/grubbery//1/dungeons/test/wrong-digest"
+        },
+        {
+          "status": "invalid-payload",
+          "key": "~nec-malformed",
+          "digest": "",
+          "transport": "remote-scry",
+          "bytes": 0,
+          "ship": "~nec",
+          "elapsedMs": 448,
+          "path": "/g/x/1/grubbery//1/dungeons/test/malformed"
+        },
+        {
+          "status": "invalid-payload",
+          "key": "~nec-wrong-mark",
+          "digest": "",
+          "transport": "remote-scry",
+          "bytes": 0,
+          "ship": "~nec",
+          "elapsedMs": 549,
+          "path": "/g/x/1/grubbery//1/dungeons/test/wrong-mark"
+        },
+        {
+          "status": "canceled-or-timeout",
+          "key": "~bud-missing",
+          "digest": "",
+          "transport": "remote-scry",
+          "bytes": 0,
+          "ship": "~bud",
+          "elapsedMs": 1698,
+          "path": "/g/x/1/grubbery//1/dungeons/test/missing"
+        },
+        {
+          "status": "canceled-or-timeout",
+          "key": "~nec-missing",
+          "digest": "",
+          "transport": "remote-scry",
+          "bytes": 0,
+          "ship": "~nec",
+          "elapsedMs": 1437,
+          "path": "/g/x/1/grubbery//1/dungeons/test/missing"
+        },
+        {
+          "status": "canceled-or-timeout",
+          "key": "~nec-missing",
+          "digest": "",
+          "transport": "remote-scry",
+          "bytes": 0,
+          "ship": "~nec",
+          "elapsedMs": 500,
+          "path": "/g/x/1/grubbery//1/dungeons/test/missing"
+        },
+        {
+          "status": "invalid-payload",
+          "key": "~nec-oversized",
+          "digest": "0x6442.647d.002f.a5f4.191a.3db1.e517.d4e7.a804.3783.b69d.1c12.1da8.54a7.db4e.b72c",
+          "transport": "remote-scry",
+          "bytes": 1048577,
+          "ship": "~nec",
+          "elapsedMs": 512,
+          "path": "/g/x/1/grubbery//1/dungeons/test/oversized"
+        },
+        {
+          "status": "invalid-payload",
+          "key": "~nec-wrong-digest",
+          "digest": "0x3ca.6aca.89c4.d7f7.fcc1.a1d0.ab3f.6c0a.0573.0d32.6f6b.e910.ee81.c7e8.100e.cf42",
+          "transport": "remote-scry",
+          "bytes": 204,
+          "ship": "~nec",
+          "elapsedMs": 445,
+          "path": "/g/x/1/grubbery//1/dungeons/test/wrong-digest"
+        },
+        {
+          "status": "invalid-payload",
+          "key": "~nec-malformed",
+          "digest": "",
+          "transport": "remote-scry",
+          "bytes": 0,
+          "ship": "~nec",
+          "elapsedMs": 441,
+          "path": "/g/x/1/grubbery//1/dungeons/test/malformed"
+        },
+        {
+          "status": "invalid-payload",
+          "key": "~nec-wrong-mark",
+          "digest": "",
+          "transport": "remote-scry",
+          "bytes": 0,
+          "ship": "~nec",
+          "elapsedMs": 498,
+          "path": "/g/x/1/grubbery//1/dungeons/test/wrong-mark"
+        },
+        {
+          "status": "ready",
+          "key": "~nec-1m",
+          "digest": "0x423b.1a9c.2266.bb65.90fc.0399.e48e.a117.170e.c2dd.a935.c565.ee13.1e24.c6f9.7819",
+          "transport": "remote-scry",
+          "bytes": 1048576,
+          "ship": "~nec",
+          "elapsedMs": 9863,
+          "path": "/g/x/1/grubbery//1/dungeons/assets/1978f9c6241e13ee65c535a9ddc20e1717a18ee49903fc9065bb66229c1a3b42"
+        },
+        {
+          "status": "ready",
+          "key": "~nec-256k",
+          "digest": "0xde0b.0f65.4f2b.a447.99f6.c4a1.5af2.28ba.1264.ab56.1b94.7bc9.bba6.fb90.59a9.efd6",
+          "transport": "remote-scry",
+          "bytes": 262144,
+          "ship": "~nec",
+          "elapsedMs": 3566,
+          "path": "/g/x/1/grubbery//1/dungeons/assets/d6efa95990fba6bbc97b941b56ab6412ba28f25aa1c4f69947a42b4f650f0bde"
+        },
+        {
+          "status": "ready",
+          "key": "~nec-64k",
+          "digest": "0x6287.3548.dda4.7be8.fb97.2c21.2dea.7cd9.a283.41b0.80c3.f503.df17.7015.a5da.b28a",
+          "transport": "remote-scry",
+          "bytes": 65536,
+          "ship": "~nec",
+          "elapsedMs": 1126,
+          "path": "/g/x/1/grubbery//1/dungeons/assets/8ab2daa5157017df03f5c380b04183a2d97cea2d212c97fbe87ba4dd48358762"
+        },
+        {
+          "status": "ready",
+          "key": "~nec-tiny",
+          "digest": "0xe2c1.8ae5.be77.caab.59d5.1ca7.5019.da44.4436.dec3.7147.3727.48ff.3483.2378.fc8e",
+          "transport": "remote-scry",
+          "bytes": 204,
+          "ship": "~nec",
+          "elapsedMs": 506,
+          "path": "/g/x/1/grubbery//1/dungeons/assets/8efc78238334ff4827374771c3de364444da1950a71cd559abca77bee58ac1e2"
+        }
+      ],
+      "cacheHits": 6,
+      "payloadTransport": "remote-scry-only",
+      "active": 0,
+      "maxActive": 2
+    }
+  },
+  {
+    "check": "movement independent of art",
+    "passed": true
+  }
+]

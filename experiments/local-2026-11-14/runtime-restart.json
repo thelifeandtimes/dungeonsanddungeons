@@ -1,0 +1,101 @@
+{
+  "before": {
+    "timing": {
+      "turn": 0,
+      "serviceMs": 0,
+      "queueDepth": 1,
+      "windowMs": 0,
+      "waitMs": 0,
+      "lateMs": 0,
+      "windowVersion": 1
+    },
+    "hostRevision": 29,
+    "pending": false,
+    "transportAck": true,
+    "host": "~bud",
+    "protocol": 1,
+    "result": {
+      "x": 1,
+      "worldRevision": 61,
+      "revision": 23,
+      "epoch": 2,
+      "accepted": true,
+      "zone": "outdoor",
+      "active": true,
+      "reason": "accepted",
+      "y": 1,
+      "seq": 1
+    },
+    "hostQueue": 0
+  },
+  "command": {
+    "host": "~bud",
+    "epoch": 2,
+    "seq": 2,
+    "expected": 23,
+    "op": "move",
+    "dir": "east"
+  },
+  "outageHTTPStatus": 202,
+  "outageWaitMs": 20808.30941395834,
+  "duringOutage": {
+    "timing": {
+      "turn": 0,
+      "serviceMs": 0,
+      "queueDepth": 1,
+      "windowMs": 0,
+      "waitMs": 0,
+      "lateMs": 0,
+      "windowVersion": 1
+    },
+    "hostRevision": 29,
+    "pending": true,
+    "transportAck": false,
+    "host": "~bud",
+    "protocol": 1,
+    "result": {
+      "x": 1,
+      "worldRevision": 61,
+      "revision": 23,
+      "epoch": 2,
+      "accepted": true,
+      "zone": "outdoor",
+      "active": true,
+      "reason": "accepted",
+      "y": 1,
+      "seq": 1
+    },
+    "hostQueue": 0
+  },
+  "afterRecovery": {
+    "timing": {
+      "turn": 0,
+      "serviceMs": 0,
+      "queueDepth": 1,
+      "windowMs": 0,
+      "waitMs": 0,
+      "lateMs": 0,
+      "windowVersion": 1
+    },
+    "hostRevision": 29,
+    "pending": false,
+    "transportAck": true,
+    "host": "~bud",
+    "protocol": 1,
+    "result": {
+      "x": 2,
+      "worldRevision": 62,
+      "revision": 24,
+      "epoch": 2,
+      "accepted": true,
+      "zone": "outdoor",
+      "active": true,
+      "reason": "accepted",
+      "y": 1,
+      "seq": 2
+    },
+    "hostQueue": 0
+  },
+  "recoveryFromStartMs": 49016.132166958414,
+  "deduplicatedAfterRuntimeRestart": true
+}

@@ -1,0 +1,30 @@
+{
+  "dateUTC": "2026-11-14",
+  "cpu": "AMD Ryzen Threadripper 9970X, 32 cores / 64 threads",
+  "osKernel": "7.2.15-1-omarchy",
+  "architecture": "x86_64",
+  "python": "3.15.2",
+  "topology": "Three distinct fake galaxies in one isolated project network namespace on one Linux host; host-loopback HTTP client; fake Ames/Mesa only",
+  "limitsPerShip": {
+    "memoryBytes": 4294967296,
+    "cpuCores": 2
+  },
+  "baseKelvin": [
+    "zuse",
+    408
+  ],
+  "runtime": "4.6-5a7614f",
+  "framework": "ff2b66b58d1ed15f4aecbe7a065559028eb1fb7b",
+  "privateHTTPS": "three dedicated private-tailnet mappings, existing mappings preserved",
+  "anotherDeviceVerified": false,
+  "gameCommit": "d05ced8",
+  "appVersion": "0.4.6",
+  "node": "v26.13.0",
+  "samplePlan": {
+    "explicitTrialSamples": 100,
+    "scheduledTrialSamples": 60,
+    "planned1000CommandQualificationComplete": false
+  },
+  "finalReviewAppVersion": "0.4.7",
+  "finalReviewChanges": "Client-only atlas metadata/scaling/late-decode and walking instructions; Hoon unchanged from measured 0.4.6"
+}

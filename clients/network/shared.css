@@ -1,0 +1,40 @@
+.shared-shell .world{background:#172322}
+.shared-shell .shared-title{font:600 17px Georgia,serif;letter-spacing:.03em;color:#efe1bc}
+.shared-shell .shared-status{font-size:12px;line-height:1.5;color:#d2d8c8}
+.shared-shell .shared-status[data-state="paused"]{color:#efb89e}
+.shared-shell .shared-status[data-state="saved"]{color:#b8d5ad}
+.shared-shell .session-summary{padding:10px 12px;background:var(--hud);border:1px solid var(--hud-edge);border-radius:8px}
+.shared-shell .session-summary strong,.shared-shell .session-summary small{display:block}
+.shared-shell .shared-roster{list-style:none;padding:0;display:grid;gap:8px}
+.shared-shell .shared-roster li{border-left:3px solid #9dbbab;padding:5px 10px;background:#ffffff06;font-size:13px}
+.shared-shell .shared-roster small{display:block;color:#b8c5b4}
+.shared-shell #notice{font-size:12px;line-height:1.5;margin:0;max-width:260px;background:var(--hud);border-radius:6px;padding:6px 9px}
+.shared-shell #notice:empty{display:none}
+.shared-shell .shared-help{max-width:500px;font-size:13px}
+.shared-shell .shared-lobby{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;max-width:400px;width:calc(100% - 40px);padding:24px;border:1px solid #909779;border-radius:12px;background:#182625f2;box-shadow:0 16px 60px #0008}
+.shared-shell .shared-lobby h1{font-size:27px;margin:0 0 12px}
+.shared-shell .shared-lobby p{font-size:14px}
+.shared-shell .shared-lobby button{width:100%}
+.shared-shell .shared-dpad{display:grid;grid-template-columns:repeat(3,44px);gap:5px;justify-content:center}
+.shared-shell .shared-dpad button{min-width:44px;min-height:44px}
+.shared-shell .shared-dpad [data-dir=north]{grid-column:2}
+.shared-shell .shared-dpad [data-dir=west]{grid-column:1}
+.shared-shell .shared-dpad [data-dir=east]{grid-column:3;grid-row:2}
+.shared-shell .shared-dpad [data-dir=south]{grid-column:2;grid-row:2}
+.shared-shell .stick{display:block}
+.shared-shell .shared-player-labels{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.shared-shell .shared-player-labels span{position:absolute;left:0;top:0;transform:translate(-50%,-100%);padding:2px 6px;background:#142120d9;border:1px solid #9bc3ce66;border-radius:5px;font:11px system-ui;white-space:nowrap;color:#d9edf0}
+.shared-shell .shared-player-labels .self{color:#ffe3a0;border-color:#d8b56999}
+.shared-shell .shared-caption{font-size:11px;color:#c8cdbd;line-height:1.5}
+.shared-shell .shared-diagnostics{font:11px monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.shared-shell .hub:disabled{opacity:.55}
+@media(max-width:950px) and (orientation:landscape){.shared-shell .hud-tl{width:205px}.shared-shell .session-summary{padding:6px 9px}.shared-shell .shared-title{font-size:14px}.shared-shell #notice{font-size:11px}.shared-shell .shared-player-labels span{font-size:10px}}
+@media(orientation:portrait) and (max-width:650px){.shared-shell .hud-tr{top:75px}.shared-shell .shared-lobby{top:45%}}
+/* Shared exploration has no local game's bottom menu rail. Keep its session
+   handle available in portrait, including after rotating a landscape session. */
+@media(orientation:portrait) and (max-width:760px){#game:not(.drawer-open) .shared-shell .menu-handle{display:flex}}
+
+.shared-shell .minimap-button[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px #dfbd7e33}
+.shared-shell .shared-destinations{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.shared-shell .shared-destinations button{text-align:left;padding:12px;color:#efe1bc;background:#2a3730;border-color:#52614b}
+.shared-shell .shared-destinations small{display:block;margin-top:5px;color:#aebdac;font-size:11px}

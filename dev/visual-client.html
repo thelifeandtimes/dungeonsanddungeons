@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hearth rendering fixture · no ship connection</title>
+<link rel="stylesheet" href="/clients/game/style.css"><link rel="stylesheet" href="/clients/network/shared.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<main id="game"><div class="shell shared-shell"><section id="stage" class="world">
+<div class="hud hud-tl"><div class="session-summary"><strong>The Hearth · rendering fixture</strong><small>No ship connection or saved game</small></div></div>
+<div class="hud hud-tr"><select id="zone" aria-label="Room"><option>outdoor</option><option>keep</option><option>dungeon</option></select><button id="overview">Whole room / follow</button></div>
+<div class="hud hud-bl"><button id="move">Received step east</button></div>
+</section></div></main>
+<script type="module">
+import {createRenderer} from '/clients/game/renderer.mjs';
+import {NetworkArt} from '/clients/network/assets.mjs';
+import {makeView,project} from '/clients/network/presentation.mjs';
+import {actor,move} from '/clients/network/rules.mjs';
+const environment=await (await fetch('/clients/game/assets/art.json')).json(),art=new NetworkArt({base:'/fixture'});
+await art.init();await art.focus('~nec');
+const client={home:{our:'~zod'},state:{version:2,map:2,epoch:1,tick:1,players:{'~zod':{...actor('a'.repeat(32)),x:16,y:19},'~nec':{...actor('b'.repeat(32)),x:10,y:16},'~bud':{...actor('c'.repeat(32)),x:25,y:16}}}},view=makeView(),errors=[];
+const update=()=>project(view,client,1);update();
+const sprites={sheet:async(_,clip)=>art.sheet(clip),equipment:()=>({}),draw:art.drawSprite,stats:()=>({verifiedAtlases:art.cache.size})};
+const renderer=await createRenderer(document.querySelector('#stage'),environment,sprites,{getState:()=>view,onError:e=>errors.push(e),onStats:s=>window.fixture.stats=s});
+window.fixture={renderer,view,client,errors,art,update,ready:true};
+document.querySelector('#zone').onchange=e=>{for(const p of Object.values(client.state.players))Object.assign(p,{zone:e.target.value,x:4,y:4,seq:p.seq+1});update();};
+document.querySelector('#overview').onclick=()=>view.settings.overview=!view.settings.overview;
+document.querySelector('#move').onclick=()=>{const p=client.state.players['~zod'],result=move(p,{op:'move',dir:'east'});client.state.players['~zod']={...result.actor,seq:p.seq+1};update();};
+</script></html>

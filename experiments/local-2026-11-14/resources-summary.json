@@ -1,0 +1,26 @@
+{
+  "zod": {
+    "samples": 113,
+    "cpuMedianPercent": 14.65,
+    "cpuMaxPercent": 38.81,
+    "memoryFirstMiB": 159.7,
+    "memoryLastMiB": 161.0,
+    "memoryMaxMiB": 170.4
+  },
+  "nec": {
+    "samples": 113,
+    "cpuMedianPercent": 37.21,
+    "cpuMaxPercent": 87.53,
+    "memoryFirstMiB": 373.0,
+    "memoryLastMiB": 374.7,
+    "memoryMaxMiB": 384.8
+  },
+  "bud": {
+    "samples": 113,
+    "cpuMedianPercent": 70.46,
+    "cpuMaxPercent": 97.64,
+    "memoryFirstMiB": 156.7,
+    "memoryLastMiB": 159.6,
+    "memoryMaxMiB": 167.9
+  }
+}

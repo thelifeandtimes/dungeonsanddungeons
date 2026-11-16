@@ -1,0 +1,3750 @@
+{
+  "protocol": 2,
+  "map": 2,
+  "cases": [
+    {
+      "name": "wall consumes sequence without movement",
+      "world": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "tick": 0,
+        "players": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 2,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          }
+        }
+      },
+      "batch": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "baseTick": 0,
+        "endTick": 1,
+        "inputs": [
+          {
+            "tick": 1,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "op": "move",
+            "dir": "west"
+          }
+        ],
+        "claim": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 2,
+            "y": 4,
+            "seq": 1,
+            "hp": 100
+          }
+        }
+      },
+      "reason": "accepted"
+    },
+    {
+      "name": "move east and west",
+      "world": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "tick": 0,
+        "players": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          }
+        }
+      },
+      "batch": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "baseTick": 0,
+        "endTick": 2,
+        "inputs": [
+          {
+            "tick": 1,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 2,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 2,
+            "op": "move",
+            "dir": "west"
+          }
+        ],
+        "claim": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 2,
+            "hp": 100
+          }
+        }
+      },
+      "reason": "accepted"
+    },
+    {
+      "name": "keep door changes mode at the physical entrance",
+      "world": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "tick": 0,
+        "players": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          }
+        }
+      },
+      "batch": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "baseTick": 0,
+        "endTick": 7,
+        "inputs": [
+          {
+            "tick": 1,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 2,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 2,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 3,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 3,
+            "op": "move",
+            "dir": "south"
+          },
+          {
+            "tick": 4,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 4,
+            "op": "move",
+            "dir": "south"
+          },
+          {
+            "tick": 5,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 5,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 6,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 6,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 7,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 7,
+            "op": "enter",
+            "dir": ""
+          }
+        ],
+        "claim": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 8,
+            "y": 6,
+            "seq": 7,
+            "hp": 100
+          }
+        }
+      },
+      "reason": "accepted"
+    },
+    {
+      "name": "dungeon return uses the same interior scale",
+      "world": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "tick": 0,
+        "players": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          }
+        }
+      },
+      "batch": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "baseTick": 0,
+        "endTick": 13,
+        "inputs": [
+          {
+            "tick": 1,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 2,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 2,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 3,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 3,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 4,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 4,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 5,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 5,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 6,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 6,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 7,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 7,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 8,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 8,
+            "op": "move",
+            "dir": "south"
+          },
+          {
+            "tick": 9,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 9,
+            "op": "move",
+            "dir": "south"
+          },
+          {
+            "tick": 10,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 10,
+            "op": "enter",
+            "dir": ""
+          },
+          {
+            "tick": 11,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 11,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 12,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 12,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 13,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 13,
+            "op": "exit",
+            "dir": ""
+          }
+        ],
+        "claim": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 11,
+            "y": 6,
+            "seq": 13,
+            "hp": 100
+          }
+        }
+      },
+      "reason": "accepted"
+    },
+    {
+      "name": "unsupported health mutation rejected as an input",
+      "world": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "tick": 0,
+        "players": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          }
+        }
+      },
+      "batch": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "baseTick": 0,
+        "endTick": 1,
+        "inputs": [
+          {
+            "tick": 1,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "op": "set-health",
+            "dir": ""
+          }
+        ],
+        "claim": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 1,
+            "hp": 100
+          }
+        }
+      },
+      "reason": "accepted"
+    },
+    {
+      "name": "return deactivates expedition",
+      "world": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "tick": 0,
+        "players": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          }
+        }
+      },
+      "batch": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "baseTick": 0,
+        "endTick": 1,
+        "inputs": [
+          {
+            "tick": 1,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "op": "return",
+            "dir": ""
+          }
+        ],
+        "claim": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": false,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 1,
+            "hp": 100
+          }
+        }
+      },
+      "reason": "accepted"
+    },
+    {
+      "name": "forged health cannot commit",
+      "world": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "tick": 0,
+        "players": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          }
+        }
+      },
+      "batch": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "baseTick": 0,
+        "endTick": 1,
+        "inputs": [],
+        "claim": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 0,
+            "hp": 101
+          }
+        }
+      },
+      "reason": "claim-mismatch"
+    },
+    {
+      "name": "old simulator epoch cannot commit",
+      "world": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "tick": 0,
+        "players": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          }
+        }
+      },
+      "batch": {
+        "version": 2,
+        "map": 2,
+        "epoch": 0,
+        "baseTick": 0,
+        "endTick": 1,
+        "inputs": [],
+        "claim": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          }
+        }
+      },
+      "reason": "stale-epoch"
+    },
+    {
+      "name": "unsaved batch duration is bounded",
+      "world": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "tick": 0,
+        "players": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          }
+        }
+      },
+      "batch": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "baseTick": 0,
+        "endTick": 41,
+        "inputs": [],
+        "claim": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          }
+        }
+      },
+      "reason": "invalid-tick-range"
+    },
+    {
+      "name": "duplicate input replay retains one movement",
+      "world": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "tick": 0,
+        "players": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          }
+        }
+      },
+      "batch": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "baseTick": 0,
+        "endTick": 2,
+        "inputs": [
+          {
+            "tick": 1,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 2,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "op": "move",
+            "dir": "east"
+          }
+        ],
+        "claim": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 5,
+            "y": 4,
+            "seq": 1,
+            "hp": 100
+          }
+        }
+      },
+      "reason": "accepted"
+    },
+    {
+      "name": "changed duplicate input is rejected",
+      "world": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "tick": 0,
+        "players": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          }
+        }
+      },
+      "batch": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "baseTick": 0,
+        "endTick": 2,
+        "inputs": [
+          {
+            "tick": 1,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 2,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "op": "move",
+            "dir": "west"
+          }
+        ],
+        "claim": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 7,
+            "y": 4,
+            "seq": 1,
+            "hp": 100
+          }
+        }
+      },
+      "reason": "id-conflict"
+    },
+    {
+      "name": "sequence gap is rejected",
+      "world": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "tick": 0,
+        "players": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          }
+        }
+      },
+      "batch": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "baseTick": 0,
+        "endTick": 1,
+        "inputs": [
+          {
+            "tick": 1,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 2,
+            "op": "move",
+            "dir": "east"
+          }
+        ],
+        "claim": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 7,
+            "y": 4,
+            "seq": 2,
+            "hp": 100
+          }
+        }
+      },
+      "reason": "sequence-gap"
+    },
+    {
+      "name": "one input per actor per tick",
+      "world": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "tick": 0,
+        "players": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          }
+        }
+      },
+      "batch": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "baseTick": 0,
+        "endTick": 2,
+        "inputs": [
+          {
+            "tick": 1,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 1,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 2,
+            "op": "move",
+            "dir": "east"
+          }
+        ],
+        "claim": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 10,
+            "y": 4,
+            "seq": 2,
+            "hp": 100
+          }
+        }
+      },
+      "reason": "actor-tick-budget"
+    },
+    {
+      "name": "eight actors fill the 256-input checkpoint budget",
+      "world": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "tick": 0,
+        "players": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          },
+          "~zod": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          },
+          "~nec": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          },
+          "~wes": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          },
+          "~sev": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          },
+          "~per": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          },
+          "~sut": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          },
+          "~let": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          }
+        }
+      },
+      "batch": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "baseTick": 0,
+        "endTick": 32,
+        "inputs": [
+          {
+            "tick": 1,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 1,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 1,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 1,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 1,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 1,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 1,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 1,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 2,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 2,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 2,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 2,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 2,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 2,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 2,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 2,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 2,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 2,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 2,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 2,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 2,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 2,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 2,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 2,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 3,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 3,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 3,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 3,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 3,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 3,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 3,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 3,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 3,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 3,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 3,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 3,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 3,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 3,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 3,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 3,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 4,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 4,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 4,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 4,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 4,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 4,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 4,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 4,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 4,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 4,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 4,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 4,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 4,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 4,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 4,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 4,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 5,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 5,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 5,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 5,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 5,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 5,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 5,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 5,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 5,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 5,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 5,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 5,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 5,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 5,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 5,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 5,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 6,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 6,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 6,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 6,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 6,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 6,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 6,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 6,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 6,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 6,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 6,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 6,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 6,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 6,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 6,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 6,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 7,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 7,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 7,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 7,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 7,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 7,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 7,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 7,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 7,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 7,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 7,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 7,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 7,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 7,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 7,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 7,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 8,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 8,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 8,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 8,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 8,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 8,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 8,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 8,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 8,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 8,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 8,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 8,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 8,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 8,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 8,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 8,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 9,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 9,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 9,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 9,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 9,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 9,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 9,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 9,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 9,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 9,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 9,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 9,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 9,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 9,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 9,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 9,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 10,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 10,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 10,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 10,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 10,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 10,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 10,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 10,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 10,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 10,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 10,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 10,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 10,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 10,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 10,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 10,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 11,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 11,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 11,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 11,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 11,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 11,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 11,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 11,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 11,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 11,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 11,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 11,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 11,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 11,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 11,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 11,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 12,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 12,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 12,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 12,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 12,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 12,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 12,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 12,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 12,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 12,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 12,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 12,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 12,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 12,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 12,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 12,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 13,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 13,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 13,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 13,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 13,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 13,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 13,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 13,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 13,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 13,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 13,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 13,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 13,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 13,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 13,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 13,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 14,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 14,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 14,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 14,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 14,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 14,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 14,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 14,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 14,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 14,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 14,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 14,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 14,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 14,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 14,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 14,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 15,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 15,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 15,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 15,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 15,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 15,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 15,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 15,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 15,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 15,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 15,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 15,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 15,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 15,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 15,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 15,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 16,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 16,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 16,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 16,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 16,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 16,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 16,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 16,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 16,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 16,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 16,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 16,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 16,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 16,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 16,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 16,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 17,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 17,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 17,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 17,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 17,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 17,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 17,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 17,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 17,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 17,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 17,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 17,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 17,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 17,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 17,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 17,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 18,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 18,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 18,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 18,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 18,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 18,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 18,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 18,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 18,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 18,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 18,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 18,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 18,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 18,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 18,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 18,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 19,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 19,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 19,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 19,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 19,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 19,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 19,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 19,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 19,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 19,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 19,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 19,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 19,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 19,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 19,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 19,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 20,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 20,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 20,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 20,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 20,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 20,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 20,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 20,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 20,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 20,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 20,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 20,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 20,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 20,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 20,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 20,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 21,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 21,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 21,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 21,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 21,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 21,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 21,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 21,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 21,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 21,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 21,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 21,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 21,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 21,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 21,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 21,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 22,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 22,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 22,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 22,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 22,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 22,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 22,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 22,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 22,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 22,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 22,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 22,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 22,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 22,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 22,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 22,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 23,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 23,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 23,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 23,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 23,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 23,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 23,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 23,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 23,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 23,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 23,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 23,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 23,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 23,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 23,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 23,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 24,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 24,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 24,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 24,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 24,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 24,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 24,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 24,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 24,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 24,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 24,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 24,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 24,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 24,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 24,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 24,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 25,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 25,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 25,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 25,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 25,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 25,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 25,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 25,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 25,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 25,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 25,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 25,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 25,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 25,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 25,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 25,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 26,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 26,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 26,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 26,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 26,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 26,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 26,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 26,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 26,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 26,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 26,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 26,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 26,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 26,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 26,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 26,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 27,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 27,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 27,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 27,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 27,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 27,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 27,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 27,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 27,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 27,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 27,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 27,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 27,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 27,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 27,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 27,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 28,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 28,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 28,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 28,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 28,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 28,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 28,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 28,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 28,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 28,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 28,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 28,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 28,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 28,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 28,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 28,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 29,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 29,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 29,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 29,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 29,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 29,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 29,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 29,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 29,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 29,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 29,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 29,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 29,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 29,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 29,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 29,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 30,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 30,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 30,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 30,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 30,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 30,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 30,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 30,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 30,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 30,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 30,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 30,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 30,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 30,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 30,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 30,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 31,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 31,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 31,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 31,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 31,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 31,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 31,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 31,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 31,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 31,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 31,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 31,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 31,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 31,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 31,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 31,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "tick": 32,
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 32,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 32,
+            "ship": "~let",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 32,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 32,
+            "ship": "~nec",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 32,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 32,
+            "ship": "~per",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 32,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 32,
+            "ship": "~sev",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 32,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 32,
+            "ship": "~sut",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 32,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 32,
+            "ship": "~wes",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 32,
+            "op": "move",
+            "dir": "west"
+          },
+          {
+            "tick": 32,
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 32,
+            "op": "move",
+            "dir": "west"
+          }
+        ],
+        "claim": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 14,
+            "y": 4,
+            "seq": 32,
+            "hp": 100
+          },
+          "~let": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 2,
+            "y": 4,
+            "seq": 32,
+            "hp": 100
+          },
+          "~nec": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 12,
+            "y": 4,
+            "seq": 32,
+            "hp": 100
+          },
+          "~per": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 3,
+            "y": 4,
+            "seq": 32,
+            "hp": 100
+          },
+          "~sev": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 10,
+            "y": 4,
+            "seq": 32,
+            "hp": 100
+          },
+          "~sut": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 8,
+            "y": 4,
+            "seq": 32,
+            "hp": 100
+          },
+          "~wes": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 6,
+            "y": 4,
+            "seq": 32,
+            "hp": 100
+          },
+          "~zod": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 32,
+            "hp": 100
+          }
+        }
+      },
+      "reason": "accepted"
+    },
+    {
+      "name": "one metre step remains inside the old coarse tile",
+      "world": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "tick": 0,
+        "players": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          }
+        }
+      },
+      "batch": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "baseTick": 0,
+        "endTick": 1,
+        "inputs": [
+          {
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "tick": 1,
+            "op": "move",
+            "dir": "east"
+          }
+        ],
+        "claim": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 5,
+            "y": 4,
+            "seq": 1,
+            "hp": 100
+          }
+        }
+      },
+      "reason": "accepted"
+    },
+    {
+      "name": "table footprint spans multiple cells",
+      "world": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "tick": 0,
+        "players": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 19,
+            "y": 11,
+            "seq": 0,
+            "hp": 100
+          }
+        }
+      },
+      "batch": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "baseTick": 0,
+        "endTick": 1,
+        "inputs": [
+          {
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "tick": 1,
+            "op": "move",
+            "dir": "south"
+          }
+        ],
+        "claim": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 19,
+            "y": 11,
+            "seq": 1,
+            "hp": 100
+          }
+        }
+      },
+      "reason": "accepted"
+    },
+    {
+      "name": "door frame pillar blocks walking",
+      "world": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "tick": 0,
+        "players": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 14,
+            "y": 10,
+            "seq": 0,
+            "hp": 100
+          }
+        }
+      },
+      "batch": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "baseTick": 0,
+        "endTick": 1,
+        "inputs": [
+          {
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "tick": 1,
+            "op": "move",
+            "dir": "east"
+          }
+        ],
+        "claim": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 14,
+            "y": 10,
+            "seq": 1,
+            "hp": 100
+          }
+        }
+      },
+      "reason": "accepted"
+    },
+    {
+      "name": "wide keep doorstep admits from its side",
+      "world": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "tick": 0,
+        "players": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 15,
+            "y": 11,
+            "seq": 0,
+            "hp": 100
+          }
+        }
+      },
+      "batch": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "baseTick": 0,
+        "endTick": 1,
+        "inputs": [
+          {
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "tick": 1,
+            "op": "enter",
+            "dir": ""
+          }
+        ],
+        "claim": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "keep",
+            "x": 4,
+            "y": 4,
+            "seq": 1,
+            "hp": 100
+          }
+        }
+      },
+      "reason": "accepted"
+    },
+    {
+      "name": "wide dungeon doorstep admits from its side",
+      "world": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "tick": 0,
+        "players": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 26,
+            "y": 11,
+            "seq": 0,
+            "hp": 100
+          }
+        }
+      },
+      "batch": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "baseTick": 0,
+        "endTick": 1,
+        "inputs": [
+          {
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "tick": 1,
+            "op": "enter",
+            "dir": ""
+          }
+        ],
+        "claim": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "dungeon",
+            "x": 4,
+            "y": 4,
+            "seq": 1,
+            "hp": 100
+          }
+        }
+      },
+      "reason": "accepted"
+    },
+    {
+      "name": "wide interior doorstep exits from its side",
+      "world": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "tick": 0,
+        "players": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "keep",
+            "x": 3,
+            "y": 5,
+            "seq": 0,
+            "hp": 100
+          }
+        }
+      },
+      "batch": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "baseTick": 0,
+        "endTick": 1,
+        "inputs": [
+          {
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "tick": 1,
+            "op": "exit",
+            "dir": ""
+          }
+        ],
+        "claim": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 16,
+            "y": 10,
+            "seq": 1,
+            "hp": 100
+          }
+        }
+      },
+      "reason": "accepted"
+    },
+    {
+      "name": "old coarse coordinates are not a door",
+      "world": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "tick": 0,
+        "players": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 5,
+            "y": 3,
+            "seq": 0,
+            "hp": 100
+          }
+        }
+      },
+      "batch": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "baseTick": 0,
+        "endTick": 1,
+        "inputs": [
+          {
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "tick": 1,
+            "op": "enter",
+            "dir": ""
+          }
+        ],
+        "claim": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 5,
+            "y": 3,
+            "seq": 1,
+            "hp": 100
+          }
+        }
+      },
+      "reason": "accepted"
+    },
+    {
+      "name": "old protocol cannot checkpoint into the fine grid",
+      "world": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "tick": 0,
+        "players": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 5,
+            "y": 3,
+            "seq": 0,
+            "hp": 100
+          }
+        }
+      },
+      "batch": {
+        "version": 1,
+        "map": 1,
+        "epoch": 1,
+        "baseTick": 0,
+        "endTick": 1,
+        "inputs": [
+          {
+            "ship": "~bud",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "tick": 1,
+            "op": "enter",
+            "dir": ""
+          }
+        ],
+        "claim": {
+          "~bud": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 5,
+            "y": 3,
+            "seq": 1,
+            "hp": 100
+          }
+        }
+      },
+      "reason": "version-mismatch"
+    },
+    {
+      "name": "occupied neighbour blocks a step",
+      "world": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "tick": 0,
+        "players": {
+          "~zod": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          },
+          "~nec": {
+            "session": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "active": true,
+            "zone": "outdoor",
+            "x": 5,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          }
+        }
+      },
+      "batch": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "baseTick": 0,
+        "endTick": 1,
+        "inputs": [
+          {
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "tick": 1,
+            "op": "move",
+            "dir": "east"
+          }
+        ],
+        "claim": {
+          "~nec": {
+            "session": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "active": true,
+            "zone": "outdoor",
+            "x": 5,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          },
+          "~zod": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 1,
+            "hp": 100
+          }
+        }
+      },
+      "reason": "accepted"
+    },
+    {
+      "name": "two players contest one cell in deterministic input order",
+      "world": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "tick": 0,
+        "players": {
+          "~zod": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          },
+          "~nec": {
+            "session": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "active": true,
+            "zone": "outdoor",
+            "x": 6,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          }
+        }
+      },
+      "batch": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "baseTick": 0,
+        "endTick": 1,
+        "inputs": [
+          {
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "tick": 1,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "ship": "~nec",
+            "session": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "seq": 1,
+            "tick": 1,
+            "op": "move",
+            "dir": "west"
+          }
+        ],
+        "claim": {
+          "~nec": {
+            "session": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "active": true,
+            "zone": "outdoor",
+            "x": 6,
+            "y": 4,
+            "seq": 1,
+            "hp": 100
+          },
+          "~zod": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 5,
+            "y": 4,
+            "seq": 1,
+            "hp": 100
+          }
+        }
+      },
+      "reason": "accepted"
+    },
+    {
+      "name": "vacated cell becomes walkable",
+      "world": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "tick": 0,
+        "players": {
+          "~zod": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 4,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          },
+          "~nec": {
+            "session": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "active": true,
+            "zone": "outdoor",
+            "x": 5,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          }
+        }
+      },
+      "batch": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "baseTick": 0,
+        "endTick": 1,
+        "inputs": [
+          {
+            "ship": "~nec",
+            "session": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "seq": 1,
+            "tick": 1,
+            "op": "move",
+            "dir": "east"
+          },
+          {
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "tick": 1,
+            "op": "move",
+            "dir": "east"
+          }
+        ],
+        "claim": {
+          "~nec": {
+            "session": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "active": true,
+            "zone": "outdoor",
+            "x": 6,
+            "y": 4,
+            "seq": 1,
+            "hp": 100
+          },
+          "~zod": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 5,
+            "y": 4,
+            "seq": 1,
+            "hp": 100
+          }
+        }
+      },
+      "reason": "accepted"
+    },
+    {
+      "name": "crowded entrance stays in the source room",
+      "world": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "tick": 0,
+        "players": {
+          "~zod": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 16,
+            "y": 10,
+            "seq": 0,
+            "hp": 100
+          },
+          "~nec": {
+            "session": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "active": true,
+            "zone": "keep",
+            "x": 4,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          }
+        }
+      },
+      "batch": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "baseTick": 0,
+        "endTick": 1,
+        "inputs": [
+          {
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "tick": 1,
+            "op": "enter",
+            "dir": ""
+          }
+        ],
+        "claim": {
+          "~nec": {
+            "session": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "active": true,
+            "zone": "keep",
+            "x": 4,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          },
+          "~zod": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "outdoor",
+            "x": 16,
+            "y": 10,
+            "seq": 1,
+            "hp": 100
+          }
+        }
+      },
+      "reason": "accepted"
+    },
+    {
+      "name": "crowded exit stays indoors",
+      "world": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "tick": 0,
+        "players": {
+          "~zod": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "keep",
+            "x": 4,
+            "y": 4,
+            "seq": 0,
+            "hp": 100
+          },
+          "~nec": {
+            "session": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "active": true,
+            "zone": "outdoor",
+            "x": 16,
+            "y": 10,
+            "seq": 0,
+            "hp": 100
+          }
+        }
+      },
+      "batch": {
+        "version": 2,
+        "map": 2,
+        "epoch": 1,
+        "baseTick": 0,
+        "endTick": 1,
+        "inputs": [
+          {
+            "ship": "~zod",
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "tick": 1,
+            "op": "exit",
+            "dir": ""
+          }
+        ],
+        "claim": {
+          "~nec": {
+            "session": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "active": true,
+            "zone": "outdoor",
+            "x": 16,
+            "y": 10,
+            "seq": 0,
+            "hp": 100
+          },
+          "~zod": {
+            "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "active": true,
+            "zone": "keep",
+            "x": 4,
+            "y": 4,
+            "seq": 1,
+            "hp": 100
+          }
+        }
+      },
+      "reason": "accepted"
+    }
+  ]
+}

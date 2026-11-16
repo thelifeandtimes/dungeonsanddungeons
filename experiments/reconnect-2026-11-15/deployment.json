@@ -1,0 +1,54 @@
+{
+  "appVersion": "0.7.3",
+  "sourceSha256": "1450bef564235652c29fff7d02ccf6a0e31ca74285ab8b73af3b6eff6c33e309",
+  "installedShips": [
+    {
+      "ship": "zod",
+      "passed": true,
+      "checks": 35
+    },
+    {
+      "ship": "nec",
+      "passed": true,
+      "checks": 35
+    },
+    {
+      "ship": "bud",
+      "passed": true,
+      "checks": 35
+    }
+  ],
+  "deploymentPreservedState": {
+    "bud": {
+      "worldUnchanged": true,
+      "replicaUnchanged": true,
+      "pending": false
+    },
+    "nec": {
+      "worldUnchanged": true,
+      "replicaUnchanged": true,
+      "pending": false
+    },
+    "zod": {
+      "worldUnchanged": true,
+      "replicaUnchanged": true,
+      "pending": false
+    }
+  },
+  "dedicatedHost": {
+    "hostShip": "~bud",
+    "worldShip": "~nec",
+    "running": true,
+    "hosting": true,
+    "paused": null,
+    "routing": {
+      "numericCandidates": 16,
+      "tailnetCandidates": 4
+    }
+  },
+  "phoneVerification": {
+    "source": "User confirmation",
+    "result": "Movement works normally",
+    "setup": "Separate tabs on one phone for zod and nec, with bud reserved as the dedicated simulator"
+  }
+}

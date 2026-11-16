@@ -1,0 +1,52 @@
+{
+  "grubbery": {
+    "repository": "https://github.com/nisfeb/grubbery.git",
+    "branchContext": "dist/single-release",
+    "commit": "ff2b66b58d1ed15f4aecbe7a065559028eb1fb7b",
+    "license": "MIT"
+  },
+  "vere": {
+    "version": "4.6-5a7614f",
+    "ociImage": "docker.io/tloncorp/vere@sha256:47fbcf0710ded939931ce3c6408864cee5e8848c5765da0b51a90ca0b1ab1afd",
+    "commit": "5a7614f69bbc783736b08965fdc0a2534bb42e82"
+  },
+  "pill": {
+    "url": "https://bootstrap.urbit.org/urbit-v4.6.pill?generation=1790171686269740",
+    "sha256": "f8b08c53dd6d0aa9c4f7654f0a7bcd11e94089222888a3c99c0a10eedcbb377b",
+    "bytes": 217421172,
+    "baseKelvin": [
+      "zuse",
+      408
+    ],
+    "observedEyreSourceSha256": "34353e2ddfd226a2603f49904ea159053757df0de2099edd459c0ebd3d54e906"
+  },
+  "wireProtocol": 1,
+  "savedStateSchema": 2,
+  "tools": {
+    "node": ">=22",
+    "python": ">=3.11",
+    "browserTest": "Chromium with DevTools protocol (optional)"
+  },
+  "qualification": "Peer transport measured on local disposable fakes. App 0.6.21 also passed single-live-comet preflight; public cross-ship transport remains unqualified. See experiments/local-2026-11-14 and experiments/comet-2026-11-15. Four bundled shell tool build failures remain; not a blanket production endorsement.",
+  "hybrid": {
+    "wireProtocol": 1,
+    "savedStateSchema": 2,
+    "rules": 1,
+    "map": 1,
+    "liveTransport": "Browser RTCDataChannel; no native RTC library",
+    "browserQualification": {
+      "chromium": "155.0.8059.84",
+      "playwright": "1.62.1"
+    },
+    "selectedAtlasBuilder": "Pillow 13.0.0",
+    "qualificationReport": "experiments/hybrid-2026-11-14/README.md",
+    "browserQualifiedAppVersion": "0.6.19",
+    "reviewAppVersion": "0.6.20",
+    "finalRuntimeQualification": "0.6.20 recovered after owner-authorized lifecycle reconciliation; cross-ship smoke and final queues passed; automated restart defect remains external; see report",
+    "cometPlaytest": {
+      "appVersion": "0.6.21",
+      "report": "experiments/comet-2026-11-15/README.md",
+      "scope": "Single live comet, local Chromium HTTPS preflight; cross-device transport awaits playtest"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "path": "/apps/shell/tools/code/lib/calendar.hoon",
+    "build": {
+      "status": "tang",
+      "tests": null,
+      "detail": "dep failed in /lib/calendar.hoon:\n/lib/rules.hoon\n"
+    }
+  },
+  {
+    "path": "/apps/shell/tools/code/lib/pytz.hoon",
+    "build": {
+      "status": "tang",
+      "tests": null,
+      "detail": "/lib/pytz.hoon:<[5 27].[5 41]>\n/lib/pytz.hoon:<[5 3].[16 34]>\n/lib/pytz.hoon:<[4 1].[283 3]>\n"
+    }
+  },
+  {
+    "path": "/apps/shell/tools/code/lib/rules.hoon",
+    "build": {
+      "status": "tang",
+      "tests": null,
+      "detail": "dep failed in /lib/rules.hoon:\n/lib/pytz.hoon\n"
+    }
+  },
+  {
+    "path": "/apps/shell/tools/code/lib/tools/read-terminal.hoon",
+    "build": {
+      "status": "tang",
+      "tests": null,
+      "detail": "core-nice\nhave.~[%handler %name %required %parameters %description %to-lines]\nextra.~[%to-lines]\nmissing.~\ncore-number-of-arms.exp=5.hav=6\n/lib/tools/read-terminal.hoon::[27 1].[137 3]>\n/lib/tools/read-terminal.hoon::[26 1].[137 3]>\n/lib/tools/read-terminal.hoon::[25 1].[137 3]>\n"
+    }
+  }
+]

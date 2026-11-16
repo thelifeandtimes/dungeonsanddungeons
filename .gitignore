@@ -10,3 +10,16 @@ DerivedData/
 .local/
 piers/
 *.key
+
+# Local experiment material
+__pycache__/
+*.pyc
+*.cookie
+*.cookies
+*.pill
+*.jam
+.urb/
+assets/64k.png
+assets/256k.png
+assets/1m.png
+artifacts/

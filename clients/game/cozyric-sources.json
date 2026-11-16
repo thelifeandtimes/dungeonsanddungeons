@@ -1,0 +1,1284 @@
+{
+  "archive_sha256": "dfa13cda9fe29fb1592d2b975e0f851223d3c35a3bc533384576057607021a1a",
+  "choices": {
+    "Body": [
+      "Body_Fair",
+      "Body_Tan",
+      "Body_Brown"
+    ],
+    "Face": [
+      "Dot",
+      "Dot_Smile",
+      "Angry"
+    ],
+    "Hair": [
+      "Short_Brown",
+      "Side_Part_Black",
+      "Long_Black",
+      "Braid_Gray",
+      "Afro_Black"
+    ],
+    "Tops": [
+      "Long_Sleeve_Black",
+      "Jacket_Navy",
+      "Jacket_Brown",
+      "Leather_Armor_Black",
+      "Leather_Armor_Olive",
+      "Chainmail_Steel",
+      "Plate_Armor_Dark"
+    ],
+    "Outfits": [
+      "Cleric_Robe_Cream",
+      "Wizard_Robe_Navy",
+      "Wizard_Robe_Black",
+      "Knight_Armor_Dark",
+      "Ninja_Black"
+    ],
+    "Bottoms": [
+      "Pants_Brown",
+      "Pants_Black",
+      "Greaves_Dark"
+    ],
+    "Shoes": [
+      "Boots_Brown",
+      "Boots_Black",
+      "Sabatons_Dark"
+    ],
+    "Headwear": [
+      "Hood_Black",
+      "Hood_Green",
+      "Knight_Helmet_Dark",
+      "Knight_Helmet_Steel",
+      "Witch_Hat_Navy",
+      "Bandana_Black"
+    ],
+    "FacialHair": [
+      "Full_Beard_Brown",
+      "Full_Beard_Gray",
+      "Goatee_Black"
+    ],
+    "Back": [
+      "Cape_Black",
+      "Backpack_Brown",
+      "Quiver_Brown"
+    ],
+    "Offhand": [
+      "Lantern_Brass",
+      "Kite_Shield_Steel",
+      "Book_Purple",
+      "Bow_Wood"
+    ],
+    "Weapon": [
+      "Pickaxe_Steel",
+      "Sword_Steel",
+      "Dagger_Steel",
+      "Hammer_Steel",
+      "Magic_Staff_Blue",
+      "Magic_Staff_Green",
+      "Wand_Blue",
+      "Spear_Steel"
+    ]
+  },
+  "files": [
+    {
+      "path": "source/cozyric/LICENSE.txt",
+      "archive_path": "PixelCharacterCreator8D/LICENSE.txt",
+      "bytes": 432,
+      "sha256": "1c75f6dd1ec3bcb317b6550fbf817b5257f127166026ff9ac3ebce6e15a7a018"
+    },
+    {
+      "path": "source/cozyric/README.txt",
+      "archive_path": "PixelCharacterCreator8D/README.txt",
+      "bytes": 2832,
+      "sha256": "ca6f3292b7ca22bcdce4f5d5aeaa2e77cdfaaf650262856ffa8356045179666e"
+    },
+    {
+      "path": "source/cozyric/data.json",
+      "archive_path": "PixelCharacterCreator8D/data.json",
+      "bytes": 8370,
+      "sha256": "3fea78913cb7bbf2782fa9d71d35e92a459392e219e8e97a940ff6f8fac31024"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Body/Body_Fair.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Body/Body_Fair.png",
+      "bytes": 57466,
+      "sha256": "c09f5ecf6e7d9d93d55d97d5827d2e00ba769359c6bcacd1a30e22c728dc9e6d"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Body/Body_Tan.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Body/Body_Tan.png",
+      "bytes": 58493,
+      "sha256": "f5ae2b248187efc46dfbc1f13de5e045e1970b300d61df06722b82450baadbb6"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Body/Body_Brown.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Body/Body_Brown.png",
+      "bytes": 57913,
+      "sha256": "ba40ea0ba0464db4d428fe6c22ee3bc08499053a9fc25affd0c6e285e2f3e9fb"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Face/Dot.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Face/Dot.png",
+      "bytes": 7172,
+      "sha256": "15962d3891a286c402d4ebc9fdbbf53ca4c46136ef211dfa907508bbb01ddbe6"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Face/Dot_Smile.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Face/Dot_Smile.png",
+      "bytes": 7560,
+      "sha256": "81dd81d143532a8e0c8409a7816bb8b912f2799fbe5ed92c2aa8ae46c4bfbb75"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Face/Angry.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Face/Angry.png",
+      "bytes": 7870,
+      "sha256": "65abc06aa7552e6a2d630f532c11f6ca98e2b2ebc450f833e9dfa05ef77aa808"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Hair/Short_Brown.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Hair/Short_Brown.png",
+      "bytes": 34175,
+      "sha256": "172a6579646dbf5918a1c3e0771c9ad435af5bb0adbcfe60c6e303385d995290"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Hair/Short_Brown_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Hair/Short_Brown_back.png",
+      "bytes": 6996,
+      "sha256": "861c3bc1446fbade6166cb34215de82e1c7cf1eabc6ea621ba64ac7efd17814a"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Hair/Side_Part_Black.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Hair/Side_Part_Black.png",
+      "bytes": 38650,
+      "sha256": "ecf81dea0c592ff188ce346068e8fca346115f7113aa224ac9cad31cdf917aaa"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Hair/Side_Part_Black_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Hair/Side_Part_Black_back.png",
+      "bytes": 7221,
+      "sha256": "2b5d03b9a184e1b1be7d1c757c50a27f4809577fac9b322d47d5f2346a5dee85"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Hair/Long_Black.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Hair/Long_Black.png",
+      "bytes": 49168,
+      "sha256": "6de3ed2d1de2325f8840d02ac8d7904525e6e2576ddd4b1725ae8595df0a4229"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Hair/Long_Black_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Hair/Long_Black_back.png",
+      "bytes": 8246,
+      "sha256": "9633c6782be65853b54445a815d5f5eab75be7f54dc04d9a0416fc462a159558"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Hair/Braid_Gray.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Hair/Braid_Gray.png",
+      "bytes": 41978,
+      "sha256": "0176dd0a9fb9acfb2bc7a447317db63816ff66e0d0a098094eca57c0a730f685"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Hair/Braid_Gray_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Hair/Braid_Gray_back.png",
+      "bytes": 9576,
+      "sha256": "4e4b9487a1d2af1ba3be885c27af8e36d7784e9d9920204426f4410c3f68d74a"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Hair/Afro_Black.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Hair/Afro_Black.png",
+      "bytes": 41346,
+      "sha256": "e97d5140aaed8170dc8d8c7299875acedf1543bcbc81f2ce89bc729741f86902"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Hair/Afro_Black_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Hair/Afro_Black_back.png",
+      "bytes": 9477,
+      "sha256": "6dd1166f48ae43b1a1ddf98fa0159c3920b100473d5dae09e5f0ca0449fe33f0"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Tops/Long_Sleeve_Black.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Tops/Long_Sleeve_Black.png",
+      "bytes": 28116,
+      "sha256": "e3a16312ab67cd71f465394c9b64d21aa68da39ccfb9d42ae0509926ce7e4bba"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Tops/Long_Sleeve_Black_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Tops/Long_Sleeve_Black_back.png",
+      "bytes": 5788,
+      "sha256": "a1435a7a22553359fd42a5f29ae1becc083ce99b422e8735722096c6bf4859ec"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Tops/Jacket_Navy.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Tops/Jacket_Navy.png",
+      "bytes": 31715,
+      "sha256": "4ef067f193be9b8cbe0b72ba992c0a1589ee9ced680e5c56f91ac57ccce2f514"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Tops/Jacket_Navy_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Tops/Jacket_Navy_back.png",
+      "bytes": 5771,
+      "sha256": "f838d071051aa25fc2d2898507f26693c0378526f43534255852f0d2faa7200e"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Tops/Jacket_Brown.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Tops/Jacket_Brown.png",
+      "bytes": 31433,
+      "sha256": "822d00023ecc564e6452c94fa59d80a5e59b9a7830eb01432969faaf85a1ec2b"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Tops/Jacket_Brown_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Tops/Jacket_Brown_back.png",
+      "bytes": 5770,
+      "sha256": "e3b6389d654630f0ae647133af5c948f0834fc99cfff513113416fb2bf86229c"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Tops/Leather_Armor_Black.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Tops/Leather_Armor_Black.png",
+      "bytes": 37264,
+      "sha256": "8ba37a20e4a2e6afc129b7279b9ffd71eef93eac5e3c894d7f105f84347aea76"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Tops/Leather_Armor_Olive.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Tops/Leather_Armor_Olive.png",
+      "bytes": 37622,
+      "sha256": "dc755617b06816079cceffc3d787d9794e50e58074ce63e50dffac376ea3ad25"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Tops/Chainmail_Steel.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Tops/Chainmail_Steel.png",
+      "bytes": 40099,
+      "sha256": "755633c67cda982249a7b5ce212e3ecd7cb541cbf8b9faa239cc6babc25ec7c6"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Tops/Chainmail_Steel_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Tops/Chainmail_Steel_back.png",
+      "bytes": 5761,
+      "sha256": "c463f34efee114cb78fd9c1b17140bfea922e8f2422fb17ae74ea7ec7aafa517"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Tops/Plate_Armor_Dark.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Tops/Plate_Armor_Dark.png",
+      "bytes": 36740,
+      "sha256": "b2b3c7c0bf67b1d61fcfe06adc1731312a4e363a9645e542e4101b8335076df5"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Tops/Plate_Armor_Dark_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Tops/Plate_Armor_Dark_back.png",
+      "bytes": 5833,
+      "sha256": "1dd21355f3091e1b15b9c1842fe763de2ce039761b961acb9021192038e3410b"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Outfits/Cleric_Robe_Cream.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Outfits/Cleric_Robe_Cream.png",
+      "bytes": 41759,
+      "sha256": "b8e34e69463f808b580aa47da8d092703b6c80e1c28527a9cdc8f3817719147a"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Outfits/Cleric_Robe_Cream_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Outfits/Cleric_Robe_Cream_back.png",
+      "bytes": 6772,
+      "sha256": "9b83f8dbff1c16cb2146238426b1d719fa8e3b64f7ea69f38e9f0dcb3fbac24f"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Outfits/Wizard_Robe_Navy.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Outfits/Wizard_Robe_Navy.png",
+      "bytes": 43167,
+      "sha256": "562097d8ab7f3f6a72356e925558ec1d2ee2002449217b8b6eb2b0cb56e72d8e"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Outfits/Wizard_Robe_Navy_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Outfits/Wizard_Robe_Navy_back.png",
+      "bytes": 7540,
+      "sha256": "5f288034125206a8279f2659da1f5f9018de369d5c4f60d5e841e411265800d1"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Outfits/Wizard_Robe_Black.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Outfits/Wizard_Robe_Black.png",
+      "bytes": 42432,
+      "sha256": "de204490a41bb0ab501cf0affcb324cf6901b30f8c94e29b7071a9009ae376b7"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Outfits/Wizard_Robe_Black_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Outfits/Wizard_Robe_Black_back.png",
+      "bytes": 7509,
+      "sha256": "dbfc56562e1813dc5bc49ac1d9f54a1f76960f376a1950f0b6768bdf67f9c140"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Outfits/Knight_Armor_Dark.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Outfits/Knight_Armor_Dark.png",
+      "bytes": 53127,
+      "sha256": "ef66f43451feec229f359e5fa43a4223703486b40607e42e07a2bc0ee56a79dd"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Outfits/Knight_Armor_Dark_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Outfits/Knight_Armor_Dark_back.png",
+      "bytes": 8448,
+      "sha256": "bce27682b4fa6f86fc8c4d1eee9b02bea14b06e28aa040171c62aa9256c36cec"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Outfits/Ninja_Black.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Outfits/Ninja_Black.png",
+      "bytes": 44860,
+      "sha256": "90bba1b2e9106052667e5454c910c5b3506b562565922f72a4a4aad26b12b016"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Outfits/Ninja_Black_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Outfits/Ninja_Black_back.png",
+      "bytes": 8107,
+      "sha256": "0c66a24ca53412ce0d3bd7229dccc3707ef792b631b02f65a59d99259bc4ca91"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Bottoms/Pants_Brown.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Bottoms/Pants_Brown.png",
+      "bytes": 26536,
+      "sha256": "1f3059c97c8275360f027a818c87bf701ca978ab3d86fe2da34c9db639063f13"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Bottoms/Pants_Brown_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Bottoms/Pants_Brown_back.png",
+      "bytes": 6989,
+      "sha256": "46a9f34027329b93aaf003364145769a7d5c5cb7a743160c5db9e62c9d6b5d34"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Bottoms/Pants_Black.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Bottoms/Pants_Black.png",
+      "bytes": 26250,
+      "sha256": "f4dd248ba84958b737bce97a3cb4fce4c421a19ec7322a388395181a8759183b"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Bottoms/Pants_Black_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Bottoms/Pants_Black_back.png",
+      "bytes": 6995,
+      "sha256": "3fe4e41ee51a3ff9e905eed96b9833151fa7767ccedba8221708f95d01c48fe5"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Bottoms/Greaves_Dark.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Bottoms/Greaves_Dark.png",
+      "bytes": 32317,
+      "sha256": "061ce957e8eda0a719743d199656a451f32a6d85268cce3da86351acc83976bd"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Bottoms/Greaves_Dark_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Bottoms/Greaves_Dark_back.png",
+      "bytes": 8038,
+      "sha256": "fbbe9626099b451a17f425ca263ac107b69264c8aefa24b9c022d2013fedc317"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Shoes/Boots_Brown.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Shoes/Boots_Brown.png",
+      "bytes": 19982,
+      "sha256": "4882dfa4f11ff97e43da5cc052d1cc047bb47c13659c2e5bb8243e09d628b712"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Shoes/Boots_Brown_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Shoes/Boots_Brown_back.png",
+      "bytes": 8199,
+      "sha256": "4522548ef440c8fa29a5559aea5e82f42d2ecbdb3352501973a627ccbcff28df"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Shoes/Boots_Black.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Shoes/Boots_Black.png",
+      "bytes": 19753,
+      "sha256": "4988a0a13a6570cf70b16e7b64ca8feba028d4dede4ddd7fdac786f6e9e9711e"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Shoes/Boots_Black_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Shoes/Boots_Black_back.png",
+      "bytes": 8292,
+      "sha256": "7fcccad169f7724de30880dea45caab7c4cc5b1c6c7207b68981c3898ac0583b"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Shoes/Sabatons_Dark.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Shoes/Sabatons_Dark.png",
+      "bytes": 21121,
+      "sha256": "9260560d10a04361a64d7ebaa1d693af227b17fe95bac2f6d66e75a5def7195c"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Shoes/Sabatons_Dark_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Shoes/Sabatons_Dark_back.png",
+      "bytes": 8831,
+      "sha256": "f5348d3f81fddd5b479cb81a39f7761af87648953644378f4296e107334a8edd"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Headwear/Hood_Black.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Headwear/Hood_Black.png",
+      "bytes": 39510,
+      "sha256": "04d5b819da9fe6868241e8ae3514900bbc8667bcf47cc2b4c8ad214c12166cf2"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Headwear/Hood_Black_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Headwear/Hood_Black_back.png",
+      "bytes": 7512,
+      "sha256": "ff91208aef3a14d7e6e8365329150cb11c5e6c9e5b52bc340814a9b2dfb1c97e"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Headwear/Hood_Green.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Headwear/Hood_Green.png",
+      "bytes": 39926,
+      "sha256": "979fb655e41def3d9e07d1fab45659c9449d3e2048245a1aabed19b727cf4e25"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Headwear/Hood_Green_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Headwear/Hood_Green_back.png",
+      "bytes": 7485,
+      "sha256": "9937e27ccaa52e472c9d11ce0e662fd4e31ecb2134fa1edbdbf6f6c3595e0e8a"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Headwear/Knight_Helmet_Dark.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Headwear/Knight_Helmet_Dark.png",
+      "bytes": 50211,
+      "sha256": "d81452eb7d132614dc02bc5e4753f72788aa743132d94eac383214de4cfca3c4"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Headwear/Knight_Helmet_Dark_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Headwear/Knight_Helmet_Dark_back.png",
+      "bytes": 7414,
+      "sha256": "1a5538a40d26f4ae9ba6b41b5ec791fb6ad9fd9103bc026bd12aa1d8fcbc973e"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Headwear/Knight_Helmet_Steel.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Headwear/Knight_Helmet_Steel.png",
+      "bytes": 49762,
+      "sha256": "eb336fd448ecee99dd84ca9a06921876162ea6ced97945089e35cc5b025876e3"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Headwear/Knight_Helmet_Steel_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Headwear/Knight_Helmet_Steel_back.png",
+      "bytes": 7138,
+      "sha256": "f16f305a2a4ceeb75eaefae1d348c01771e476184e210197b4ea7624b2a84ff5"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Headwear/Witch_Hat_Navy.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Headwear/Witch_Hat_Navy.png",
+      "bytes": 44795,
+      "sha256": "4e30bcbbe212a565d7acbf47610a98a80e61de29e146ae51e876bf2dee3eecfe"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Headwear/Witch_Hat_Navy_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Headwear/Witch_Hat_Navy_back.png",
+      "bytes": 11014,
+      "sha256": "8ec06ee73fff29e4961c567b228dbd8cb820d6bc7f34d0858065666c95bd484a"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Headwear/Bandana_Black.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Headwear/Bandana_Black.png",
+      "bytes": 44607,
+      "sha256": "20df3fc9c533e24012d0580a0bf3e4ae336eae44492ffac5eb2f3948bed184c2"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Headwear/Bandana_Black_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Headwear/Bandana_Black_back.png",
+      "bytes": 7654,
+      "sha256": "9c9b279bbee512ced3c771b34d2c6cfa7374b18bfdf2cd8c08d8ecd14f4a6f60"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/FacialHair/Full_Beard_Brown.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/FacialHair/Full_Beard_Brown.png",
+      "bytes": 22926,
+      "sha256": "c12a165ee2f0a4599aa97b3b1abfcfeb623d69867e64deab77dbd53a0cdb2a7c"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/FacialHair/Full_Beard_Brown_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/FacialHair/Full_Beard_Brown_back.png",
+      "bytes": 6110,
+      "sha256": "943698584e94274cacb8f5fe0d189c239cb23cd58748061e41b68ce79dab6273"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/FacialHair/Full_Beard_Gray.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/FacialHair/Full_Beard_Gray.png",
+      "bytes": 22363,
+      "sha256": "72f4415f583af5604e77dfb67c2d9ebe8d34abea9e4e2327cd8e90b0376c975c"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/FacialHair/Full_Beard_Gray_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/FacialHair/Full_Beard_Gray_back.png",
+      "bytes": 6042,
+      "sha256": "8171ebfbae8d32ec36a31b1d7c577382f8e9d62f70331bd309e8af89f8a6d82e"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/FacialHair/Goatee_Black.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/FacialHair/Goatee_Black.png",
+      "bytes": 13243,
+      "sha256": "af0c3132a931169f91b858f1973ccac31f8688381a8f9e57dfbcf1b67c960f6a"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/FacialHair/Goatee_Black_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/FacialHair/Goatee_Black_back.png",
+      "bytes": 5684,
+      "sha256": "35953ce28dce42fb69fd80fc76be44e8dc95d5a7448b6335769330d61a752fa1"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Back/Cape_Black.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Back/Cape_Black.png",
+      "bytes": 24338,
+      "sha256": "586438665c104d163591e74631744c5f1369a9cb25606d598092403408827619"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Back/Cape_Black_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Back/Cape_Black_back.png",
+      "bytes": 6895,
+      "sha256": "f2bf008d5b3b43eddc1f312413a64b174a4d399af61eb212c6f44ff165236eb2"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Back/Backpack_Brown.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Back/Backpack_Brown.png",
+      "bytes": 18840,
+      "sha256": "faa223aa551748234278a6b6d9ef3da41680051534a9cb1d9c6d9715aa8d0be8"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Back/Backpack_Brown_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Back/Backpack_Brown_back.png",
+      "bytes": 5940,
+      "sha256": "9aeda921d1f073096e387452e7031c48da2b33cbfc88cc8ef42dd68a813c83f4"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Back/Quiver_Brown.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Back/Quiver_Brown.png",
+      "bytes": 18231,
+      "sha256": "f26d26c6098728edcea63250157d302403c3ed2e854f91d1974d94cb492700fd"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Back/Quiver_Brown_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Back/Quiver_Brown_back.png",
+      "bytes": 5874,
+      "sha256": "e9a6e0a726310e2075e615bd5e472304d29ac096effe0a8ac31598672ca87fed"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Offhand/Lantern_Brass.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Offhand/Lantern_Brass.png",
+      "bytes": 13387,
+      "sha256": "5bd8599fdb1045d7df19cc70283b1038cb85bad80aa0be28ca5a5b997588557d"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Offhand/Lantern_Brass_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Offhand/Lantern_Brass_back.png",
+      "bytes": 7684,
+      "sha256": "df3e2998549396d088469263c7fc8d52b35db91b3d349358d2399f246ea8e558"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Offhand/Kite_Shield_Steel.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Offhand/Kite_Shield_Steel.png",
+      "bytes": 17070,
+      "sha256": "3fd7dac19b8e2ec1b3a651a934426ac578f9f7b673823a56400353b362c74ee2"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Offhand/Kite_Shield_Steel_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Offhand/Kite_Shield_Steel_back.png",
+      "bytes": 8622,
+      "sha256": "b3f99c5376a97321f2615e055a3d0dece581af2e7b046d6327d08867c30edd43"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Offhand/Book_Purple.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Offhand/Book_Purple.png",
+      "bytes": 13224,
+      "sha256": "42d01da1db16c738499c4346e2c2c4a1fb1a8abf95dc88681864bc89a8f1d29e"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Offhand/Book_Purple_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Offhand/Book_Purple_back.png",
+      "bytes": 7105,
+      "sha256": "dc8dc7bfeda739c60cbb50b9444924140d6afdc33f4c2d7b5828c38f4acc29bd"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Offhand/Bow_Wood.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Offhand/Bow_Wood.png",
+      "bytes": 14400,
+      "sha256": "93e1e612b086b97ee6053e29c4709a9dddc72c5866abbffb733d206580c0abd9"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Offhand/Bow_Wood_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Offhand/Bow_Wood_back.png",
+      "bytes": 7652,
+      "sha256": "e90c1ca0d7caadcf7562426d9a9131cbe9ff6df9fe9815bb5048a80c99c2a06f"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Weapon/Pickaxe_Steel.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Weapon/Pickaxe_Steel.png",
+      "bytes": 16689,
+      "sha256": "a3f9b04171be081553ea3ab6e9b4ce97ad629f96b997e87bb9d0775eade4f2a9"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Weapon/Pickaxe_Steel_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Weapon/Pickaxe_Steel_back.png",
+      "bytes": 9459,
+      "sha256": "ad123ba5d777836f5a4405f483a3380dd75361233ae516d389d939e1a64d6b2f"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Weapon/Sword_Steel.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Weapon/Sword_Steel.png",
+      "bytes": 13344,
+      "sha256": "a801f0fa2a2db69c1b2dad4d8d35d059ab455235184b2f750ffa1f1d761e6404"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Weapon/Sword_Steel_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Weapon/Sword_Steel_back.png",
+      "bytes": 7612,
+      "sha256": "6cab5fd0877e9aaab32de0a07ca209b07f78fbbad0ee2b02e0884a56974311e8"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Weapon/Dagger_Steel.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Weapon/Dagger_Steel.png",
+      "bytes": 9526,
+      "sha256": "13ad80923dd79c15e3d8466f625306aa664b8f3a435da5b126601cc2cf9f3b1c"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Weapon/Dagger_Steel_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Weapon/Dagger_Steel_back.png",
+      "bytes": 6369,
+      "sha256": "e973e7e2e0e7c497754cfa64e0a3b12a1e08bc2508b98a7b665e528fb3637016"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Weapon/Hammer_Steel.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Weapon/Hammer_Steel.png",
+      "bytes": 18268,
+      "sha256": "e938ffd643bf787137ccb397b828ba6a7e0e5bade90daa49136f9773f8cf06ba"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Weapon/Hammer_Steel_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Weapon/Hammer_Steel_back.png",
+      "bytes": 10041,
+      "sha256": "638b6f2b42ad13c3b9386d4b4567d2d4dcc92ef93a2cd2b245e218aac458af98"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Weapon/Magic_Staff_Blue.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Weapon/Magic_Staff_Blue.png",
+      "bytes": 20650,
+      "sha256": "f56f7734a92e8029868d63770113f1a84a7a404db42f5f2171f8e839b01ea396"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Weapon/Magic_Staff_Blue_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Weapon/Magic_Staff_Blue_back.png",
+      "bytes": 10793,
+      "sha256": "a325cd38ae8af4a4571bf3edbd73b838b17167d1fa0b30264ed1b59f9203377f"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Weapon/Magic_Staff_Green.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Weapon/Magic_Staff_Green.png",
+      "bytes": 21044,
+      "sha256": "c7042a8ed75377901dce1c7eefca240a967433b497abf05c197e7087b72b4127"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Weapon/Magic_Staff_Green_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Weapon/Magic_Staff_Green_back.png",
+      "bytes": 10995,
+      "sha256": "27b19958833dedfd574fa1a11347eba5096fce101e54ef67edfd40f712bbeb80"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Weapon/Wand_Blue.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Weapon/Wand_Blue.png",
+      "bytes": 11343,
+      "sha256": "cba4bf1857c547ce58b1745c1d360c5ab7938ec850e29dd58df98cec1918fc9f"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Weapon/Wand_Blue_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Weapon/Wand_Blue_back.png",
+      "bytes": 7096,
+      "sha256": "bd23a7ce024a992c1aab7bd5ecc5491f1be5fdef4d161cfcc24366e4e102cde5"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Weapon/Spear_Steel.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Weapon/Spear_Steel.png",
+      "bytes": 17236,
+      "sha256": "45c3d8e145b0ba5dac58c8f0fee3600c68f36fe5a16b494fd0a25f1a25f49ae2"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_A/Weapon/Spear_Steel_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_A/Weapon/Spear_Steel_back.png",
+      "bytes": 9250,
+      "sha256": "bddfd027c7b81e5e963bf86a8332c98e4da4f00080096fb55bd21be826412c74"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Body/Body_Fair.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Body/Body_Fair.png",
+      "bytes": 57964,
+      "sha256": "630d24db0bace5bd9a74717bdeed18fab842dc5c8c2c96d0af020c240aac5cf9"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Body/Body_Tan.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Body/Body_Tan.png",
+      "bytes": 58936,
+      "sha256": "b7d922dbffc98e38be3808dde6e040d3d63eac9fc8bdd6f722736578035df8a3"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Body/Body_Brown.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Body/Body_Brown.png",
+      "bytes": 58252,
+      "sha256": "111b888f4736d8287ce7b154d59202f4a3534bfc308071fa660cf65c71d156dd"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Face/Dot.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Face/Dot.png",
+      "bytes": 7172,
+      "sha256": "15962d3891a286c402d4ebc9fdbbf53ca4c46136ef211dfa907508bbb01ddbe6"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Face/Dot_Smile.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Face/Dot_Smile.png",
+      "bytes": 7560,
+      "sha256": "81dd81d143532a8e0c8409a7816bb8b912f2799fbe5ed92c2aa8ae46c4bfbb75"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Face/Angry.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Face/Angry.png",
+      "bytes": 7870,
+      "sha256": "65abc06aa7552e6a2d630f532c11f6ca98e2b2ebc450f833e9dfa05ef77aa808"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Hair/Short_Brown.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Hair/Short_Brown.png",
+      "bytes": 34172,
+      "sha256": "6a3658af045eb974f37d945f823cd24c145b6786d3a31c19f0fea78fc1c5f70e"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Hair/Short_Brown_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Hair/Short_Brown_back.png",
+      "bytes": 6983,
+      "sha256": "b99f47992aefba1214131c0e181c8e5d4ddd2e614b1c0e692a4fa58e9abd7375"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Hair/Side_Part_Black.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Hair/Side_Part_Black.png",
+      "bytes": 38644,
+      "sha256": "2a58cf9e57de0d28d003eedc34a3668dbd107b369a66151868cb2ccf4b5467f8"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Hair/Side_Part_Black_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Hair/Side_Part_Black_back.png",
+      "bytes": 7204,
+      "sha256": "b6252516972307ec2e05eb541c3bb7083be62d376d71fde729311abf1b201bb9"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Hair/Long_Black.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Hair/Long_Black.png",
+      "bytes": 49444,
+      "sha256": "c54d473569c2c2e9e29005e4532408e41639b5e55cf16f1007bbae7c4f4aeae6"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Hair/Long_Black_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Hair/Long_Black_back.png",
+      "bytes": 8253,
+      "sha256": "08db25b020bc4d11383939366c2b60f370d1e183387bf195deb7346e5ae8beb7"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Hair/Braid_Gray.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Hair/Braid_Gray.png",
+      "bytes": 41976,
+      "sha256": "25f1278cf6932522091060c85f0bf60a42e04531aa81254b304dd7ae47fead3d"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Hair/Braid_Gray_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Hair/Braid_Gray_back.png",
+      "bytes": 9556,
+      "sha256": "01eae9f0e99f6bb2ebf6cf7a8b8d9fdf2097985cbed703e38a6b7ae08cde3bc2"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Hair/Afro_Black.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Hair/Afro_Black.png",
+      "bytes": 41162,
+      "sha256": "2b26727096c59fc3c9cabd56e09a82b87bd730899dc1efc03549e092603de529"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Hair/Afro_Black_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Hair/Afro_Black_back.png",
+      "bytes": 9471,
+      "sha256": "8cfab67db34af9666f58453e37814e1e032a2cfc38a31ecb68d4421588d78428"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Tops/Long_Sleeve_Black.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Tops/Long_Sleeve_Black.png",
+      "bytes": 28918,
+      "sha256": "6a90248efe9f40be4ed81f136781e42308e9ef4703f5f5dc7d294ed9653b20c1"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Tops/Long_Sleeve_Black_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Tops/Long_Sleeve_Black_back.png",
+      "bytes": 5906,
+      "sha256": "310d526c05c3719ebdcf9753019d0f1fdd7b824276e943ad6f1705c4cc64c80e"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Tops/Jacket_Navy.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Tops/Jacket_Navy.png",
+      "bytes": 32977,
+      "sha256": "f938bf88eb09bb5efd0462b5c1a5ef1641e494a278c89fb0f5b990022b8ab721"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Tops/Jacket_Navy_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Tops/Jacket_Navy_back.png",
+      "bytes": 5941,
+      "sha256": "0d5759e291936c8fdd6be7462a833237a3508ab28f847542f098eb3b21c39b60"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Tops/Jacket_Brown.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Tops/Jacket_Brown.png",
+      "bytes": 32592,
+      "sha256": "11c62f19ce03fcb9f5a1b28dd366ebcf2e5157a3ef5c25d479e97b43be5172a1"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Tops/Jacket_Brown_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Tops/Jacket_Brown_back.png",
+      "bytes": 5941,
+      "sha256": "7f14713dc975aabcb0d934cf55891dd8b78aef0c9fa43ebffe1206c408eebf05"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Tops/Leather_Armor_Black.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Tops/Leather_Armor_Black.png",
+      "bytes": 38861,
+      "sha256": "ac5fcb3032d78903b12e98d59dff1a4da744f39de35a8e12e6ae66cd7e5b5d4b"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Tops/Leather_Armor_Black_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Tops/Leather_Armor_Black_back.png",
+      "bytes": 5692,
+      "sha256": "ef240c0ee2efbb9a4760cb3567206046305411888f398ffe9ca31c75ecd38041"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Tops/Leather_Armor_Olive.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Tops/Leather_Armor_Olive.png",
+      "bytes": 39110,
+      "sha256": "71c5f2f7563c4acb436e60d1339db6f7800c147580d330688c33232a2cb96a82"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Tops/Leather_Armor_Olive_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Tops/Leather_Armor_Olive_back.png",
+      "bytes": 5695,
+      "sha256": "e2cd95e65fcff85f0c4981e95cacc0defcb88edcd00937564f7f4d13ad9f846b"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Tops/Chainmail_Steel.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Tops/Chainmail_Steel.png",
+      "bytes": 41464,
+      "sha256": "915d4849d3a630e9c2cf2b06e28076c0799568d24e2cd1068419106c73e362b7"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Tops/Chainmail_Steel_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Tops/Chainmail_Steel_back.png",
+      "bytes": 5932,
+      "sha256": "0f9f4303f0440cd36aef9c2a9430b099c6ea0dd03d84ba78e04230f94e9fb92b"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Tops/Plate_Armor_Dark.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Tops/Plate_Armor_Dark.png",
+      "bytes": 38051,
+      "sha256": "9f4212f78b0ca78d85426406eff20120329be27c1300b7f16ef36809740e916b"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Tops/Plate_Armor_Dark_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Tops/Plate_Armor_Dark_back.png",
+      "bytes": 6034,
+      "sha256": "94a2db481e17e469e81eb497b310873521e2a4717dda2032e9a590132190528b"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Outfits/Cleric_Robe_Cream.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Outfits/Cleric_Robe_Cream.png",
+      "bytes": 42745,
+      "sha256": "72d924d7d32217307b68318add43bd4c91ef5a68cf536e36f355ccafbaefb8ab"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Outfits/Cleric_Robe_Cream_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Outfits/Cleric_Robe_Cream_back.png",
+      "bytes": 6963,
+      "sha256": "8171550674b39d2389d31c50888858be5b06317c05853aca03f75509e2236b9d"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Outfits/Wizard_Robe_Navy.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Outfits/Wizard_Robe_Navy.png",
+      "bytes": 44423,
+      "sha256": "2a5f00039899a31e5c8ca9d18571a879a5dabddafdc66bcec159f2530217e3e0"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Outfits/Wizard_Robe_Navy_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Outfits/Wizard_Robe_Navy_back.png",
+      "bytes": 7784,
+      "sha256": "5020d49aac97874b8fe03f3a43631aaf11136148164133dc375a54190f7c3aa6"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Outfits/Wizard_Robe_Black.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Outfits/Wizard_Robe_Black.png",
+      "bytes": 43576,
+      "sha256": "2d392fc992cb10d5e7ec67df23b180628fda7d992f2f968a72442888e2eeaae7"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Outfits/Wizard_Robe_Black_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Outfits/Wizard_Robe_Black_back.png",
+      "bytes": 7748,
+      "sha256": "a3be61fe923152923e08d475f744df540858f7f464a7788b6b2634769b4cc834"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Outfits/Knight_Armor_Dark.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Outfits/Knight_Armor_Dark.png",
+      "bytes": 54413,
+      "sha256": "fbd53e41b7e98d1f1bbd6c22672b0909428f610620e783bd148fa6025863c48d"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Outfits/Knight_Armor_Dark_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Outfits/Knight_Armor_Dark_back.png",
+      "bytes": 8635,
+      "sha256": "97cbfa44bf749222b8f1a55f02b831cb9cb1b2e0def0cf3258092e67ed6a911d"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Outfits/Ninja_Black.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Outfits/Ninja_Black.png",
+      "bytes": 45074,
+      "sha256": "d0459753f30468c3654164d5cf36fffd495f99d2381db444b6a46138826ba851"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Outfits/Ninja_Black_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Outfits/Ninja_Black_back.png",
+      "bytes": 8207,
+      "sha256": "3a9d3e20a4077f66d97c19d41133f494f92ee8bcfed3574c2907900f76c4a6f7"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Bottoms/Pants_Brown.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Bottoms/Pants_Brown.png",
+      "bytes": 25998,
+      "sha256": "e19d44e2eb41285e9a66c7c11cb139418641ce9d496f5de31cac0cb906168eef"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Bottoms/Pants_Brown_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Bottoms/Pants_Brown_back.png",
+      "bytes": 6997,
+      "sha256": "49eb2c3e7e162588cb11b4fc7cc0591dc3ec6ad6b2e762ecd6d14e81cc7c1b92"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Bottoms/Pants_Black.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Bottoms/Pants_Black.png",
+      "bytes": 25653,
+      "sha256": "981225edd8622c2308027e43111e61805df8c3ed934b6bec3ddfc6da1d18726c"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Bottoms/Pants_Black_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Bottoms/Pants_Black_back.png",
+      "bytes": 7004,
+      "sha256": "d402b6861d8117ca2c184b36c0ffdac14c844dde41df2bf8cce2ad65c3cc804a"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Bottoms/Greaves_Dark.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Bottoms/Greaves_Dark.png",
+      "bytes": 31756,
+      "sha256": "9ff20916dbfa5d3efc893e8a53fceda45824934b614ef2a92ddad7b7e32f7772"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Bottoms/Greaves_Dark_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Bottoms/Greaves_Dark_back.png",
+      "bytes": 8057,
+      "sha256": "5547f2313b001520ef037acd359d325d9e4545b830198bf624389a663c7f9c1a"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Shoes/Boots_Brown.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Shoes/Boots_Brown.png",
+      "bytes": 20032,
+      "sha256": "25666132f9a2c779621195a7cbb022296e098233dc2bc7397a80ab4dfb3b6cb7"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Shoes/Boots_Brown_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Shoes/Boots_Brown_back.png",
+      "bytes": 8219,
+      "sha256": "ac95afeda359cde95710d00b20c5aaf9c2219bc02d2571de66eec18f4b8f2e03"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Shoes/Boots_Black.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Shoes/Boots_Black.png",
+      "bytes": 19792,
+      "sha256": "85e2290d842be0f36738410b48fcb30a48d0a8176048dd55f3f4c1d33ffafbe7"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Shoes/Boots_Black_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Shoes/Boots_Black_back.png",
+      "bytes": 8313,
+      "sha256": "0f64cf43e1e80f349aed6071d497d552811abcb302f134a6c99baacb204dca21"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Shoes/Sabatons_Dark.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Shoes/Sabatons_Dark.png",
+      "bytes": 21186,
+      "sha256": "909c0253a6b46e3de1230f58d9c8e2e39accd993f67e09195dc0b58b5ded51e5"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Shoes/Sabatons_Dark_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Shoes/Sabatons_Dark_back.png",
+      "bytes": 8852,
+      "sha256": "2d12c12c428704d4b50101f1dc6257a2b94fdbe0a1ee2705e9f921041dfd2283"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Headwear/Hood_Black.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Headwear/Hood_Black.png",
+      "bytes": 39406,
+      "sha256": "e25c9d3e93363c12f0bf65614e63e1b7d80fa2686f4372b186ed0bba0601c0de"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Headwear/Hood_Black_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Headwear/Hood_Black_back.png",
+      "bytes": 7511,
+      "sha256": "f45914881c68db28696890f810c87aa834751bbd2364e07c41fb1950da6b41d9"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Headwear/Hood_Green.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Headwear/Hood_Green.png",
+      "bytes": 39841,
+      "sha256": "a22287263c5d0865cbd94f35ced8f0638b0ed5d1dad8e278debab97267c479cd"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Headwear/Hood_Green_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Headwear/Hood_Green_back.png",
+      "bytes": 7469,
+      "sha256": "20ca2e550d67c04272b262c92f06ad08d2c4d925d627e4d3bad9b90a121cbdb1"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Headwear/Knight_Helmet_Dark.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Headwear/Knight_Helmet_Dark.png",
+      "bytes": 50160,
+      "sha256": "5c641a8e6767dbe7c8c15519a023ca195bf884319cd8812941f678a3e19b6180"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Headwear/Knight_Helmet_Dark_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Headwear/Knight_Helmet_Dark_back.png",
+      "bytes": 7414,
+      "sha256": "1a5538a40d26f4ae9ba6b41b5ec791fb6ad9fd9103bc026bd12aa1d8fcbc973e"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Headwear/Knight_Helmet_Steel.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Headwear/Knight_Helmet_Steel.png",
+      "bytes": 49840,
+      "sha256": "d4c56de28d20aae6693ed84dc279e6b0cfd2767d7490346c2b5cf0a27b5550ef"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Headwear/Knight_Helmet_Steel_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Headwear/Knight_Helmet_Steel_back.png",
+      "bytes": 7138,
+      "sha256": "f16f305a2a4ceeb75eaefae1d348c01771e476184e210197b4ea7624b2a84ff5"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Headwear/Witch_Hat_Navy.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Headwear/Witch_Hat_Navy.png",
+      "bytes": 44795,
+      "sha256": "4e30bcbbe212a565d7acbf47610a98a80e61de29e146ae51e876bf2dee3eecfe"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Headwear/Witch_Hat_Navy_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Headwear/Witch_Hat_Navy_back.png",
+      "bytes": 11014,
+      "sha256": "8ec06ee73fff29e4961c567b228dbd8cb820d6bc7f34d0858065666c95bd484a"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Headwear/Bandana_Black.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Headwear/Bandana_Black.png",
+      "bytes": 44609,
+      "sha256": "ec052bf92f209b7ee6d76cb0b3198e31c4d0dc44129417f62f9df65a0731b850"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Headwear/Bandana_Black_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Headwear/Bandana_Black_back.png",
+      "bytes": 7636,
+      "sha256": "c00828af561502745b846c09bcc29bb95973758c5eb78378f1493c65405c6d07"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/FacialHair/Full_Beard_Brown.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/FacialHair/Full_Beard_Brown.png",
+      "bytes": 22822,
+      "sha256": "56c60c2b496809cd3e29d10e7156dbe78d8b3b75939ac7c2068ee378662be437"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/FacialHair/Full_Beard_Brown_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/FacialHair/Full_Beard_Brown_back.png",
+      "bytes": 6100,
+      "sha256": "9d3c12bbfa444ddcfe175775fd8b34f6edc8cd1d7e2444e49358cfdead7ed556"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/FacialHair/Full_Beard_Gray.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/FacialHair/Full_Beard_Gray.png",
+      "bytes": 22249,
+      "sha256": "719500c422c994d9b2efa9b0411b47af3f59f741405b049b63dcefcb67ec07d2"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/FacialHair/Full_Beard_Gray_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/FacialHair/Full_Beard_Gray_back.png",
+      "bytes": 6033,
+      "sha256": "ede2b243c1748a25aff2839151ba19b577df77564d4f21dd0d8afe31d37f7eb2"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/FacialHair/Goatee_Black.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/FacialHair/Goatee_Black.png",
+      "bytes": 13197,
+      "sha256": "011c1eb89a274bf7995b5dd33edd7ff7e3a255848db5e7a1c47f42886ffdb10e"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Back/Cape_Black.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Back/Cape_Black.png",
+      "bytes": 24179,
+      "sha256": "ad4b31b35b58c9d24d6174e3cc3bf40a607811283a3df1ff02454face3f02b1a"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Back/Cape_Black_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Back/Cape_Black_back.png",
+      "bytes": 6908,
+      "sha256": "89d1782f18bff9fdafe7df3ff05255b8cb6e9d8031fa6cdfae7569e7ffe1e999"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Back/Backpack_Brown.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Back/Backpack_Brown.png",
+      "bytes": 18859,
+      "sha256": "11dc5350f3810466a29b1005eeb540bbb6e11157a28bd6477f3caa70f9ec99a2"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Back/Backpack_Brown_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Back/Backpack_Brown_back.png",
+      "bytes": 5936,
+      "sha256": "fe679e2babc52575986f10285d1d8d7d5fea8dc4482015c6ae4ad4a035993d74"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Back/Quiver_Brown.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Back/Quiver_Brown.png",
+      "bytes": 18113,
+      "sha256": "699ab89062cb80f0a6acd90d5d52563a923e22d7ce88ea705a2574c631cd0a1a"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Back/Quiver_Brown_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Back/Quiver_Brown_back.png",
+      "bytes": 5883,
+      "sha256": "f32fa9e5ef68d0e90b4df5ee42cc868df557deeca0a050f829cf3570e924a26c"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Offhand/Lantern_Brass.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Offhand/Lantern_Brass.png",
+      "bytes": 13404,
+      "sha256": "3e13293ea9962cf3746cb970c564d638f757e61530e2403a844df3265c2c7064"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Offhand/Lantern_Brass_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Offhand/Lantern_Brass_back.png",
+      "bytes": 7891,
+      "sha256": "4befd1ff7f3a51c7d4f08eda617fc31c376ce2d04a75df941ea7dcffb50f6f15"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Offhand/Kite_Shield_Steel.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Offhand/Kite_Shield_Steel.png",
+      "bytes": 16954,
+      "sha256": "ee7852425b5bd7975119dc8a2fedd917b4d942b3bc6417f9648ceefc67413083"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Offhand/Kite_Shield_Steel_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Offhand/Kite_Shield_Steel_back.png",
+      "bytes": 8759,
+      "sha256": "b6b3fa64934f1eafbd0d0c546ad7532f9b309959e905f9a0b8f4bafecf01783e"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Offhand/Book_Purple.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Offhand/Book_Purple.png",
+      "bytes": 13316,
+      "sha256": "85b9fd284e9a3ed3b9012cc7a6f11582db0d68a6464357479da5c7ca5b51c58d"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Offhand/Book_Purple_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Offhand/Book_Purple_back.png",
+      "bytes": 7159,
+      "sha256": "e5de7f619cb5b63d104a6e629bab60ccc1a622039a55768db0f5c07e060e7353"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Offhand/Bow_Wood.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Offhand/Bow_Wood.png",
+      "bytes": 14519,
+      "sha256": "e193922671f9b891826dc8e8e26a4b91c3fe1e64fe6d2e9dc5c0caf76b4f45e8"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Offhand/Bow_Wood_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Offhand/Bow_Wood_back.png",
+      "bytes": 7765,
+      "sha256": "0b9350af0aff583b97c70e23d424322f5c401a14ee45c2bd58b019710b0a5275"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Weapon/Pickaxe_Steel.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Weapon/Pickaxe_Steel.png",
+      "bytes": 16408,
+      "sha256": "00e686883fd466ce9fb9c2c37c5245c01970379c206a61061ede9cac825c7fae"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Weapon/Pickaxe_Steel_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Weapon/Pickaxe_Steel_back.png",
+      "bytes": 9513,
+      "sha256": "0ec584ee8bfe73c7a05ce5fa9839bd2654965c8614014bee995b48749239b0bb"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Weapon/Sword_Steel.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Weapon/Sword_Steel.png",
+      "bytes": 13243,
+      "sha256": "435a09e3d5587b96875b597248fc00638161ec6b41f8502a1e60a567bb5d2461"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Weapon/Sword_Steel_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Weapon/Sword_Steel_back.png",
+      "bytes": 7821,
+      "sha256": "253705d2b0fe0ce94cc5316608f5b98654dd948bec73df84646d79804189b70f"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Weapon/Dagger_Steel.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Weapon/Dagger_Steel.png",
+      "bytes": 9567,
+      "sha256": "8f1d48fc8ed424f2fc791265b2decf7a88f6f3c8dc33dcdaf3c02a24a66aa59b"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Weapon/Dagger_Steel_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Weapon/Dagger_Steel_back.png",
+      "bytes": 6435,
+      "sha256": "2d96ba71f7bd6dae3aae67c322e63e4702600a36aaf7f9594491d548025e6fc8"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Weapon/Hammer_Steel.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Weapon/Hammer_Steel.png",
+      "bytes": 18502,
+      "sha256": "79dd315018baa95b6353bfb2478eae825f65ab0f1ee5780643e6e390a8a24d31"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Weapon/Hammer_Steel_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Weapon/Hammer_Steel_back.png",
+      "bytes": 10339,
+      "sha256": "30d89ee9a8348c3b7110472129e0acb4ad993a5b40f66da830fb8a43f165cc6e"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Weapon/Magic_Staff_Blue.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Weapon/Magic_Staff_Blue.png",
+      "bytes": 20657,
+      "sha256": "d8a5a916c6230b63b4c37f0813835a3447bd3e53dcb5c172f82a5275f5f6bc3c"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Weapon/Magic_Staff_Blue_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Weapon/Magic_Staff_Blue_back.png",
+      "bytes": 11002,
+      "sha256": "1fb082ea0ec144e2455d6ebd60dd88007f791c653f37b154f646c40be7c5f161"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Weapon/Magic_Staff_Green.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Weapon/Magic_Staff_Green.png",
+      "bytes": 20921,
+      "sha256": "221a9999364c1fe7289e8db11508b90df0003ea4ad1b3287fbdedf73835ad08a"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Weapon/Magic_Staff_Green_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Weapon/Magic_Staff_Green_back.png",
+      "bytes": 11219,
+      "sha256": "51e2557ca13d9638ed398e129ceae577ab0a00730c3755b25cae42a942169f95"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Weapon/Wand_Blue.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Weapon/Wand_Blue.png",
+      "bytes": 11215,
+      "sha256": "e14076c2d260d00bb65586870e3de4607a6b0f30b7749e45653b8893a4f55de3"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Weapon/Wand_Blue_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Weapon/Wand_Blue_back.png",
+      "bytes": 7234,
+      "sha256": "8312b999924b824f49bfbd195b97cd1258ad1d90eafe98b0a09616897a463942"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Weapon/Spear_Steel.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Weapon/Spear_Steel.png",
+      "bytes": 17074,
+      "sha256": "2f856e8937c660b9ef7579219f93b7b9a86572dcef83ba0e8f08b43ce6255020"
+    },
+    {
+      "path": "source/cozyric/Layers/Body_B/Weapon/Spear_Steel_back.png",
+      "archive_path": "PixelCharacterCreator8D/Layers/Body_B/Weapon/Spear_Steel_back.png",
+      "bytes": 9297,
+      "sha256": "986f29d817d91bc802d3e488e52bd9652c878050eda3165a3578850ddbf479f1"
+    }
+  ]
+}

@@ -1,0 +1,1956 @@
+{
+  "schema": 1,
+  "status": "Stopped at user request; historical evidence condensed before simulator work. Not a completed qualification.",
+  "run": {
+    "startedUtc": "2026-11-14T07:53:46Z",
+    "deadlineUtc": "2026-11-14T19:53:46Z",
+    "baselineCommit": "b8e86fb",
+    "phase": "stopped at user request; final comparison and handoff incomplete",
+    "limits": {
+      "memoryBytes": 24000000000,
+      "cpuCores": 16
+    },
+    "topology": "3 distinct fakes, shared isolated namespace, same Linux host",
+    "shipLimits": {
+      "memoryBytesEach": 4294967296,
+      "cpuCoresEach": 2
+    },
+    "driverLimits": {
+      "memoryBytes": 2147483648,
+      "cpuCores": 2
+    },
+    "publicNetwork": false,
+    "otherDeviceVerified": false,
+    "tools": {
+      "driverPython": "Python 3.15.2",
+      "supervisorPython": "Python 3.14.8",
+      "node": "v26.13.0",
+      "browser": "Chromium 155.0.8059.84 Arch Linux",
+      "plotPython": "3.12.12",
+      "matplotlib": "3.11.2"
+    },
+    "stoppedUtc": "2026-11-14T15:03:49.561442+00:00"
+  },
+  "dependencies": {
+    "grubbery": {
+      "repository": "https://github.com/nisfeb/grubbery.git",
+      "branchContext": "dist/single-release",
+      "commit": "ff2b66b58d1ed15f4aecbe7a065559028eb1fb7b",
+      "license": "MIT"
+    },
+    "vere": {
+      "version": "4.6-5a7614f",
+      "ociImage": "docker.io/tloncorp/vere@sha256:47fbcf0710ded939931ce3c6408864cee5e8848c5765da0b51a90ca0b1ab1afd",
+      "commit": "5a7614f69bbc783736b08965fdc0a2534bb42e82"
+    },
+    "pill": {
+      "url": "https://bootstrap.urbit.org/urbit-v4.6.pill?generation=1790171686269740",
+      "sha256": "f8b08c53dd6d0aa9c4f7654f0a7bcd11e94089222888a3c99c0a10eedcbb377b",
+      "bytes": 217421172,
+      "baseKelvin": [
+        "zuse",
+        408
+      ],
+      "observedEyreSourceSha256": "34353e2ddfd226a2603f49904ea159053757df0de2099edd459c0ebd3d54e906"
+    },
+    "wireProtocol": 1,
+    "savedStateSchema": 2,
+    "tools": {
+      "node": ">=22",
+      "python": ">=3.11",
+      "browserTest": "Chromium with DevTools protocol (optional)"
+    },
+    "qualification": "Local disposable fakes only. See experiments/local-2026-11-14; bundled shell tools have four recorded build failures. This is not a blanket production endorsement."
+  },
+  "quantiles": "sorted values[floor((n-1)*q)]; milliseconds; warmups excluded",
+  "retention": "Raw logs, variant trees, screenshots and intermediate reports intentionally removed. Original artifact digests identify the input records, but do not reproduce them. No new measurements were run for this summary.",
+  "comparison": {
+    "startedUtc": "2026-11-14T10:27:49.456154+00:00",
+    "count": 1000,
+    "home": "bud",
+    "host": "nec",
+    "ships": [
+      "bud",
+      "nec",
+      "zod"
+    ],
+    "phases": [
+      {
+        "index": 0,
+        "family": "candidate",
+        "version": "0.5.30",
+        "sourceSha256": "8cc00fa9e33ec39b779d1a30bd5641cace5a544d286edb6a1a2b5ce77da07df7",
+        "status": "complete"
+      },
+      {
+        "index": 1,
+        "family": "baseline",
+        "version": "0.5.31",
+        "sourceSha256": "8a6d01f530600ca074b6c672bff52a2d89035c3e3e94c20262703b2f3f0a47d6",
+        "status": "complete"
+      },
+      {
+        "index": 2,
+        "family": "candidate",
+        "version": "0.5.32",
+        "sourceSha256": "6b676ea1807b3a5789664402510ec2cd6246a61b05e85bb7b58cac2f8ee409fd",
+        "status": "complete"
+      },
+      {
+        "index": 3,
+        "family": "baseline",
+        "version": "0.5.33",
+        "sourceSha256": "f07fa51b89d98085a5aee55f611f6fa323a61f7663d66d845124c0dda15ec8da",
+        "status": "complete"
+      },
+      {
+        "index": 4,
+        "family": "candidate",
+        "version": "0.5.34",
+        "sourceSha256": "445c09ba21fac9781641421da1af425d9cd3f8cc606c49c6e60cf215f683d372",
+        "status": "complete"
+      }
+    ],
+    "families": {
+      "candidate": "b08bbd296a70faf16b0236e0cc8fcea1c60b1d4eab3c827e806a46b1ef7b8539",
+      "baseline": "853f3f5cb91842ec323b666dae280afb646c3fc964e6b5b4d117974986fe42c3"
+    },
+    "hashDefinition": "sorted code-relative path + NUL + bytes; family hash excludes version.json",
+    "finishedUtc": "2026-11-14T11:56:34.730932+00:00"
+  },
+  "commands": [
+    {
+      "file": "battery-continuation/asset-contention-1/commands.jsonl",
+      "n": 200,
+      "p50": 906.5319939982146,
+      "p95": 1580.4600699339062,
+      "p99": 1640.882876003161,
+      "max": 2189.8763689678162,
+      "missed50": 200,
+      "missed100": 200,
+      "finalSummaryPresent": true,
+      "failures": 0,
+      "rejections": 0,
+      "corrections": 0,
+      "queueMax": 1,
+      "homeOutcome": {
+        "n": 200,
+        "p50": 659,
+        "p95": 1220,
+        "p99": 1413,
+        "max": 1434,
+        "missed50": 200,
+        "missed100": 200
+      },
+      "lateness": {
+        "n": 200,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "missed50": 0,
+        "missed100": 0
+      },
+      "overlappingAssets": {
+        "n": 200,
+        "p50": 906.5319939982146,
+        "p95": 1580.4600699339062,
+        "p99": 1640.882876003161,
+        "max": 2189.8763689678162,
+        "missed50": 200,
+        "missed100": 200
+      },
+      "metadata": {
+        "timestamp": "2026-11-14T13:10:26.940498+00:00",
+        "home": "bud",
+        "host": "nec",
+        "windowMs": 0,
+        "warmup": 10,
+        "asset": null,
+        "appVersion": "0.5.34",
+        "sourceSha256": "445c09ba21fac9781641421da1af425d9cd3f8cc606c49c6e60cf215f683d372",
+        "transport": "Grubbery/Ames, real local fakes; client HTTP to home only"
+      },
+      "originalArtifactSha256": "0f560d039d1013a31ab18003010131ad0c47aef4112393135d4fef7b437b59e9"
+    },
+    {
+      "file": "battery-continuation/asset-contention-2/commands.jsonl",
+      "n": 200,
+      "p50": 929.0660300757736,
+      "p95": 1616.2726880284026,
+      "p99": 1689.2517230007797,
+      "max": 8199.756687041372,
+      "missed50": 200,
+      "missed100": 200,
+      "finalSummaryPresent": true,
+      "failures": 0,
+      "rejections": 0,
+      "corrections": 0,
+      "queueMax": 1,
+      "homeOutcome": {
+        "n": 200,
+        "p50": 683,
+        "p95": 1289,
+        "p99": 1434,
+        "max": 7965,
+        "missed50": 200,
+        "missed100": 200
+      },
+      "lateness": {
+        "n": 200,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "missed50": 0,
+        "missed100": 0
+      },
+      "overlappingAssets": {
+        "n": 200,
+        "p50": 929.0660300757736,
+        "p95": 1616.2726880284026,
+        "p99": 1689.2517230007797,
+        "max": 8199.756687041372,
+        "missed50": 200,
+        "missed100": 200
+      },
+      "metadata": {
+        "timestamp": "2026-11-14T13:14:48.106310+00:00",
+        "home": "bud",
+        "host": "nec",
+        "windowMs": 0,
+        "warmup": 10,
+        "asset": null,
+        "appVersion": "0.5.34",
+        "sourceSha256": "445c09ba21fac9781641421da1af425d9cd3f8cc606c49c6e60cf215f683d372",
+        "transport": "Grubbery/Ames, real local fakes; client HTTP to home only"
+      },
+      "originalArtifactSha256": "0f4bb891a4eb36c60efd3258072a64c46976831bb69fe4eb744adfedbe7e3fcf"
+    },
+    {
+      "file": "battery-continuation/post-load-explicit.jsonl",
+      "n": 1000,
+      "p50": 809.6410019788891,
+      "p95": 927.1475849673152,
+      "p99": 1032.4441120028496,
+      "max": 1663.4659389965236,
+      "missed50": 1000,
+      "missed100": 1000,
+      "finalSummaryPresent": true,
+      "failures": 0,
+      "rejections": 0,
+      "corrections": 0,
+      "queueMax": 1,
+      "homeOutcome": {
+        "n": 1000,
+        "p50": 585,
+        "p95": 648,
+        "p99": 778,
+        "max": 802,
+        "missed50": 1000,
+        "missed100": 1000
+      },
+      "lateness": {
+        "n": 1000,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "missed50": 0,
+        "missed100": 0
+      },
+      "metadata": {
+        "timestamp": "2026-11-14T13:19:20.946501+00:00",
+        "home": "bud",
+        "host": "nec",
+        "windowMs": 0,
+        "warmup": 20,
+        "asset": null,
+        "appVersion": "0.5.34",
+        "sourceSha256": "445c09ba21fac9781641421da1af425d9cd3f8cc606c49c6e60cf215f683d372",
+        "transport": "Grubbery/Ames, real local fakes; client HTTP to home only"
+      },
+      "originalArtifactSha256": "fcdf13d7519238902e6a5a5d98ac3aa1a79e63cff596f760ccf20ff5f3f0d734"
+    },
+    {
+      "file": "battery-continuation/window-1000.jsonl",
+      "n": 100,
+      "p50": 999.5051920413971,
+      "p95": 1088.2810419425368,
+      "p99": 1639.1332619823515,
+      "max": 1840.1033378904685,
+      "missed50": 100,
+      "missed100": 100,
+      "finalSummaryPresent": true,
+      "failures": 0,
+      "rejections": 0,
+      "corrections": 0,
+      "queueMax": 1,
+      "homeOutcome": {
+        "n": 100,
+        "p50": 780,
+        "p95": 871,
+        "p99": 1432,
+        "max": 1626,
+        "missed50": 100,
+        "missed100": 100
+      },
+      "lateness": {
+        "n": 100,
+        "p50": 19,
+        "p95": 166,
+        "p99": 274,
+        "max": 331,
+        "missed50": 21,
+        "missed100": 12
+      },
+      "metadata": {
+        "timestamp": "2026-11-14T13:03:30.716645+00:00",
+        "home": "bud",
+        "host": "nec",
+        "windowMs": 1000,
+        "warmup": 20,
+        "asset": null,
+        "appVersion": "0.5.34",
+        "sourceSha256": "445c09ba21fac9781641421da1af425d9cd3f8cc606c49c6e60cf215f683d372",
+        "transport": "Grubbery/Ames, real local fakes; client HTTP to home only"
+      },
+      "originalArtifactSha256": "0616f5f632894c98b560f15c7b1dba859f464ede1fa125931c637e13c4ff46cb"
+    },
+    {
+      "file": "battery-continuation/window-2000.jsonl",
+      "n": 100,
+      "p50": 1997.121624997817,
+      "p95": 2057.687381049618,
+      "p99": 2231.234925915487,
+      "max": 2231.2371869338676,
+      "missed50": 100,
+      "missed100": 100,
+      "finalSummaryPresent": true,
+      "failures": 0,
+      "rejections": 0,
+      "corrections": 0,
+      "queueMax": 1,
+      "homeOutcome": {
+        "n": 100,
+        "p50": 1783,
+        "p95": 1841,
+        "p99": 1984,
+        "max": 2022,
+        "missed50": 100,
+        "missed100": 100
+      },
+      "lateness": {
+        "n": 100,
+        "p50": 19,
+        "p95": 64,
+        "p99": 99,
+        "max": 244,
+        "missed50": 8,
+        "missed100": 1
+      },
+      "metadata": {
+        "timestamp": "2026-11-14T13:06:20.766293+00:00",
+        "home": "bud",
+        "host": "nec",
+        "windowMs": 2000,
+        "warmup": 20,
+        "asset": null,
+        "appVersion": "0.5.34",
+        "sourceSha256": "445c09ba21fac9781641421da1af425d9cd3f8cc606c49c6e60cf215f683d372",
+        "transport": "Grubbery/Ames, real local fakes; client HTTP to home only"
+      },
+      "originalArtifactSha256": "1a5059603a7647beee71d4dc065c0473b4f2f34555b1b0fdaddbd2328dc4313f"
+    },
+    {
+      "file": "battery-continuation/window-250.jsonl",
+      "n": 100,
+      "p50": 902.449700050056,
+      "p95": 999.82919706963,
+      "p99": 1067.454683012329,
+      "max": 1112.4966960633174,
+      "missed50": 100,
+      "missed100": 100,
+      "finalSummaryPresent": true,
+      "failures": 0,
+      "rejections": 0,
+      "corrections": 0,
+      "queueMax": 1,
+      "homeOutcome": {
+        "n": 100,
+        "p50": 689,
+        "p95": 786,
+        "p99": 853,
+        "max": 892,
+        "missed50": 100,
+        "missed100": 100
+      },
+      "lateness": {
+        "n": 100,
+        "p50": 106,
+        "p95": 203,
+        "p99": 235,
+        "max": 277,
+        "missed50": 68,
+        "missed100": 52
+      },
+      "metadata": {
+        "timestamp": "2026-11-14T12:58:44.216865+00:00",
+        "home": "bud",
+        "host": "nec",
+        "windowMs": 250,
+        "warmup": 20,
+        "asset": null,
+        "appVersion": "0.5.34",
+        "sourceSha256": "445c09ba21fac9781641421da1af425d9cd3f8cc606c49c6e60cf215f683d372",
+        "transport": "Grubbery/Ames, real local fakes; client HTTP to home only"
+      },
+      "originalArtifactSha256": "36343434f61827e1a06696cdb990dd15d005357c2a6f1773654e4b4f6beec46d"
+    },
+    {
+      "file": "battery-continuation/window-500.jsonl",
+      "n": 100,
+      "p50": 997.1908630104735,
+      "p95": 1057.3594239540398,
+      "p99": 1164.186333073303,
+      "max": 1174.5609620120376,
+      "missed50": 100,
+      "missed100": 100,
+      "finalSummaryPresent": true,
+      "failures": 0,
+      "rejections": 0,
+      "corrections": 0,
+      "queueMax": 1,
+      "homeOutcome": {
+        "n": 100,
+        "p50": 783,
+        "p95": 835,
+        "p99": 929,
+        "max": 944,
+        "missed50": 100,
+        "missed100": 100
+      },
+      "lateness": {
+        "n": 100,
+        "p50": 19,
+        "p95": 86,
+        "p99": 99,
+        "max": 102,
+        "missed50": 16,
+        "missed100": 1
+      },
+      "metadata": {
+        "timestamp": "2026-11-14T13:01:02.773063+00:00",
+        "home": "bud",
+        "host": "nec",
+        "windowMs": 500,
+        "warmup": 20,
+        "asset": null,
+        "appVersion": "0.5.34",
+        "sourceSha256": "445c09ba21fac9781641421da1af425d9cd3f8cc606c49c6e60cf215f683d372",
+        "transport": "Grubbery/Ames, real local fakes; client HTTP to home only"
+      },
+      "originalArtifactSha256": "9adbf2f7357eceb50bc2f2db6b58d04d81ee6a1a16fd29aaca9c64d193c1e93a"
+    },
+    {
+      "file": "candidate-044/screen.jsonl",
+      "n": 100,
+      "p50": 508.8932599173859,
+      "p95": 616.3318259641528,
+      "p99": 696.5515690390021,
+      "max": 850.6481780204922,
+      "missed50": 100,
+      "missed100": 100,
+      "finalSummaryPresent": true,
+      "failures": 0,
+      "rejections": 0,
+      "corrections": 0,
+      "queueMax": null,
+      "homeOutcome": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null,
+        "missed50": 0,
+        "missed100": 0
+      },
+      "lateness": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null,
+        "missed50": 0,
+        "missed100": 0
+      },
+      "metadata": {
+        "timestamp": "2026-11-14T14:48:38.638009+00:00",
+        "home": "bud",
+        "host": "nec",
+        "windowMs": 0,
+        "warmup": 20,
+        "asset": null,
+        "appVersion": "0.5.44",
+        "sourceSha256": "33b1f8392142b10e95adf3f224930917c2b42d50c6c9c53f45709588bc458b5c",
+        "transport": "Grubbery/Ames, real local fakes; client HTTP to home only"
+      },
+      "originalArtifactSha256": "191e6a3efd27296d78984884ad00729a6ef0540460e04bd378f907b113c25f16"
+    },
+    {
+      "file": "comparison/0-candidate.jsonl",
+      "n": 1000,
+      "p50": 792.0080930925906,
+      "p95": 871.1598730878904,
+      "p99": 1007.3738649953157,
+      "max": 1207.4764439603314,
+      "missed50": 1000,
+      "missed100": 1000,
+      "finalSummaryPresent": true,
+      "failures": 0,
+      "rejections": 0,
+      "corrections": 0,
+      "queueMax": 1,
+      "homeOutcome": {
+        "n": 1000,
+        "p50": 571,
+        "p95": 631,
+        "p99": 781,
+        "max": 919,
+        "missed50": 1000,
+        "missed100": 1000
+      },
+      "lateness": {
+        "n": 1000,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "missed50": 0,
+        "missed100": 0
+      },
+      "metadata": {
+        "timestamp": "2026-11-14T10:29:46.846371+00:00",
+        "home": "bud",
+        "host": "nec",
+        "windowMs": 0,
+        "warmup": 20,
+        "asset": null,
+        "appVersion": "0.5.30",
+        "sourceSha256": "8cc00fa9e33ec39b779d1a30bd5641cace5a544d286edb6a1a2b5ce77da07df7",
+        "transport": "Grubbery/Ames, real local fakes; client HTTP to home only"
+      },
+      "originalArtifactSha256": "22df58b23c02a53798e73bb6a9c29d3be16b4c154c434c6f02b957d8b25b55ad"
+    },
+    {
+      "file": "comparison/1-baseline.jsonl",
+      "n": 1000,
+      "p50": 1094.497382058762,
+      "p95": 1180.5750950006768,
+      "p99": 1313.494898029603,
+      "max": 1397.0938549609855,
+      "missed50": 1000,
+      "missed100": 1000,
+      "finalSummaryPresent": true,
+      "failures": 0,
+      "rejections": 0,
+      "corrections": 0,
+      "queueMax": 1,
+      "homeOutcome": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null,
+        "missed50": 0,
+        "missed100": 0
+      },
+      "lateness": {
+        "n": 1000,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "missed50": 0,
+        "missed100": 0
+      },
+      "metadata": {
+        "timestamp": "2026-11-14T10:45:32.018371+00:00",
+        "home": "bud",
+        "host": "nec",
+        "windowMs": 0,
+        "warmup": 20,
+        "asset": null,
+        "appVersion": "0.5.31",
+        "sourceSha256": "8a6d01f530600ca074b6c672bff52a2d89035c3e3e94c20262703b2f3f0a47d6",
+        "transport": "Grubbery/Ames, real local fakes; client HTTP to home only"
+      },
+      "originalArtifactSha256": "d4c36904b6124ad009075a015b9c4e227f234c3b3bc55903b5d23eedcdbc8f72"
+    },
+    {
+      "file": "comparison/2-candidate.jsonl",
+      "n": 1000,
+      "p50": 796.6367079643533,
+      "p95": 908.88827200979,
+      "p99": 1033.4443539613858,
+      "max": 1085.7250610133633,
+      "missed50": 1000,
+      "missed100": 1000,
+      "finalSummaryPresent": true,
+      "failures": 0,
+      "rejections": 0,
+      "corrections": 0,
+      "queueMax": 1,
+      "homeOutcome": {
+        "n": 1000,
+        "p50": 574,
+        "p95": 649,
+        "p99": 790,
+        "max": 856,
+        "missed50": 1000,
+        "missed100": 1000
+      },
+      "lateness": {
+        "n": 1000,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "missed50": 0,
+        "missed100": 0
+      },
+      "metadata": {
+        "timestamp": "2026-11-14T11:06:09.766581+00:00",
+        "home": "bud",
+        "host": "nec",
+        "windowMs": 0,
+        "warmup": 20,
+        "asset": null,
+        "appVersion": "0.5.32",
+        "sourceSha256": "6b676ea1807b3a5789664402510ec2cd6246a61b05e85bb7b58cac2f8ee409fd",
+        "transport": "Grubbery/Ames, real local fakes; client HTTP to home only"
+      },
+      "originalArtifactSha256": "7527a9c3b8e91a96d30b9f11e31924b7854d93c582d3f158ce7bf91cb70144f5"
+    },
+    {
+      "file": "comparison/3-baseline.jsonl",
+      "n": 1000,
+      "p50": 1101.719541940838,
+      "p95": 1238.6118900030851,
+      "p99": 1372.054988052696,
+      "max": 1596.2224669056013,
+      "missed50": 1000,
+      "missed100": 1000,
+      "finalSummaryPresent": true,
+      "failures": 0,
+      "rejections": 0,
+      "corrections": 0,
+      "queueMax": 1,
+      "homeOutcome": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null,
+        "missed50": 0,
+        "missed100": 0
+      },
+      "lateness": {
+        "n": 1000,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "missed50": 0,
+        "missed100": 0
+      },
+      "metadata": {
+        "timestamp": "2026-11-14T11:22:07.099656+00:00",
+        "home": "bud",
+        "host": "nec",
+        "windowMs": 0,
+        "warmup": 20,
+        "asset": null,
+        "appVersion": "0.5.33",
+        "sourceSha256": "f07fa51b89d98085a5aee55f611f6fa323a61f7663d66d845124c0dda15ec8da",
+        "transport": "Grubbery/Ames, real local fakes; client HTTP to home only"
+      },
+      "originalArtifactSha256": "daf58d795cb0eef2503ae916a1821b7b92731313630c7cbb893afd632513072e"
+    },
+    {
+      "file": "comparison/4-candidate.jsonl",
+      "n": 1000,
+      "p50": 793.3198519749567,
+      "p95": 862.8353469539434,
+      "p99": 995.0273160357028,
+      "max": 1178.4277480328456,
+      "missed50": 1000,
+      "missed100": 1000,
+      "finalSummaryPresent": true,
+      "failures": 0,
+      "rejections": 0,
+      "corrections": 0,
+      "queueMax": 1,
+      "homeOutcome": {
+        "n": 1000,
+        "p50": 571,
+        "p95": 624,
+        "p99": 766,
+        "max": 806,
+        "missed50": 1000,
+        "missed100": 1000
+      },
+      "lateness": {
+        "n": 1000,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "missed50": 0,
+        "missed100": 0
+      },
+      "metadata": {
+        "timestamp": "2026-11-14T11:43:01.059453+00:00",
+        "home": "bud",
+        "host": "nec",
+        "windowMs": 0,
+        "warmup": 20,
+        "asset": null,
+        "appVersion": "0.5.34",
+        "sourceSha256": "445c09ba21fac9781641421da1af425d9cd3f8cc606c49c6e60cf215f683d372",
+        "transport": "Grubbery/Ames, real local fakes; client HTTP to home only"
+      },
+      "originalArtifactSha256": "4c73c0ef229dd419d320b076800403fa31765cb2648c2f01e90e8951fe93c6dd"
+    },
+    {
+      "file": "direct-inbox/baseline-two-continuous/commands.jsonl",
+      "n": 200,
+      "p50": 934.0712539851665,
+      "p95": 1638.9742060564458,
+      "p99": 1967.3877250170335,
+      "max": 1999.5680069550872,
+      "missed50": 200,
+      "missed100": 200,
+      "finalSummaryPresent": true,
+      "failures": 0,
+      "rejections": 0,
+      "corrections": 0,
+      "queueMax": 1,
+      "homeOutcome": {
+        "n": 200,
+        "p50": 690,
+        "p95": 1274,
+        "p99": 1625,
+        "max": 1736,
+        "missed50": 200,
+        "missed100": 200
+      },
+      "lateness": {
+        "n": 200,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "missed50": 0,
+        "missed100": 0
+      },
+      "overlappingAssets": {
+        "n": 200,
+        "p50": 934.0712539851665,
+        "p95": 1638.9742060564458,
+        "p99": 1967.3877250170335,
+        "max": 1999.5680069550872,
+        "missed50": 200,
+        "missed100": 200
+      },
+      "metadata": {
+        "home": "bud",
+        "host": "nec",
+        "appVersion": "0.5.34",
+        "sourceSha256": "445c09ba21fac9781641421da1af425d9cd3f8cc606c49c6e60cf215f683d372",
+        "transport": "Grubbery/Ames, real local fakes; client HTTP to home only"
+      },
+      "originalArtifactSha256": "1da2367775a9006fb7decd04afb98436f98b591287868c02bda1c705e8524b94"
+    }
+  ],
+  "controls": [
+    {
+      "file": "battery/gall-bud-nec.json",
+      "measured": {
+        "n": 1000,
+        "p50": 87.203,
+        "p95": 148.361,
+        "p99": 191.864,
+        "max": 365.158,
+        "missed50": 998,
+        "missed100": 306
+      },
+      "outcome": {
+        "samples": 1000,
+        "p50": 87.203,
+        "p95": 148.361,
+        "p99": 191.864,
+        "max": 365.158,
+        "missed50": 998,
+        "missed100": 306,
+        "faults": 0,
+        "nacks": 0,
+        "unresolved": 0,
+        "active": false
+      },
+      "metadata": {
+        "codeTreeSha256": "445c09ba21fac9781641421da1af425d9cd3f8cc606c49c6e60cf215f683d372",
+        "kind": "gall-control",
+        "home": "bud",
+        "host": "nec",
+        "payloadBytes": 64,
+        "savedPeerState": false,
+        "runId": null,
+        "runIdentityGuard": false,
+        "collectorError": null,
+        "scopedWires": false,
+        "second": null,
+        "physicalRecipients": 1,
+        "leanDeadline": false,
+        "startedUtc": "2026-11-14T11:57:01.478745+00:00",
+        "installedGameVersions": {
+          "bud": "0.5.34",
+          "nec": "0.5.34"
+        },
+        "condition": "serial sustained battery",
+        "elapsedSeconds": 98.32777467893902,
+        "sourceSha256": "ab8238c93165544f56e355142a6047dad99ddc71e7514860cd8bb32b224b0ac8",
+        "timing": "origin now.bowl: send to matching peer pong; consumption ACKs are counted but are not a sample completion barrier; no peer game fixture; HTTP excluded",
+        "transport": "Gall noun pokes on real local fakes; diagnostic echo, not game logic",
+        "requested": 1000
+      },
+      "originalArtifactSha256": "83661e1324ec2bfc28dc0c924fbd3abdfc69a29201f976204dcdc2dd92e4ccf8"
+    },
+    {
+      "file": "battery/lean-one-1.json",
+      "measured": {
+        "n": 1000,
+        "p50": 234.244,
+        "p95": 348.166,
+        "p99": 429.694,
+        "max": 575.66,
+        "missed50": 1000,
+        "missed100": 1000
+      },
+      "outcome": {
+        "samples": 1000,
+        "p50": 234.244,
+        "p95": 348.166,
+        "p99": 429.694,
+        "max": 575.66,
+        "missed50": 1000,
+        "missed100": 1000,
+        "faults": 0,
+        "nacks": null,
+        "unresolved": 0,
+        "active": false
+      },
+      "metadata": {
+        "codeTreeSha256": "445c09ba21fac9781641421da1af425d9cd3f8cc606c49c6e60cf215f683d372",
+        "kind": "grubbery-control",
+        "home": "bud",
+        "host": "nec",
+        "payloadBytes": 64,
+        "savedPeerState": true,
+        "runId": "b1de2722a71c4f4c86e279548f9ff01a",
+        "runIdentityGuard": true,
+        "collectorError": null,
+        "scopedWires": true,
+        "second": null,
+        "physicalRecipients": 1,
+        "leanDeadline": true,
+        "startedUtc": "2026-11-14T11:58:57.722048+00:00",
+        "installedGameVersions": {
+          "bud": "0.5.34",
+          "nec": "0.5.34"
+        },
+        "condition": "serial sustained battery",
+        "elapsedSeconds": 250.05308769200929,
+        "sourceSha256": "b78f4f8970d0eafd838ca57d07a82489272158354b2531ebb981b23468b2da69",
+        "timing": "home Hoon event clock: round start to matching applied pongs and consumption ACKs; includes selected fixture commit and helper/timer scaffolding; HTTP excluded",
+        "transport": "Grubbery fixed-route pokes on real local fakes; diagnostic echo, not game logic",
+        "requested": 1000
+      },
+      "originalArtifactSha256": "a6f16d6ab806596e6b245eef097fc59a842ba7892dd2941b7f79bd979eec0376"
+    },
+    {
+      "file": "battery/lean-one-2.json",
+      "measured": {
+        "n": 1000,
+        "p50": 235.663,
+        "p95": 348.136,
+        "p99": 441.184,
+        "max": 654.456,
+        "missed50": 1000,
+        "missed100": 1000
+      },
+      "outcome": {
+        "samples": 1000,
+        "p50": 235.663,
+        "p95": 348.136,
+        "p99": 441.184,
+        "max": 654.456,
+        "missed50": 1000,
+        "missed100": 1000,
+        "faults": 0,
+        "nacks": null,
+        "unresolved": 0,
+        "active": false
+      },
+      "metadata": {
+        "codeTreeSha256": "445c09ba21fac9781641421da1af425d9cd3f8cc606c49c6e60cf215f683d372",
+        "kind": "grubbery-control",
+        "home": "bud",
+        "host": "nec",
+        "payloadBytes": 64,
+        "savedPeerState": true,
+        "runId": "987356b14668482c8a135667ea62145d",
+        "runIdentityGuard": true,
+        "collectorError": null,
+        "scopedWires": true,
+        "second": null,
+        "physicalRecipients": 1,
+        "leanDeadline": true,
+        "startedUtc": "2026-11-14T12:09:08.854154+00:00",
+        "installedGameVersions": {
+          "bud": "0.5.34",
+          "nec": "0.5.34"
+        },
+        "condition": "serial sustained battery",
+        "elapsedSeconds": 252.45823231106624,
+        "collectorPollSeconds": 2,
+        "observerLimitation": "HTTP start/collection operations are outside sample boundaries; concurrent report polls can still consume ship CPU and perturb samples.",
+        "sourceSha256": "b78f4f8970d0eafd838ca57d07a82489272158354b2531ebb981b23468b2da69",
+        "timing": "home Hoon event clock: round start to matching applied pongs and consumption ACKs; includes selected fixture commit and helper/timer scaffolding; HTTP excluded",
+        "transport": "Grubbery fixed-route pokes on real local fakes; diagnostic echo, not game logic",
+        "requested": 1000
+      },
+      "originalArtifactSha256": "1683dddf7e020dc013faf846ce2ca75efbb0efc952a1e69a25235d347dbd6bef"
+    },
+    {
+      "file": "battery/lean-one-3.json",
+      "measured": {
+        "n": 1000,
+        "p50": 234.076,
+        "p95": 343.375,
+        "p99": 441.321,
+        "max": 605.613,
+        "missed50": 1000,
+        "missed100": 1000
+      },
+      "outcome": {
+        "samples": 1000,
+        "p50": 234.076,
+        "p95": 343.375,
+        "p99": 441.321,
+        "max": 605.613,
+        "missed50": 1000,
+        "missed100": 1000,
+        "faults": 0,
+        "nacks": null,
+        "unresolved": 0,
+        "active": false
+      },
+      "metadata": {
+        "codeTreeSha256": "445c09ba21fac9781641421da1af425d9cd3f8cc606c49c6e60cf215f683d372",
+        "kind": "grubbery-control",
+        "home": "bud",
+        "host": "nec",
+        "payloadBytes": 64,
+        "savedPeerState": true,
+        "runId": "f164ef33012f4960abdbc4e32c116d19",
+        "runIdentityGuard": true,
+        "collectorError": null,
+        "scopedWires": true,
+        "second": null,
+        "physicalRecipients": 1,
+        "leanDeadline": true,
+        "startedUtc": "2026-11-14T12:19:26.018747+00:00",
+        "installedGameVersions": {
+          "bud": "0.5.34",
+          "nec": "0.5.34"
+        },
+        "condition": "serial sustained battery",
+        "elapsedSeconds": 251.97440819907933,
+        "collectorPollSeconds": 2,
+        "observerLimitation": "HTTP start/collection operations are outside sample boundaries; concurrent report polls can still consume ship CPU and perturb samples.",
+        "sourceSha256": "b78f4f8970d0eafd838ca57d07a82489272158354b2531ebb981b23468b2da69",
+        "timing": "home Hoon event clock: round start to matching applied pongs and consumption ACKs; includes selected fixture commit and helper/timer scaffolding; HTTP excluded",
+        "transport": "Grubbery fixed-route pokes on real local fakes; diagnostic echo, not game logic",
+        "requested": 1000
+      },
+      "originalArtifactSha256": "3bdd299d882cd18f26cd5e546de5e48be14982459f73ac58544fe6a6ad4160a4"
+    },
+    {
+      "file": "battery/lean-role-swap-probe.json",
+      "measured": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null,
+        "missed50": 0,
+        "missed100": 0
+      },
+      "outcome": {
+        "samples": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null,
+        "missed50": 0,
+        "missed100": 0,
+        "faults": 1,
+        "nacks": null,
+        "unresolved": 20,
+        "active": false
+      },
+      "metadata": {
+        "codeTreeSha256": "445c09ba21fac9781641421da1af425d9cd3f8cc606c49c6e60cf215f683d372",
+        "kind": "grubbery-control",
+        "home": "zod",
+        "host": "bud",
+        "payloadBytes": 64,
+        "savedPeerState": true,
+        "runId": "88b443cdae0b4dfe8e6e1ee95dc3cdb3",
+        "runIdentityGuard": true,
+        "collectorError": null,
+        "scopedWires": true,
+        "second": null,
+        "physicalRecipients": 1,
+        "leanDeadline": true,
+        "startedUtc": "2026-11-14T12:33:13.084217+00:00",
+        "installedGameVersions": {
+          "zod": "0.5.34",
+          "bud": "0.5.34"
+        },
+        "condition": "role-swap failure diagnostic retry after route probe",
+        "elapsedSeconds": 2.3914190859068185,
+        "collectorPollSeconds": 2,
+        "observerLimitation": "HTTP start/collection operations are outside sample boundaries; concurrent report polls can still consume ship CPU and perturb samples.",
+        "sourceSha256": "b78f4f8970d0eafd838ca57d07a82489272158354b2531ebb981b23468b2da69",
+        "timing": "home Hoon event clock: round start to matching applied pongs and consumption ACKs; includes selected fixture commit and helper/timer scaffolding; HTTP excluded",
+        "transport": "Grubbery fixed-route pokes on real local fakes; diagnostic echo, not game logic",
+        "requested": 20
+      },
+      "originalArtifactSha256": "bbf5db3fb71cd0c56f6f1e4e6449b16ef10937278e27d9a07c5b97ee6ea95957"
+    },
+    {
+      "file": "battery/lean-role-swap-repaired.json",
+      "measured": {
+        "n": 20,
+        "p50": 240.485,
+        "p95": 327.826,
+        "p99": 327.826,
+        "max": 452.842,
+        "missed50": 20,
+        "missed100": 20
+      },
+      "outcome": {
+        "samples": 20,
+        "p50": 240.485,
+        "p95": 327.826,
+        "p99": 327.826,
+        "max": 452.842,
+        "missed50": 20,
+        "missed100": 20,
+        "faults": 0,
+        "nacks": null,
+        "unresolved": 0,
+        "active": false
+      },
+      "metadata": {
+        "codeTreeSha256": "445c09ba21fac9781641421da1af425d9cd3f8cc606c49c6e60cf215f683d372",
+        "kind": "grubbery-control",
+        "home": "zod",
+        "host": "bud",
+        "payloadBytes": 64,
+        "savedPeerState": true,
+        "runId": "bfd3c00ce3ed4208b58957ac3f99ec46",
+        "runIdentityGuard": true,
+        "collectorError": null,
+        "scopedWires": true,
+        "second": null,
+        "physicalRecipients": 1,
+        "leanDeadline": true,
+        "startedUtc": "2026-11-14T12:36:53.507595+00:00",
+        "installedGameVersions": {
+          "zod": "0.5.34",
+          "bud": "0.5.34"
+        },
+        "condition": "role-swap retry after supported local discovery binding repair",
+        "elapsedSeconds": 6.6909600250655785,
+        "collectorPollSeconds": 2,
+        "observerLimitation": "HTTP start/collection operations are outside sample boundaries; concurrent report polls can still consume ship CPU and perturb samples.",
+        "sourceSha256": "b78f4f8970d0eafd838ca57d07a82489272158354b2531ebb981b23468b2da69",
+        "timing": "home Hoon event clock: round start to matching applied pongs and consumption ACKs; includes selected fixture commit and helper/timer scaffolding; HTTP excluded",
+        "transport": "Grubbery fixed-route pokes on real local fakes; diagnostic echo, not game logic",
+        "requested": 20
+      },
+      "originalArtifactSha256": "7af044e72561db8bd2d5b5b76b6239f3fb7655389083773c8f7a7b811590017a"
+    },
+    {
+      "file": "battery/lean-role-swap.json",
+      "measured": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null,
+        "missed50": 0,
+        "missed100": 0
+      },
+      "outcome": {
+        "samples": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null,
+        "missed50": 0,
+        "missed100": 0,
+        "faults": 1,
+        "nacks": null,
+        "unresolved": 1000,
+        "active": false
+      },
+      "metadata": {
+        "codeTreeSha256": "445c09ba21fac9781641421da1af425d9cd3f8cc606c49c6e60cf215f683d372",
+        "kind": "grubbery-control",
+        "home": "zod",
+        "host": "bud",
+        "payloadBytes": 64,
+        "savedPeerState": true,
+        "runId": "ccfb5aec627a42a4a48c1ad7973e26aa",
+        "runIdentityGuard": true,
+        "collectorError": null,
+        "scopedWires": true,
+        "second": null,
+        "physicalRecipients": 1,
+        "leanDeadline": true,
+        "startedUtc": "2026-11-14T12:29:42.825876+00:00",
+        "installedGameVersions": {
+          "zod": "0.5.34",
+          "bud": "0.5.34"
+        },
+        "condition": "serial sustained battery",
+        "elapsedSeconds": 2.4124634970212355,
+        "collectorPollSeconds": 2,
+        "observerLimitation": "HTTP start/collection operations are outside sample boundaries; concurrent report polls can still consume ship CPU and perturb samples.",
+        "sourceSha256": "b78f4f8970d0eafd838ca57d07a82489272158354b2531ebb981b23468b2da69",
+        "timing": "home Hoon event clock: round start to matching applied pongs and consumption ACKs; includes selected fixture commit and helper/timer scaffolding; HTTP excluded",
+        "transport": "Grubbery fixed-route pokes on real local fakes; diagnostic echo, not game logic",
+        "requested": 1000
+      },
+      "originalArtifactSha256": "be84a584d49bd51b104e4ada3b8acd6efacb5de416ce218fb45825a5396bd64b"
+    },
+    {
+      "file": "battery/lean-two-1.json",
+      "measured": {
+        "n": 1000,
+        "p50": 288.459,
+        "p95": 406.577,
+        "p99": 469.458,
+        "max": 543.769,
+        "missed50": 1000,
+        "missed100": 1000
+      },
+      "outcome": {
+        "samples": 1000,
+        "p50": 288.459,
+        "p95": 406.577,
+        "p99": 469.458,
+        "max": 543.769,
+        "missed50": 1000,
+        "missed100": 1000,
+        "faults": 0,
+        "nacks": null,
+        "unresolved": 0,
+        "active": false
+      },
+      "metadata": {
+        "codeTreeSha256": "445c09ba21fac9781641421da1af425d9cd3f8cc606c49c6e60cf215f683d372",
+        "kind": "grubbery-control",
+        "home": "nec",
+        "host": "bud",
+        "payloadBytes": 64,
+        "savedPeerState": true,
+        "runId": "9e0b85a69d384dd4bd5a8c58709766b0",
+        "runIdentityGuard": true,
+        "collectorError": null,
+        "scopedWires": true,
+        "second": "zod",
+        "physicalRecipients": 2,
+        "leanDeadline": true,
+        "startedUtc": "2026-11-14T12:03:33.346193+00:00",
+        "installedGameVersions": {
+          "nec": "0.5.34",
+          "bud": "0.5.34",
+          "zod": "0.5.34"
+        },
+        "condition": "serial sustained battery",
+        "elapsedSeconds": 308.4760844890261,
+        "sourceSha256": "b78f4f8970d0eafd838ca57d07a82489272158354b2531ebb981b23468b2da69",
+        "timing": "home Hoon event clock: round start to matching applied pongs and consumption ACKs; includes selected fixture commit and helper/timer scaffolding; HTTP excluded",
+        "transport": "Grubbery fixed-route pokes on real local fakes; diagnostic echo, not game logic",
+        "requested": 1000
+      },
+      "originalArtifactSha256": "86407150e12e5f2449728dfbb51fbbce506a7be596a395086a79dc9323f7c6a5"
+    },
+    {
+      "file": "battery/lean-two-2.json",
+      "measured": {
+        "n": 1000,
+        "p50": 290.366,
+        "p95": 408.255,
+        "p99": 512.916,
+        "max": 635.062,
+        "missed50": 1000,
+        "missed100": 1000
+      },
+      "outcome": {
+        "samples": 1000,
+        "p50": 290.366,
+        "p95": 408.255,
+        "p99": 512.916,
+        "max": 635.062,
+        "missed50": 1000,
+        "missed100": 1000,
+        "faults": 0,
+        "nacks": null,
+        "unresolved": 0,
+        "active": false
+      },
+      "metadata": {
+        "codeTreeSha256": "445c09ba21fac9781641421da1af425d9cd3f8cc606c49c6e60cf215f683d372",
+        "kind": "grubbery-control",
+        "home": "nec",
+        "host": "bud",
+        "payloadBytes": 64,
+        "savedPeerState": true,
+        "runId": "82f3ed3d253c45a3be12a2924e67e930",
+        "runIdentityGuard": true,
+        "collectorError": null,
+        "scopedWires": true,
+        "second": "zod",
+        "physicalRecipients": 2,
+        "leanDeadline": true,
+        "startedUtc": "2026-11-14T12:13:47.413334+00:00",
+        "installedGameVersions": {
+          "nec": "0.5.34",
+          "bud": "0.5.34",
+          "zod": "0.5.34"
+        },
+        "condition": "serial sustained battery",
+        "elapsedSeconds": 312.2622816199437,
+        "collectorPollSeconds": 2,
+        "observerLimitation": "HTTP start/collection operations are outside sample boundaries; concurrent report polls can still consume ship CPU and perturb samples.",
+        "sourceSha256": "b78f4f8970d0eafd838ca57d07a82489272158354b2531ebb981b23468b2da69",
+        "timing": "home Hoon event clock: round start to matching applied pongs and consumption ACKs; includes selected fixture commit and helper/timer scaffolding; HTTP excluded",
+        "transport": "Grubbery fixed-route pokes on real local fakes; diagnostic echo, not game logic",
+        "requested": 1000
+      },
+      "originalArtifactSha256": "d0ed2be53e6a0dcefabde62f36149941b9a5124a3228dc3b924f4ed718923fab"
+    },
+    {
+      "file": "battery/lean-two-3.json",
+      "measured": {
+        "n": 1000,
+        "p50": 291.968,
+        "p95": 415.32,
+        "p99": 528.51,
+        "max": 881.034,
+        "missed50": 1000,
+        "missed100": 1000
+      },
+      "outcome": {
+        "samples": 1000,
+        "p50": 291.968,
+        "p95": 415.32,
+        "p99": 528.51,
+        "max": 881.034,
+        "missed50": 1000,
+        "missed100": 1000,
+        "faults": 0,
+        "nacks": null,
+        "unresolved": 0,
+        "active": false
+      },
+      "metadata": {
+        "codeTreeSha256": "445c09ba21fac9781641421da1af425d9cd3f8cc606c49c6e60cf215f683d372",
+        "kind": "grubbery-control",
+        "home": "nec",
+        "host": "bud",
+        "payloadBytes": 64,
+        "savedPeerState": true,
+        "runId": "383afec8445f4d868fe7628836f8e12a",
+        "runIdentityGuard": true,
+        "collectorError": null,
+        "scopedWires": true,
+        "second": "zod",
+        "physicalRecipients": 2,
+        "leanDeadline": true,
+        "startedUtc": "2026-11-14T12:24:03.107953+00:00",
+        "installedGameVersions": {
+          "nec": "0.5.34",
+          "bud": "0.5.34",
+          "zod": "0.5.34"
+        },
+        "condition": "serial sustained battery",
+        "elapsedSeconds": 313.98822469695006,
+        "collectorPollSeconds": 2,
+        "observerLimitation": "HTTP start/collection operations are outside sample boundaries; concurrent report polls can still consume ship CPU and perturb samples.",
+        "sourceSha256": "b78f4f8970d0eafd838ca57d07a82489272158354b2531ebb981b23468b2da69",
+        "timing": "home Hoon event clock: round start to matching applied pongs and consumption ACKs; includes selected fixture commit and helper/timer scaffolding; HTTP excluded",
+        "transport": "Grubbery fixed-route pokes on real local fakes; diagnostic echo, not game logic",
+        "requested": 1000
+      },
+      "originalArtifactSha256": "23903d5bbf18601b4551e7ca0b99638871cc83841e13fc82b7587236a263d166"
+    },
+    {
+      "file": "battery-continuation/lean-no-saved-fixture.json",
+      "measured": {
+        "n": 1000,
+        "p50": 262.122,
+        "p95": 377.585,
+        "p99": 461.661,
+        "max": 629.783,
+        "missed50": 1000,
+        "missed100": 1000
+      },
+      "outcome": {
+        "samples": 1000,
+        "p50": 262.122,
+        "p95": 377.585,
+        "p99": 461.661,
+        "max": 629.783,
+        "missed50": 1000,
+        "missed100": 1000,
+        "faults": 0,
+        "nacks": null,
+        "unresolved": 0,
+        "active": false
+      },
+      "metadata": {
+        "codeTreeSha256": "445c09ba21fac9781641421da1af425d9cd3f8cc606c49c6e60cf215f683d372",
+        "kind": "grubbery-control",
+        "home": "nec",
+        "host": "bud",
+        "payloadBytes": 64,
+        "savedPeerState": false,
+        "runId": "67a48ae113bb4379a207c6b4f9d802f7",
+        "runIdentityGuard": true,
+        "collectorError": null,
+        "scopedWires": true,
+        "second": "zod",
+        "physicalRecipients": 2,
+        "leanDeadline": true,
+        "startedUtc": "2026-11-14T12:42:45.196428+00:00",
+        "installedGameVersions": {
+          "nec": "0.5.34",
+          "bud": "0.5.34",
+          "zod": "0.5.34"
+        },
+        "condition": "serial sustained battery",
+        "elapsedSeconds": 282.0198370949365,
+        "collectorPollSeconds": 2,
+        "observerLimitation": "HTTP start/collection operations are outside sample boundaries; concurrent report polls can still consume ship CPU and perturb samples.",
+        "sourceSha256": "b78f4f8970d0eafd838ca57d07a82489272158354b2531ebb981b23468b2da69",
+        "timing": "home Hoon event clock: round start to matching applied pongs and consumption ACKs; includes selected fixture commit and helper/timer scaffolding; HTTP excluded",
+        "transport": "Grubbery fixed-route pokes on real local fakes; diagnostic echo, not game logic",
+        "requested": 1000
+      },
+      "originalArtifactSha256": "6d606051435c09ac2f9f59f576ada55e8d24394466096415de2f6e3db4716b91"
+    },
+    {
+      "file": "battery-continuation/lean-role-swap.json",
+      "measured": {
+        "n": 1000,
+        "p50": 231.07,
+        "p95": 345.42,
+        "p99": 427.237,
+        "max": 542.869,
+        "missed50": 1000,
+        "missed100": 1000
+      },
+      "outcome": {
+        "samples": 1000,
+        "p50": 231.07,
+        "p95": 345.42,
+        "p99": 427.237,
+        "max": 542.869,
+        "missed50": 1000,
+        "missed100": 1000,
+        "faults": 0,
+        "nacks": null,
+        "unresolved": 0,
+        "active": false
+      },
+      "metadata": {
+        "codeTreeSha256": "445c09ba21fac9781641421da1af425d9cd3f8cc606c49c6e60cf215f683d372",
+        "kind": "grubbery-control",
+        "home": "zod",
+        "host": "bud",
+        "payloadBytes": 64,
+        "savedPeerState": true,
+        "runId": "ca09d9672e094fe4a02b651e4f12d272",
+        "runIdentityGuard": true,
+        "collectorError": null,
+        "scopedWires": true,
+        "second": null,
+        "physicalRecipients": 1,
+        "leanDeadline": true,
+        "startedUtc": "2026-11-14T12:38:11.476141+00:00",
+        "installedGameVersions": {
+          "zod": "0.5.34",
+          "bud": "0.5.34"
+        },
+        "condition": "serial sustained battery",
+        "elapsedSeconds": 248.2872170729097,
+        "collectorPollSeconds": 2,
+        "observerLimitation": "HTTP start/collection operations are outside sample boundaries; concurrent report polls can still consume ship CPU and perturb samples.",
+        "sourceSha256": "b78f4f8970d0eafd838ca57d07a82489272158354b2531ebb981b23468b2da69",
+        "timing": "home Hoon event clock: round start to matching applied pongs and consumption ACKs; includes selected fixture commit and helper/timer scaffolding; HTTP excluded",
+        "transport": "Grubbery fixed-route pokes on real local fakes; diagnostic echo, not game logic",
+        "requested": 1000
+      },
+      "originalArtifactSha256": "7798c48014cd6b8aa87be10d02828ccc0739f7e2c5ab7448f96f75e8ab6adb35"
+    },
+    {
+      "file": "battery-continuation/payload-1024.json",
+      "measured": {
+        "n": 200,
+        "p50": 442.511,
+        "p95": 600.211,
+        "p99": 762.793,
+        "max": 882.895,
+        "missed50": 200,
+        "missed100": 200
+      },
+      "outcome": {
+        "samples": 200,
+        "p50": 442.511,
+        "p95": 600.211,
+        "p99": 762.793,
+        "max": 882.895,
+        "missed50": 200,
+        "missed100": 200,
+        "faults": 0,
+        "nacks": null,
+        "unresolved": 0,
+        "active": false
+      },
+      "metadata": {
+        "codeTreeSha256": "445c09ba21fac9781641421da1af425d9cd3f8cc606c49c6e60cf215f683d372",
+        "kind": "grubbery-control",
+        "home": "nec",
+        "host": "bud",
+        "payloadBytes": 1024,
+        "savedPeerState": true,
+        "runId": "6713df06732e4cfb97c64a40699610d0",
+        "runIdentityGuard": true,
+        "collectorError": null,
+        "scopedWires": true,
+        "second": "zod",
+        "physicalRecipients": 2,
+        "leanDeadline": true,
+        "startedUtc": "2026-11-14T12:51:23.533442+00:00",
+        "installedGameVersions": {
+          "nec": "0.5.34",
+          "bud": "0.5.34",
+          "zod": "0.5.34"
+        },
+        "condition": "serial sustained battery",
+        "elapsedSeconds": 96.23385914310347,
+        "collectorPollSeconds": 2,
+        "observerLimitation": "HTTP start/collection operations are outside sample boundaries; concurrent report polls can still consume ship CPU and perturb samples.",
+        "sourceSha256": "b78f4f8970d0eafd838ca57d07a82489272158354b2531ebb981b23468b2da69",
+        "timing": "home Hoon event clock: round start to matching applied pongs and consumption ACKs; includes selected fixture commit and helper/timer scaffolding; HTTP excluded",
+        "transport": "Grubbery fixed-route pokes on real local fakes; diagnostic echo, not game logic",
+        "requested": 200
+      },
+      "originalArtifactSha256": "111734c0009bae12466e203118f807b52033ae4816f142519281cb770ce881a4"
+    },
+    {
+      "file": "battery-continuation/payload-2048.json",
+      "measured": {
+        "n": 200,
+        "p50": 461.203,
+        "p95": 630.576,
+        "p99": 734.046,
+        "max": 763.617,
+        "missed50": 200,
+        "missed100": 200
+      },
+      "outcome": {
+        "samples": 200,
+        "p50": 461.203,
+        "p95": 630.576,
+        "p99": 734.046,
+        "max": 763.617,
+        "missed50": 200,
+        "missed100": 200,
+        "faults": 0,
+        "nacks": null,
+        "unresolved": 0,
+        "active": false
+      },
+      "metadata": {
+        "codeTreeSha256": "445c09ba21fac9781641421da1af425d9cd3f8cc606c49c6e60cf215f683d372",
+        "kind": "grubbery-control",
+        "home": "nec",
+        "host": "bud",
+        "payloadBytes": 2048,
+        "savedPeerState": true,
+        "runId": "eb00737825574eae9d0a62f76f593b62",
+        "runIdentityGuard": true,
+        "collectorError": null,
+        "scopedWires": true,
+        "second": "zod",
+        "physicalRecipients": 2,
+        "leanDeadline": true,
+        "startedUtc": "2026-11-14T12:53:25.456916+00:00",
+        "installedGameVersions": {
+          "nec": "0.5.34",
+          "bud": "0.5.34",
+          "zod": "0.5.34"
+        },
+        "condition": "serial sustained battery",
+        "elapsedSeconds": 100.13380807300564,
+        "collectorPollSeconds": 2,
+        "observerLimitation": "HTTP start/collection operations are outside sample boundaries; concurrent report polls can still consume ship CPU and perturb samples.",
+        "sourceSha256": "b78f4f8970d0eafd838ca57d07a82489272158354b2531ebb981b23468b2da69",
+        "timing": "home Hoon event clock: round start to matching applied pongs and consumption ACKs; includes selected fixture commit and helper/timer scaffolding; HTTP excluded",
+        "transport": "Grubbery fixed-route pokes on real local fakes; diagnostic echo, not game logic",
+        "requested": 200
+      },
+      "originalArtifactSha256": "83d64c1df36f18e6839977ecf7624b8ace2cb6eb6b0f966ee589599d1824efe5"
+    },
+    {
+      "file": "battery-continuation/payload-256.json",
+      "measured": {
+        "n": 200,
+        "p50": 287.467,
+        "p95": 411.414,
+        "p99": 521.338,
+        "max": 549.704,
+        "missed50": 200,
+        "missed100": 200
+      },
+      "outcome": {
+        "samples": 200,
+        "p50": 287.467,
+        "p95": 411.414,
+        "p99": 521.338,
+        "max": 549.704,
+        "missed50": 200,
+        "missed100": 200,
+        "faults": 0,
+        "nacks": null,
+        "unresolved": 0,
+        "active": false
+      },
+      "metadata": {
+        "codeTreeSha256": "445c09ba21fac9781641421da1af425d9cd3f8cc606c49c6e60cf215f683d372",
+        "kind": "grubbery-control",
+        "home": "nec",
+        "host": "bud",
+        "payloadBytes": 256,
+        "savedPeerState": true,
+        "runId": "53fc7721a9a14dad9db15f9555bb052b",
+        "runIdentityGuard": true,
+        "collectorError": null,
+        "scopedWires": true,
+        "second": "zod",
+        "physicalRecipients": 2,
+        "leanDeadline": true,
+        "startedUtc": "2026-11-14T12:47:52.898559+00:00",
+        "installedGameVersions": {
+          "nec": "0.5.34",
+          "bud": "0.5.34",
+          "zod": "0.5.34"
+        },
+        "condition": "serial sustained battery",
+        "elapsedSeconds": 63.629273102968,
+        "collectorPollSeconds": 2,
+        "observerLimitation": "HTTP start/collection operations are outside sample boundaries; concurrent report polls can still consume ship CPU and perturb samples.",
+        "sourceSha256": "b78f4f8970d0eafd838ca57d07a82489272158354b2531ebb981b23468b2da69",
+        "timing": "home Hoon event clock: round start to matching applied pongs and consumption ACKs; includes selected fixture commit and helper/timer scaffolding; HTTP excluded",
+        "transport": "Grubbery fixed-route pokes on real local fakes; diagnostic echo, not game logic",
+        "requested": 200
+      },
+      "originalArtifactSha256": "599c4ce5c1ffec819867bd621cef1508211e8b3a32d31db9c50ad0321729c8a2"
+    },
+    {
+      "file": "battery-continuation/payload-768.json",
+      "measured": {
+        "n": 200,
+        "p50": 448.966,
+        "p95": 634.406,
+        "p99": 713.706,
+        "max": 754.004,
+        "missed50": 200,
+        "missed100": 200
+      },
+      "outcome": {
+        "samples": 200,
+        "p50": 448.966,
+        "p95": 634.406,
+        "p99": 713.706,
+        "max": 754.004,
+        "missed50": 200,
+        "missed100": 200,
+        "faults": 0,
+        "nacks": null,
+        "unresolved": 0,
+        "active": false
+      },
+      "metadata": {
+        "codeTreeSha256": "445c09ba21fac9781641421da1af425d9cd3f8cc606c49c6e60cf215f683d372",
+        "kind": "grubbery-control",
+        "home": "nec",
+        "host": "bud",
+        "payloadBytes": 768,
+        "savedPeerState": true,
+        "runId": "c70300f4177f4fc2a045b9a5107f57b6",
+        "runIdentityGuard": true,
+        "collectorError": null,
+        "scopedWires": true,
+        "second": "zod",
+        "physicalRecipients": 2,
+        "leanDeadline": true,
+        "startedUtc": "2026-11-14T12:49:21.600109+00:00",
+        "installedGameVersions": {
+          "nec": "0.5.34",
+          "bud": "0.5.34",
+          "zod": "0.5.34"
+        },
+        "condition": "serial sustained battery",
+        "elapsedSeconds": 96.04610807006247,
+        "collectorPollSeconds": 2,
+        "observerLimitation": "HTTP start/collection operations are outside sample boundaries; concurrent report polls can still consume ship CPU and perturb samples.",
+        "sourceSha256": "b78f4f8970d0eafd838ca57d07a82489272158354b2531ebb981b23468b2da69",
+        "timing": "home Hoon event clock: round start to matching applied pongs and consumption ACKs; includes selected fixture commit and helper/timer scaffolding; HTTP excluded",
+        "transport": "Grubbery fixed-route pokes on real local fakes; diagnostic echo, not game logic",
+        "requested": 200
+      },
+      "originalArtifactSha256": "a81afd8775c0fa2d77c77d37887477d6ae3774dac57f5ce2bfa82287300c86ee"
+    }
+  ],
+  "offeredLoad": [
+    {
+      "file": "battery-continuation/offered-10.jsonl",
+      "metadata": {
+        "kind": "metadata",
+        "startedUtc": "2026-11-14T12:55:35.725910+00:00",
+        "home": "bud",
+        "host": "nec",
+        "appVersion": "0.5.34",
+        "offeredHz": 10.0,
+        "seconds": 60.0,
+        "codeTreeSha256": "445c09ba21fac9781641421da1af425d9cd3f8cc606c49c6e60cf215f683d372",
+        "startMonotonicNs": 995424011265924,
+        "maxQueued": 1,
+        "maxInFlight": 1,
+        "policy": "latest queued offer replaces oldest; direction selected at dispatch",
+        "transport": "actual Grubbery/Ames; browser-path HTTP to home; no peer HTTP"
+      },
+      "summary": {
+        "kind": "summary",
+        "offered": 600,
+        "completed": 77,
+        "coalesced": 523,
+        "aborted": 0,
+        "failures": 0,
+        "queueMax": 1,
+        "completedWithin50": 0,
+        "completedWithin100": 0,
+        "completedP50": 858.7760569062084,
+        "completedP95": 903.1386600108817,
+        "completedMax": 1486.4308229880407,
+        "durationMs": 61386.69861597009,
+        "revisionsApplied": 77
+      },
+      "originalArtifactSha256": "62612747f020cdfd47594f50aff7d87fabfc105697d6656a85b20f6b25fa3136"
+    },
+    {
+      "file": "battery-continuation/offered-20.jsonl",
+      "metadata": {
+        "kind": "metadata",
+        "startedUtc": "2026-11-14T12:56:58.869574+00:00",
+        "home": "bud",
+        "host": "nec",
+        "appVersion": "0.5.34",
+        "offeredHz": 20.0,
+        "seconds": 60.0,
+        "codeTreeSha256": "445c09ba21fac9781641421da1af425d9cd3f8cc606c49c6e60cf215f683d372",
+        "startMonotonicNs": 995507154930902,
+        "maxQueued": 1,
+        "maxInFlight": 1,
+        "policy": "latest queued offer replaces oldest; direction selected at dispatch",
+        "transport": "actual Grubbery/Ames; browser-path HTTP to home; no peer HTTP"
+      },
+      "summary": {
+        "kind": "summary",
+        "offered": 1200,
+        "completed": 76,
+        "coalesced": 1124,
+        "aborted": 0,
+        "failures": 0,
+        "queueMax": 1,
+        "completedWithin50": 0,
+        "completedWithin100": 0,
+        "completedP50": 824.7739960206673,
+        "completedP95": 892.5157790072262,
+        "completedMax": 1497.52327601891,
+        "durationMs": 61447.83890002873,
+        "revisionsApplied": 76
+      },
+      "originalArtifactSha256": "9e676b2454076528878b43642132eb1c3a5c2acd7289470bda7421daf128999a"
+    }
+  ],
+  "assetContention": [
+    {
+      "file": "direct-inbox/baseline-two-continuous/summary.json",
+      "startedUtc": "2026-11-14T13:39:02.521246+00:00",
+      "condition": "runtime-possibly-warm, bounded home-cache churn; versioned local Eyre delivery",
+      "readers": 2,
+      "maxRequestsPerReader": 4096,
+      "minRequestIntervalSeconds": 0.1,
+      "requestsByReader": {
+        "0": 48,
+        "1": 1029
+      },
+      "readersReachingRequestCap": [],
+      "readersExhaustedBeforeGameplayEnded": [],
+      "commandsWithAssetOverlap": 200,
+      "commandsWithTwoReaders": 200,
+      "commandsWithSimultaneousAssetRequests": 200,
+      "overlapLimitation": "HTTP asset-request intervals; native/local cache requests are not proof of simultaneous Ames transfers",
+      "requests": 1077,
+      "failures": 0,
+      "nativeHits": 1019,
+      "gameExitCode": 0,
+      "durationMs": 259014.718702,
+      "workerReadAttempts": 56,
+      "homeCacheHits": 0,
+      "originalArtifactSha256": "3c2ba82f3370e745701f854e83e411b9514725c92bc213d49384e56329761f30"
+    }
+  ],
+  "eyre": [
+    {
+      "file": "cache-integrity-025.json",
+      "native": {
+        "n": 3,
+        "p50": 4.038271959871054,
+        "p95": 4.038271959871054,
+        "p99": 4.038271959871054,
+        "max": 4.445855040103197,
+        "missed50": 0,
+        "missed100": 0
+      },
+      "checks": {
+        "total": 20,
+        "passed": 20
+      },
+      "originalArtifactSha256": "edc3a8d26319a89a96b482f496fc2c71720aa28d98bc4a5c7502f98bd372a62c"
+    },
+    {
+      "file": "eyre-0.5.13-1m.json",
+      "native": {
+        "n": 31,
+        "p50": 1.8776599317789078,
+        "p95": 2.119884011335671,
+        "p99": 5.735624930821359,
+        "max": 5.810757982544601,
+        "missed50": 0,
+        "missed100": 0
+      },
+      "checks": {
+        "total": 37,
+        "passed": 37
+      },
+      "originalArtifactSha256": "0f47596150a4a2672027eb8ae345858c22727ad484f6b723de26c05f5aa32521"
+    },
+    {
+      "file": "eyre-0.5.13-256k.json",
+      "native": {
+        "n": 31,
+        "p50": 1.2675839243456721,
+        "p95": 2.305792993865907,
+        "p99": 4.318305989727378,
+        "max": 5.68715191911906,
+        "missed50": 0,
+        "missed100": 0
+      },
+      "checks": {
+        "total": 37,
+        "passed": 37
+      },
+      "originalArtifactSha256": "62a7ef4adb3404e94d6222b98d9b85f99ad869292be0802980c6598da888bb7e"
+    },
+    {
+      "file": "eyre-0.5.13-64k.json",
+      "native": {
+        "n": 31,
+        "p50": 1.2142239138484001,
+        "p95": 2.1574400598183274,
+        "p99": 4.335862933658063,
+        "max": 5.153782083652914,
+        "missed50": 0,
+        "missed100": 0
+      },
+      "checks": {
+        "total": 37,
+        "passed": 37
+      },
+      "originalArtifactSha256": "8f1682dbbd94797aba353385d562de2131978fb23eb934095bc2ba247691aa8b"
+    },
+    {
+      "file": "eyre-0.5.13-tiny.json",
+      "native": {
+        "n": 31,
+        "p50": 1.0949440766125917,
+        "p95": 1.919873058795929,
+        "p99": 4.100157995708287,
+        "max": 4.288631957024336,
+        "missed50": 0,
+        "missed100": 0
+      },
+      "checks": {
+        "total": 37,
+        "passed": 37
+      },
+      "originalArtifactSha256": "34050c6d66e8b2b46ed4e760ace587ecdfda03045c53b773b978f424f3b49518"
+    },
+    {
+      "file": "eyre-cache-tiny.json",
+      "native": {
+        "n": 32,
+        "p50": 1.1904180282726884,
+        "p95": 1.7136449459940195,
+        "p99": 1.731541007757187,
+        "max": 4.757425049319863,
+        "missed50": 0,
+        "missed100": 0
+      },
+      "checks": {
+        "total": 37,
+        "passed": 37
+      },
+      "originalArtifactSha256": "56d93e8cd51a7a435afb4346b981cde1334e2543a1d3a41928a60628a3817035"
+    }
+  ],
+  "correctness": [
+    {
+      "file": "candidate-026-correctness.json",
+      "checks": 36,
+      "passed": 36,
+      "failed": [],
+      "originalArtifactSha256": "055492c0e3a576daa8febebb63b8d8ca86e6fa2b028e5eef9e4c17193038c848"
+    },
+    {
+      "file": "candidate-026-restart-fixed.json",
+      "checks": 7,
+      "passed": 7,
+      "failed": [],
+      "originalArtifactSha256": "e3e6fbe8306b95f2efc217c3f363939f691ce4b33bb440858b8a8c748936f9af"
+    },
+    {
+      "file": "cache-integrity-025.json",
+      "checks": 20,
+      "passed": 20,
+      "failed": [],
+      "originalArtifactSha256": "edc3a8d26319a89a96b482f496fc2c71720aa28d98bc4a5c7502f98bd372a62c"
+    },
+    {
+      "file": "transport-proof-025.json",
+      "checks": 6,
+      "passed": 6,
+      "failed": [],
+      "originalArtifactSha256": "973ac454f1d7f4a3a968c17d0ee11603807b54082565385c81422111002d2b49"
+    },
+    {
+      "file": "transport-proof-fixed-reset.json",
+      "checks": 6,
+      "passed": 6,
+      "failed": [],
+      "originalArtifactSha256": "d8e276d4bdff444dfb1d149c52e3651f10e4c9cadde1115c881f4b36f85b4ac6"
+    },
+    {
+      "file": "eyre-cache-tiny.json",
+      "checks": 37,
+      "passed": 37,
+      "failed": [],
+      "originalArtifactSha256": "56d93e8cd51a7a435afb4346b981cde1334e2543a1d3a41928a60628a3817035"
+    },
+    {
+      "file": "candidate-044/correctness.json",
+      "checks": 38,
+      "passed": 38,
+      "failed": [],
+      "originalArtifactSha256": "4775f4cb859d123d87fba36ad5876c7517b044a0ea93147aef79b99083498cc0"
+    },
+    {
+      "file": "candidate-044/permissions.json",
+      "checks": 11,
+      "passed": 11,
+      "failed": [],
+      "originalArtifactSha256": "df9bebfe09fb482017481c1ddcd776e97b75a11ec6708050a148c4c05259101a"
+    }
+  ],
+  "resources": {
+    "observations": 2331,
+    "unavailableShipObservations": 15,
+    "peakCgroupBytesByShip": {
+      "zod": 403472384,
+      "nec": 4294959104,
+      "bud": 557510656
+    },
+    "peakSimultaneousThreeShipBytes": 5239787520,
+    "maxLifetimeThrottleCountByShip": {
+      "zod": 0,
+      "nec": 0,
+      "bud": 0
+    },
+    "maxLifetimeOomKillCountByShip": {
+      "zod": 0,
+      "nec": 0,
+      "bud": 0
+    },
+    "limitation": "Counters span container lifetimes and include compile/correctness phases; runtime restart resets them. Cgroup bytes include page cache. Driver/anchor caps are recorded separately."
+  },
+  "stoppedShips": [
+    {
+      "ship": "zod",
+      "appVersion": "0.5.44",
+      "pending": false,
+      "takes": 0,
+      "owed": 0,
+      "skipped": 0,
+      "crashed": []
+    },
+    {
+      "ship": "nec",
+      "appVersion": "0.5.44",
+      "pending": false,
+      "takes": 0,
+      "owed": 0,
+      "skipped": 0,
+      "crashed": []
+    },
+    {
+      "ship": "bud",
+      "appVersion": "0.5.47",
+      "pending": false,
+      "takes": 0,
+      "owed": 0,
+      "skipped": 0,
+      "crashed": []
+    }
+  ]
+}

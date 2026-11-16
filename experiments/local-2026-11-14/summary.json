@@ -1,0 +1,324 @@
+[
+  {
+    "name": "explicit-1",
+    "n": 100,
+    "p50": 1315.021284040995,
+    "p95": 1749.267102102749,
+    "p99": 1852.6323039550334,
+    "max": 1868.4497319627553,
+    "windowMs": 0,
+    "appVersion": "0.4.6",
+    "sourceSha256": "9177084ecfc55e01d90e1248323bd6f62c08623ec2ca3794cffde19fea58b1f9",
+    "home": "bud",
+    "host": "nec",
+    "complete": true,
+    "failures": 0,
+    "rejections": 0,
+    "corrections": 0,
+    "maxQueue": 1,
+    "late": {
+      "n": 100,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0,
+      "max": 0
+    },
+    "blocks": [
+      {
+        "first": 0,
+        "n": 100,
+        "p50": 1315.021284040995,
+        "p95": 1749.267102102749,
+        "p99": 1852.6323039550334,
+        "max": 1868.4497319627553
+      }
+    ]
+  },
+  {
+    "name": "explicit-2",
+    "n": 100,
+    "p50": 1319.0462170168757,
+    "p95": 1655.088741099462,
+    "p99": 1716.5786169935018,
+    "max": 1720.7046579569578,
+    "windowMs": 0,
+    "appVersion": "0.4.6",
+    "sourceSha256": "9177084ecfc55e01d90e1248323bd6f62c08623ec2ca3794cffde19fea58b1f9",
+    "home": "bud",
+    "host": "nec",
+    "complete": true,
+    "failures": 0,
+    "rejections": 0,
+    "corrections": 0,
+    "maxQueue": 1,
+    "late": {
+      "n": 100,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0,
+      "max": 0
+    },
+    "blocks": [
+      {
+        "first": 0,
+        "n": 100,
+        "p50": 1319.0462170168757,
+        "p95": 1655.088741099462,
+        "p99": 1716.5786169935018,
+        "max": 1720.7046579569578
+      }
+    ]
+  },
+  {
+    "name": "cold-load",
+    "n": 100,
+    "p50": 1318.3661970542744,
+    "p95": 1785.279912990518,
+    "p99": 2300.7978110108525,
+    "max": 5956.572564900853,
+    "windowMs": 0,
+    "appVersion": "0.4.6",
+    "sourceSha256": "9177084ecfc55e01d90e1248323bd6f62c08623ec2ca3794cffde19fea58b1f9",
+    "home": "bud",
+    "host": "nec",
+    "complete": true,
+    "failures": 0,
+    "rejections": 0,
+    "corrections": 0,
+    "maxQueue": 1,
+    "late": {
+      "n": 100,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0,
+      "max": 0
+    },
+    "blocks": [
+      {
+        "first": 0,
+        "n": 100,
+        "p50": 1318.3661970542744,
+        "p95": 1785.279912990518,
+        "p99": 2300.7978110108525,
+        "max": 5956.572564900853
+      }
+    ],
+    "asset": {
+      "kind": "asset",
+      "pack": "1m",
+      "status": 200,
+      "bytes": 1048576,
+      "sha256": "1978f9c6241e13ee65c535a9ddc20e1717a18ee49903fc9065bb66229c1a3b42",
+      "startedMs": 212.5823269598186,
+      "latencyMs": 17254.677923978306
+    },
+    "assetVerified": true,
+    "commandsOverlappingAsset": {
+      "n": 8,
+      "p50": 1669.9050279567018,
+      "p95": 2300.7978110108525,
+      "p99": 2300.7978110108525,
+      "max": 5956.572564900853
+    }
+  },
+  {
+    "name": "warm-load",
+    "n": 100,
+    "p50": 1321.5781110338867,
+    "p95": 1626.5029159840196,
+    "p99": 1664.0003370121121,
+    "max": 1930.8278339449316,
+    "windowMs": 0,
+    "appVersion": "0.4.6",
+    "sourceSha256": "9177084ecfc55e01d90e1248323bd6f62c08623ec2ca3794cffde19fea58b1f9",
+    "home": "bud",
+    "host": "nec",
+    "complete": true,
+    "failures": 0,
+    "rejections": 0,
+    "corrections": 0,
+    "maxQueue": 1,
+    "late": {
+      "n": 100,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0,
+      "max": 0
+    },
+    "blocks": [
+      {
+        "first": 0,
+        "n": 100,
+        "p50": 1321.5781110338867,
+        "p95": 1626.5029159840196,
+        "p99": 1664.0003370121121,
+        "max": 1930.8278339449316
+      }
+    ],
+    "asset": {
+      "kind": "asset",
+      "pack": "1m",
+      "status": 200,
+      "bytes": 1048576,
+      "sha256": "1978f9c6241e13ee65c535a9ddc20e1717a18ee49903fc9065bb66229c1a3b42",
+      "startedMs": 156.99567296542227,
+      "latencyMs": 639.7410039789975
+    },
+    "assetVerified": true,
+    "commandsOverlappingAsset": {
+      "n": 1,
+      "p50": 1572.4441390484571,
+      "p95": 1572.4441390484571,
+      "p99": 1572.4441390484571,
+      "max": 1572.4441390484571
+    }
+  },
+  {
+    "name": "window-250",
+    "n": 60,
+    "p50": 1491.4270560257137,
+    "p95": 1777.6949519757181,
+    "p99": 1842.925419099629,
+    "max": 1861.4599759457633,
+    "windowMs": 250,
+    "appVersion": "0.4.6",
+    "sourceSha256": "9177084ecfc55e01d90e1248323bd6f62c08623ec2ca3794cffde19fea58b1f9",
+    "home": "bud",
+    "host": "nec",
+    "complete": true,
+    "failures": 0,
+    "rejections": 0,
+    "corrections": 0,
+    "maxQueue": 1,
+    "late": {
+      "n": 60,
+      "p50": 102,
+      "p95": 200,
+      "p99": 215,
+      "max": 221
+    },
+    "blocks": [
+      {
+        "first": 0,
+        "n": 60,
+        "p50": 1491.4270560257137,
+        "p95": 1777.6949519757181,
+        "p99": 1842.925419099629,
+        "max": 1861.4599759457633
+      }
+    ],
+    "withinWindowMs": 0,
+    "within16msOfBoundary": 6
+  },
+  {
+    "name": "window-500",
+    "n": 60,
+    "p50": 1549.4677079841495,
+    "p95": 1887.0625159470364,
+    "p99": 1974.9622739618644,
+    "max": 2041.054061963223,
+    "windowMs": 500,
+    "appVersion": "0.4.6",
+    "sourceSha256": "9177084ecfc55e01d90e1248323bd6f62c08623ec2ca3794cffde19fea58b1f9",
+    "home": "bud",
+    "host": "nec",
+    "complete": true,
+    "failures": 0,
+    "rejections": 0,
+    "corrections": 0,
+    "maxQueue": 1,
+    "late": {
+      "n": 60,
+      "p50": 35,
+      "p95": 195,
+      "p99": 216,
+      "max": 218
+    },
+    "blocks": [
+      {
+        "first": 0,
+        "n": 60,
+        "p50": 1549.4677079841495,
+        "p95": 1887.0625159470364,
+        "p99": 1974.9622739618644,
+        "max": 2041.054061963223
+      }
+    ],
+    "withinWindowMs": 0,
+    "within16msOfBoundary": 9
+  },
+  {
+    "name": "window-1000",
+    "n": 60,
+    "p50": 2003.7536170566455,
+    "p95": 2180.1773810293525,
+    "p99": 2219.244592008181,
+    "max": 2229.3319050222635,
+    "windowMs": 1000,
+    "appVersion": "0.4.6",
+    "sourceSha256": "9177084ecfc55e01d90e1248323bd6f62c08623ec2ca3794cffde19fea58b1f9",
+    "home": "bud",
+    "host": "nec",
+    "complete": true,
+    "failures": 0,
+    "rejections": 0,
+    "corrections": 0,
+    "maxQueue": 1,
+    "late": {
+      "n": 60,
+      "p50": 31,
+      "p95": 65,
+      "p99": 73,
+      "max": 73
+    },
+    "blocks": [
+      {
+        "first": 0,
+        "n": 60,
+        "p50": 2003.7536170566455,
+        "p95": 2180.1773810293525,
+        "p99": 2219.244592008181,
+        "max": 2229.3319050222635
+      }
+    ],
+    "withinWindowMs": 0,
+    "within16msOfBoundary": 14
+  },
+  {
+    "name": "window-2000",
+    "n": 60,
+    "p50": 1999.9765190295875,
+    "p95": 2201.5275560552254,
+    "p99": 2222.416939912364,
+    "max": 2280.2682709880173,
+    "windowMs": 2000,
+    "appVersion": "0.4.6",
+    "sourceSha256": "9177084ecfc55e01d90e1248323bd6f62c08623ec2ca3794cffde19fea58b1f9",
+    "home": "bud",
+    "host": "nec",
+    "complete": true,
+    "failures": 0,
+    "rejections": 0,
+    "corrections": 0,
+    "maxQueue": 1,
+    "late": {
+      "n": 60,
+      "p50": 31,
+      "p95": 53,
+      "p99": 89,
+      "max": 224
+    },
+    "blocks": [
+      {
+        "first": 0,
+        "n": 60,
+        "p50": 1999.9765190295875,
+        "p95": 2201.5275560552254,
+        "p99": 2222.416939912364,
+        "max": 2280.2682709880173
+      }
+    ],
+    "withinWindowMs": 30,
+    "within16msOfBoundary": 13
+  }
+]

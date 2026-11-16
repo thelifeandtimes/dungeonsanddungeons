@@ -7,8 +7,37 @@ backpacks and raid one another. Trading grants no protection: carried possession
 can be lost on death. Displayed items can be stolen; only the core vault protects
 stored items. World owners can ban visitors and items from unwanted creators.
 
-**Status:** game-design baseline and dependency research. No playable game or game
-nexus exists yet. Requirements are recorded separately from proposed mechanics.
+**Status:** The Hearth's art, 3D renderer and mobile interface now support shared
+exploration through the hybrid WebRTC/Ames implementation. Open
+`/apps/dungeons/play?world=~nec` on each authenticated home ship for the
+[three-ship playtest](docs/shared-playtest.md). Movement, keep/dungeon travel,
+saved positions, reconnect and simulator handoff use real peer traffic.
+Combat, inventory, building, crafting, trading and puzzles remain local-only.
+Open [The Hearth](clients/game/index.html) for the complete local prototype;
+its [guide](clients/game/README.md) explains that mode.
+
+The [v0.0.1-rc1 judge downloads](https://github.com/thelifeandtimes/dungeonsanddungeons/releases/tag/v0.0.1-rc1)
+bundle a native Urbit runtime, a clean `%dungeons` boot pill, and a launcher that
+opens an authenticated solo game with persistent local saves. Linux x86-64,
+Apple Silicon and Intel Mac packages are provided; native macOS execution is
+not yet verified. See the [launcher instructions](release/judge/README.txt).
+Build the downloads with `npm run package -- --pill /path/to/dungeons.pill`.
+
+The [hybrid guide](docs/hybrid-exploration.md) covers visitor-hosted WebRTC
+simulation, destination-validated checkpoints, Ames home replicas, simulator
+handoff/recovery and remote-scry art. The original action-response client remains
+at `/apps/dungeons/`, and the compact network diagnostics client remains at
+`/apps/dungeons/network`. These use the existing disposable fake network; the
+complete game remains in architecture discussion.
+
+For the next cross-device trial, use the [comet setup and playtest walkthrough](docs/comet-playtest.md).
+
+See [setup and tests](docs/exploration-setup.md),
+[hybrid protocol](protocol/hybrid-v1.md), and the
+[implementation plan](docs/simulator-implementation-plan.md). The
+[hybrid qualification report](experiments/hybrid-2026-11-14/README.md) separates
+measured live response, durable lag, recovery and asset delivery. The previous stopped
+optimization loop is retained in the [benchmark archive](experiments/performance-2026-11-14/README.md).
 
 - Android: Stuart (@thelifeandtimes)
 - iOS: Dustin (@jestryn)
@@ -22,10 +51,10 @@ Read the [engine design](docs/game-engine.md), [architecture](docs/architecture.
 
 Install a compatible [Urbit/Vere runtime](https://docs.urbit.org/get-on-urbit)
 and [tmux](https://github.com/tmux/tmux/wiki/Getting-Started), with `urbit` and
-`tmux` on PATH. Linux or macOS works for this workflow. Lattice's inspected CI
-uses Vere 4.6 and its matching pill; our Grubbery/runtime combination still
-needs a two-ship qualification. Record versions rather than silently upgrading
-one developer's environment.
+`tmux` on PATH. Linux or macOS works for this workflow. The experiment locks Vere 4.6, its exact pill and the Grubbery source commit in
+[`dev/dependencies.json`](dev/dependencies.json). Use that combination; do not
+silently upgrade one developer's environment. This optional manual example does
+not provision an isolated namespace; create one before launching these commands.
 
 Use two distinct fake galaxies on the **same machine and network namespace**.
 They communicate locally, not with live Urbit ships. Separate containers with
@@ -85,7 +114,9 @@ use `tmux kill-session` as the normal shutdown procedure. After both ships exit,
 you may close their shells and session. Snapshot/copy piers only while stopped.
 
 The boot flags were checked against Vere 4.6 and the [runtime reference](https://docs.urbit.org/user-manual/running/vere).
-These instructions have not yet been exercised end to end for this project.
+The tmux lifecycle itself was not used for the recorded experiment. The tested
+framework installation, deployment, permission and validation steps are in the
+[experiment setup](docs/exploration-setup.md).
 
 ## Grubbery on the fake network
 
@@ -125,7 +156,8 @@ Then in zod's Dojo:
 Repeat in nec's Dojo. Wait for compilation, log into each ship, and inspect
 `/apps/grubbery`. This adapts the local-desk installation used by
 [Lattice's CI bootstrap](https://github.com/nisfeb/lattice/blob/78c055fb742bb516a7114a9049e59145b85d3945/scripts/hoon-build.sh).
-Framework installation does not install our game. Public-network app sources
+Framework installation alone does not install the game; follow the
+[deployment and sprite publication steps](docs/exploration-setup.md#framework-and-game). Public-network app sources
 preconfigured by the framework may be unreachable on fakes; use local source
 for the game desk. Do not change an existing live ship's publisher for this test.
 

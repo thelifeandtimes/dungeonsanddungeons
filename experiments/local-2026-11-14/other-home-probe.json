@@ -1,0 +1,66 @@
+[
+  {
+    "ms": 1344.9891050113365,
+    "host": "~nec",
+    "result": {
+      "x": 2,
+      "worldRevision": 263,
+      "revision": 2,
+      "epoch": 1,
+      "accepted": true,
+      "zone": "outdoor",
+      "active": true,
+      "reason": "accepted",
+      "y": 1,
+      "seq": 2
+    }
+  },
+  {
+    "ms": 1220.3634950565174,
+    "host": "~nec",
+    "result": {
+      "x": 1,
+      "worldRevision": 264,
+      "revision": 3,
+      "epoch": 1,
+      "accepted": true,
+      "zone": "outdoor",
+      "active": true,
+      "reason": "accepted",
+      "y": 1,
+      "seq": 3
+    }
+  },
+  {
+    "ms": 1246.4806359494105,
+    "host": "~nec",
+    "result": {
+      "x": 2,
+      "worldRevision": 265,
+      "revision": 4,
+      "epoch": 1,
+      "accepted": true,
+      "zone": "outdoor",
+      "active": true,
+      "reason": "accepted",
+      "y": 1,
+      "seq": 4
+    }
+  },
+  {
+    "ms": 1193.680415977724,
+    "host": "~nec",
+    "result": {
+      "x": 1,
+      "worldRevision": 266,
+      "revision": 5,
+      "epoch": 1,
+      "accepted": true,
+      "zone": "outdoor",
+      "active": true,
+      "reason": "accepted",
+      "y": 1,
+      "seq": 5
+    }
+  }
+]

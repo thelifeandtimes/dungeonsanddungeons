@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "bytes": 5677546,
+  "sha256": "616816245c31dc0baaa8cdbb1861ef9f525748a1bf4aaf9f017d5740335be236",
+  "characters": "CozyRic Pixel Character Creator 8-Dir",
+  "monsterCount": 7,
+  "modelCount": 28,
+  "layerCount": 197,
+  "groups": [
+    "player-cosmetics",
+    "monsters",
+    "shared-fortress",
+    "interiors",
+    "outdoor-nature"
+  ],
+  "notes": "Source digests are verified; images decode lazily. Runtime source bundles are local, not foreign-scry traffic."
+}

@@ -1,0 +1,97 @@
+{
+  "home": "~zod",
+  "publisher": "~bud",
+  "reads": [
+    {
+      "pack": "64k",
+      "startedMs": 5.37806807551533,
+      "elapsedMs": 3592.423364985734,
+      "status": 200,
+      "bytes": 65536,
+      "sha256": "8ab2daa5157017df03f5c380b04183a2d97cea2d212c97fbe87ba4dd48358762",
+      "exactLocalBytes": true,
+      "expectedPath": "/g/x/1/grubbery//1/dungeons/assets/8ab2daa5157017df03f5c380b04183a2d97cea2d212c97fbe87ba4dd48358762"
+    },
+    {
+      "pack": "256k",
+      "startedMs": 5.19121706020087,
+      "elapsedMs": 6134.621000965126,
+      "status": 200,
+      "bytes": 262144,
+      "sha256": "d6efa95990fba6bbc97b941b56ab6412ba28f25aa1c4f69947a42b4f650f0bde",
+      "exactLocalBytes": true,
+      "expectedPath": "/g/x/1/grubbery//1/dungeons/assets/d6efa95990fba6bbc97b941b56ab6412ba28f25aa1c4f69947a42b4f650f0bde"
+    }
+  ],
+  "checks": {
+    "bothExact": true,
+    "twoNewRemoteReads": true,
+    "observedTwoBoundedWorkers": true,
+    "immutableRemoteScryTraces": true
+  },
+  "observedActive": [
+    0,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0
+  ],
+  "before": {
+    "failures": 0,
+    "cancellations": 0,
+    "cached": 0,
+    "remoteReads": 0,
+    "trace": [],
+    "cacheHits": 0,
+    "payloadTransport": "remote-scry-only",
+    "active": 0,
+    "maxActive": 0
+  },
+  "after": {
+    "failures": 0,
+    "cancellations": 0,
+    "cached": 2,
+    "remoteReads": 2,
+    "trace": [
+      {
+        "status": "ready",
+        "key": "~bud-256k",
+        "digest": "0xde0b.0f65.4f2b.a447.99f6.c4a1.5af2.28ba.1264.ab56.1b94.7bc9.bba6.fb90.59a9.efd6",
+        "transport": "remote-scry",
+        "bytes": 262144,
+        "ship": "~bud",
+        "elapsedMs": 5358,
+        "path": "/g/x/1/grubbery//1/dungeons/assets/d6efa95990fba6bbc97b941b56ab6412ba28f25aa1c4f69947a42b4f650f0bde"
+      },
+      {
+        "status": "ready",
+        "key": "~bud-64k",
+        "digest": "0x6287.3548.dda4.7be8.fb97.2c21.2dea.7cd9.a283.41b0.80c3.f503.df17.7015.a5da.b28a",
+        "transport": "remote-scry",
+        "bytes": 65536,
+        "ship": "~bud",
+        "elapsedMs": 3100,
+        "path": "/g/x/1/grubbery//1/dungeons/assets/8ab2daa5157017df03f5c380b04183a2d97cea2d212c97fbe87ba4dd48358762"
+      }
+    ],
+    "cacheHits": 0,
+    "payloadTransport": "remote-scry-only",
+    "active": 0,
+    "maxActive": 2
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "reason": "Home ship near one core and 3-5 second actions after many development reloads; interrupt to compare a clean runtime restart",
+  "completedSamples": 120,
+  "lastCompleted": {
+    "kind": "command",
+    "index": 119,
+    "elapsedMs": 448098.1709579937,
+    "latencyMs": 3707.6532429782674,
+    "command": {
+      "epoch": 11,
+      "seq": 121,
+      "expected": 220,
+      "op": "move",
+      "dir": "west"
+    },
+    "accepted": true,
+    "reason": "accepted",
+    "revision": 221,
+    "x": 1,
+    "y": 1,
+    "transportAck": true,
+    "timing": {
+      "turn": 0,
+      "serviceMs": 0,
+      "queueDepth": 1,
+      "windowMs": 0,
+      "waitMs": 0,
+      "lateMs": 0,
+      "windowVersion": 1
+    },
+    "predictionCorrection": false
+  },
+  "inFlightAttemptMayLackTiming": true,
+  "timestamp": 1794636499.469262,
+  "afterRestart": {
+    "pending": false,
+    "seq": 122,
+    "revision": 222,
+    "x": 2,
+    "outcome": "in-flight move recovered once"
+  },
+  "counterProbe": {
+    "sourceAppVersion": "0.4.6",
+    "samples": [
+      {
+        "ms": 3417.6487650256604,
+        "homeStateReads": 4
+      },
+      {
+        "ms": 3985.5355030158535,
+        "homeStateReads": 4
+      },
+      {
+        "ms": 3443.038484081626,
+        "homeStateReads": 4
+      },
+      {
+        "ms": 3331.5770500339568,
+        "homeStateReads": 4
+      }
+    ]
+  }
+}
