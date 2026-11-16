@@ -62,12 +62,12 @@ complete merely because a menu or static mockup exists.
 | C27 | Memory, sliding tiles, circuit routing and tactical board share one deterministic runtime in arcade and escape modes | verified — all four arcades solved through UI; same runtime used for escape seals |
 | C28 | Puzzle parameters, deadlines/attempts, hints, receipts, bound doors; no client solved flag or arbitrary downloaded code | verified — bounded solvers/input validation, deadlines, receipts and configured bound doors |
 | C29 | Escape suspension rule, visible surrender/full-cargo forfeiture, timeout, persisted challenge and host-disappearance recovery | verified — escape deadline/surrender fixtures; persisted challenge and host-recovery UI paths |
-| C30 | Responsive RuneScape-like panels, selection/provenance detail, action feedback, controls and readable pending/confirmed/corrected states | verified — all primary panels; desktop/mobile no-overflow checks, feedback and live clocks |
+| C30 | Responsive RuneScape-like panels, selection/provenance detail, action feedback, controls and readable pending/confirmed/corrected states | verified — full-screen landscape-first shell with docked panels; explicit explore/inspect/combat/build modes; outcome feed for pending/accepted/rejected/corrected; `browser-ux.mjs` |
 | C31 | Versioned command envelope, serialized local adapter, deduplication, event ordering/gap recovery and durable pending intent | verified — ACK/outcome, dedup/replay, epoch/revision fences, gap fallback and persistence tests |
 | C32 | Multiplayer participants, admission handshake, cross-player state, replication and host-failure scenarios explicitly simulated | transport stub — labeled local peer/host/PvP/raid controls; no real cross-ship traffic |
 | C33 | Asset IDs/manifests, anchors, animation metadata, provenance/licenses and loading fallback; art does not determine rules | verified — pinned source digests, anchors/clip metadata, actual art frames and missing-3D fallback |
-| C34 | Save/reload, validated save and blueprint import/export, local reset, settings, keyboard/touch and documented browser support | verified — autosave/export/import/reset; custom sprite and terrain reload; keyboard/touch controls |
-| C35 | End-to-end journeys: create → explore → foreign harvest → return → craft/build; fight/loot; trade/death; raid/vault; all puzzles; builder publish/reload | verified — 42 automated tests and 25 browser checks, including authored rooms and actual sprite content |
+| C34 | Save/reload, validated save and blueprint import/export, local reset, settings, keyboard/touch and documented browser support | verified — autosave/export/import/reset; custom sprite and terrain reload; keyboard, pointer, analog-stick and action-wheel touch, Escape-cascade controls; installable PWA when served over HTTPS |
+| C35 | End-to-end journeys: create → explore → foreign harvest → return → craft/build; fight/loot; trade/death; raid/vault; all puzzles; builder publish/reload | verified — 50 automated tests and 37 browser checks, including authored rooms, actual sprite content, an emulated landscape touch phone and the touch action wheel |
 
 Actual Urbit transport, remote-scry deployment, cross-ship durability, phone-native
 clients and real network throughput are backend/release work. The local adapter
@@ -94,3 +94,11 @@ exhaustive playthrough of every enemy/loot/configuration combination. All balanc
 numbers, authored encounter choices and cosmetic fit remain available for
 playtesting. Backend, real peer authority and production performance work remain
 the explicit next phase described in `BACKEND-HANDOFF.md`.
+
+## UX refinement (2026-11-14)
+
+`UX-PLAN.md` records the audit and the interaction decisions that followed. The
+refinement changed presentation and input only: rule modules, the save schema,
+ownership/provenance, the durable intent adapter, chunk streaming and the explicit
+multiplayer stubs are unchanged. `presentation.mjs` predicts outcomes for the UI
+(and is unit tested against the engine) but grants no permission.

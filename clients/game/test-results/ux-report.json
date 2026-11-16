@@ -1,0 +1,42 @@
+{
+  "checkedAt": "2026-11-14T20:32:49.305Z",
+  "checks": [
+    {
+      "name": "Card-based creation applies discipline and biome; game opens full-screen"
+    },
+    {
+      "name": "First click selects without moving; second click on the same target walks and acts"
+    },
+    {
+      "name": "Escape cascade: selection, then panel; collapsible menu and panel focus are managed"
+    },
+    {
+      "name": "Hover labels, action-wheel range preview and readable action prerequisites"
+    },
+    {
+      "name": "Ground click during a windup needs confirmation before it cancels the action"
+    },
+    {
+      "name": "Builder: isolated mode, validity ghost, snap, rotate, undo/redo, move, draft kept across panels, publish"
+    },
+    {
+      "name": "Outcome feed distinguishes pending, accepted, corrected and rejected results"
+    },
+    {
+      "name": "Gear comparison, quantity stepper, confirmed drops, abroad risk badge and death explanation"
+    },
+    {
+      "name": "Landscape phone: collapsed trays, 44 px targets, analog stick, docked panel, tap-select and context action"
+    },
+    {
+      "name": "Action wheel: hold, drag to an intent, drag out to an action; center cancels; tap mode; auto-target; quick-tap memory"
+    },
+    {
+      "name": "Touch builder: tap previews, tap again commits"
+    },
+    {
+      "name": "Portrait fallback: bottom sheet keeps the world visible"
+    }
+  ],
+  "errors": []
+}
