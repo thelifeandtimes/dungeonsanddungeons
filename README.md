@@ -47,6 +47,17 @@ Read the [engine design](docs/game-engine.md), [architecture](docs/architecture.
 [Grubbery research](docs/grubbery-research.md), [network experiments](docs/network-experiments.md),
 [visual design brief](docs/visual-design.md), and [contribution workflow](CONTRIBUTING.md).
 
+## License
+
+Except where otherwise noted, Dungeons & Dungeons is licensed under the
+GNU General Public License, version 3 only (`GPL-3.0-only`). See [LICENSE](LICENSE)
+for the full terms.
+
+Third-party dependencies and artwork retain their existing licenses and notices.
+See the [client asset credits](clients/game/ASSETS.md),
+[art and renderer notices](clients/game/licenses/),
+[runtime notices](release/judge/licenses/), and notices alongside individual assets.
+
 ## Local fakeships in tmux
 
 Install a compatible [Urbit/Vere runtime](https://docs.urbit.org/get-on-urbit)

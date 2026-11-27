@@ -72,6 +72,7 @@ def main():
             (runtime / 'urbit').chmod(0o755)
             for name in ['Play.command', 'launcher.py', 'README.txt']:
                 shutil.copy2(HERE / name, root / name)
+            shutil.copy2(REPO / 'LICENSE', root / 'LICENSE')
             (root / 'Play.command').chmod(0o755)
             shutil.copy2(root / 'Play.command', root / 'play.sh')
             (root / 'helpers').mkdir()

@@ -48,6 +48,8 @@ Never share the save folder, logs, login codes or browser cookies publicly.
 CREDITS / AI DISCLOSURE
 Project: Stuart (@thelifeandtimes), Dustin (@jestryn), and contributors
 https://github.com/thelifeandtimes/dungeonsanddungeons
+Dungeons & Dungeons: GNU GPL version 3 only (GPL-3.0-only); see LICENSE.
+Third-party dependencies and artwork retain their own licenses and notices.
 Urbit/Vere: Urbit contributors (MIT). Grubbery: nisfeb and contributors (MIT).
 Rendering: Three.js contributors (MIT).
 Art: KayKit outdoor/dungeon assets; Duelyst; CozyRic Pixel Character Creator.
